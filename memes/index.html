@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Geheimes Mathe-Meme-Archiv</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script>
+/* Hell/Dunkel vor dem ersten Zeichnen setzen, damit nichts aufblitzt */
+(function(){var t=null;try{t=localStorage.getItem('memes-theme')}catch(_){}
+if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.dataset.theme=t;
+var f=null;try{f=localStorage.getItem('memes-fs')}catch(_){}
+if(f)document.documentElement.style.fontSize=f+'px';})();
+</script>
+<style>
+html{scrollbar-gutter:stable;font-size:19px}
+:root{
+  --ink:#1f3a5f;--ink-soft:#4a6489;--paper:#fbfaf6;--grid:#e3e8ef;--margin:#d9534f;
+  --card:#ffffff;--line:#d6dde6;--chip:#eef2f7;--akzent:#7b4fa3;--schatten:rgba(31,58,95,.08);
+}
+[data-theme="dark"]{
+  --ink:#e4eaf3;--ink-soft:#a9b8cc;--paper:#141b26;--grid:#1d2735;--margin:#e0716d;
+  --card:#1c2533;--line:#2f3c50;--chip:#253044;--akzent:#b48ae0;--schatten:rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);line-height:1.5;
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:22px 22px}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--paper);border-bottom:2px solid var(--margin);padding:1.2rem 1.1rem 1.3rem}
+.kopfzeile{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;margin-bottom:.6rem}
+.btn{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:.3rem .8rem;border-radius:999px;cursor:pointer}
+.btn:hover{border-color:var(--ink-soft)}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem);margin:0 0 .3rem}
+.sub{margin:0;color:var(--ink-soft)}
+main{padding:1.2rem 1.1rem 3rem}
+.filter{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.4rem;position:sticky;top:0;z-index:5;
+  background:var(--paper);padding:.6rem 0;border-bottom:1px solid var(--line)}
+.chip{font:inherit;font-size:.88rem;border:1px solid var(--line);background:var(--card);color:var(--ink);
+  padding:.3rem .8rem;border-radius:999px;cursor:pointer}
+.chip.active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip .anz{font-family:"Source Code Pro",monospace;font-size:.75rem;opacity:.7;margin-left:.3rem}
+section.kat{margin-bottom:2.2rem}
+section.kat h2{font-size:1.4rem;margin:0 0 .15rem}
+.kat-desc{margin:0 0 .9rem;color:var(--ink-soft);font-size:.95rem}
+.raster{columns:3 300px;column-gap:1rem}
+.meme{break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  margin:0 0 1rem;overflow:hidden;box-shadow:0 1px 3px var(--schatten)}
+.meme h3{font-size:1.02rem;margin:.75rem .9rem .5rem}
+.meme figure{margin:0}
+.meme img{display:block;width:100%;height:auto;cursor:zoom-in;background:#fff}
+.textmeme{margin:0 .9rem;padding:.9rem 1rem;border-radius:10px;background:var(--chip);font-size:1.05rem}
+.textmeme p{margin:0 0 .5rem}.textmeme p:last-child{margin:0}
+.textmeme .wer{display:block;font-family:"Source Code Pro",monospace;font-size:.72rem;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:.1rem}
+.textmeme .gross{font-family:"Source Code Pro",monospace;font-size:1.35rem;font-weight:600}
+details{margin:.6rem .9rem .85rem;font-size:.95rem}
+summary{cursor:pointer;color:var(--akzent);font-weight:600}
+details p{margin:.4rem 0 0}
+.mathe{font-family:"Source Code Pro",monospace;font-size:.92em;white-space:nowrap}
+.hinweis{font-size:.85rem;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:1rem;margin-top:2rem}
+footer{border-top:1px solid var(--line);background:var(--paper);padding:1.1rem;font-size:.85rem;color:var(--ink-soft)}
+footer a{color:var(--ink)}
+/* Großansicht */
+#gross{position:fixed;inset:0;z-index:50;background:rgba(10,16,26,.88);display:none;align-items:center;justify-content:center;padding:1rem;cursor:zoom-out}
+#gross.auf{display:flex}
+#gross img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
+@media (max-width:640px){.filter{position:static}.kopfzeile{gap:.35rem}.btn{padding:.3rem .6rem}header{padding-left:.9rem;padding-right:.9rem}main{padding-left:.8rem;padding-right:.8rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kopfzeile">
+      <button type="button" class="btn" id="themeBtn" aria-pressed="false">Dunkler Modus</button>
+      <button type="button" class="btn" id="fsm" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button>
+      <button type="button" class="btn" id="fsp" title="Schrift größer" aria-label="Schrift größer">A+</button>
+    </div>
+    <h1>Geheimes Mathe-Meme-Archiv</h1>
+    <p class="sub">Glückwunsch, du hast das Easter Egg gefunden! Zu jedem Meme gibt es eine Erklärung, falls der Witz nicht sofort zündet. Psst, nicht weitersagen.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="filter" id="filter" aria-label="Themen"></nav>
+  <div id="inhalt"></div>
+  <p class="hinweis">Die Memes stammen überwiegend aus Foren wie Reddit, die ursprünglichen Urheber sind meist unbekannt. Wer Rechte an einem Bild hat und es entfernt haben möchte, meldet sich bitte über das <a href="../impressum.html">Impressum</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">Verantwortlich: S. Thel · <a href="../impressum.html">Impressum</a> · <a href="../">Zur Übersicht</a> · Diese Seite verwendet keine Cookies und überträgt keine Daten an Dritte.</div>
+</footer>
+
+<div id="gross" role="dialog" aria-modal="true" aria-label="Großansicht"><img alt=""></div>
+
+<script>
+const KATEGORIEN = [
+  { id: "analysis",  name: "Analysis",              desc: "Ableitungen, Integrale, Grenzwerte und die eulersche Zahl" },
+  { id: "stochastik", name: "Stochastik",           desc: "Wahrscheinlichkeiten und Verteilungen" },
+  { id: "zahlen",    name: "Algebra und Zahlen",    desc: "Terme, Gleichungen, Folgen und besondere Zahlen" },
+  { id: "geometrie", name: "Geometrie und Vektoren", desc: "Formen, Längen und Vektoren" },
+  { id: "koepfe",    name: "Berühmte Köpfe",        desc: "Euler, Gauß, Fermat und Co." },
+  { id: "alltag",    name: "Schulalltag",           desc: "Mathe im echten Leben" }
+];
+
+/* bild: Datei in bilder/; text: HTML für ein reines Text-Meme; raetsel: Erklärung heißt „Lösung zeigen“ */
+const MEMES = [
+  /* ---------- Analysis ---------- */
+  { kat: "analysis", titel: "Ich habe Ableiten gelernt!", bild: "ableitung-pi-hoch-3.jpg",
+    alt: "Comic: Ein Mädchen schreibt nachts einem Jungen, sie habe Ableiten gelernt, und schickt y = π³, y' = 3π². Eine Stunde später kommt keine Antwort mehr.",
+    erkl: "π³ ist eine Konstante, ungefähr 31. Die Ableitung einer Konstanten ist 0, nicht 3π². Kein Wunder, dass er nicht mehr antwortet." },
+  { kat: "analysis", titel: "„Ich werde ihn ändern.“", bild: "ich-aendere-ihn.jpg",
+    alt: "Eine Frau mit der Aufschrift d/dx lächelt einen Mann mit der Aufschrift e hoch x an. Überschrift: I'll change him.",
+    erkl: "Ableiten verändert normalerweise jede Funktion. Nur eˣ bleibt beim Ableiten genau gleich, denn (eˣ)' = eˣ. Der Versuch, ihn zu ändern, ist also zum Scheitern verurteilt." },
+  { kat: "analysis", titel: "Ein Schauspieler in zwei Rollen", bild: "e-zwei-rollen.jpg",
+    alt: "Links das Alphabet a, b, c, d, e mit einem Pfeil auf e, rechts der Grenzwert von (1 + 1/n) hoch n gleich e mit einem Pfeil auf e.",
+    erkl: "Die Aufgabe im Netz lautete: Zeig einen Schauspieler in zwei Rollen, die seine Bandbreite beweisen. Links spielt e den fünften Buchstaben, rechts die eulersche Zahl e ≈ 2,718 als Grenzwert von (1 + 1/n)ⁿ." },
+  { kat: "analysis", titel: "Kartoffeln schälen", bild: "kartoffeln-schaelen.jpg",
+    alt: "Links: Ich beim Kartoffelschälen, darunter eine Summe von f(x_k) mal Delta x. Rechts: Meine Mutter beim Kartoffelschälen, darunter das Integral von f(x) dx.",
+    erkl: "Ich schäle grob in Stücken: Die Summe von Rechtecken nähert die Fläche nur an. Mama schält perfekt: Das Integral ist der Grenzwert dieser Summen für unendlich schmale Streifen." },
+  { kat: "analysis", titel: "Wer würde gewinnen?", bild: "integral-brecheisen.jpg",
+    alt: "Links eine fröhliche Gruppe Schüler mit großen Zukunftsplänen, rechts ein Integralzeichen, beschriftet als seltsam aussehendes Brecheisen.",
+    erkl: "Das Integralzeichen sieht tatsächlich aus wie ein Brecheisen. Eigentlich ist ∫ aber ein langgezogenes S und steht für „Summe“. Keine Angst also." },
+  { kat: "analysis", titel: "∫ aspiri dn", bild: "aspirin-plus-c.jpg",
+    alt: "Integral von aspiri dn ist gleich einer Packung Aspirin plus C.",
+    erkl: "Integriert man den konstanten Faktor aspiri nach n, erhält man aspiri · n + C, also „Aspirin plus C“. Merke: Beim unbestimmten Integral nie die Konstante C vergessen!" },
+  { kat: "analysis", titel: "Richtiges Ergebnis, falscher Weg", bild: "grenzwert-sinus.jpg",
+    alt: "Ein Lehrer schüttelt einem Schüler die Hand. Der Lehrer: Grenzwert von sin x durch x für x gegen 0 ist 1. Der Schüler dachte: sin 0 durch 0 gleich 0 durch 0 gleich 1.",
+    erkl: "Das Ergebnis 1 stimmt, die Begründung nicht: 0/0 ist nicht definiert und schon gar nicht 1. Den Grenzwert erhält man zum Beispiel am Einheitskreis oder als Ableitung des Sinus an der Stelle 0, denn sin'(0) = cos 0 = 1." },
+  { kat: "analysis", titel: "So nah und doch so fern", bild: "eins-durch-x.jpg",
+    alt: "Ein Mann mit der Aufschrift f(x) = 1/x ist bis zum Kopf im Sand eingegraben, direkt vor ihm steht eine Wasserflasche mit der Aufschrift 0, die er nicht erreicht.",
+    erkl: "Für x → ∞ kommt 1/x der Null beliebig nahe, erreicht sie aber nie. Die x-Achse ist eine Asymptote des Graphen." },
+  { kat: "analysis", titel: "Welche Zahl ist größer?", bild: "pi-hoch-314.jpg", raetsel: true,
+    alt: "Vorstellungsgespräch: Welche Zahl ist größer, 3,14 hoch π oder π hoch 3,14?",
+    erkl: "3,14<sup>π</sup> ist ein kleines bisschen größer: 3,14<sup>π</sup> ≈ 36,404 und π<sup>3,14</sup> ≈ 36,396. Ohne Rechner: Vergleiche ln(x)/x für x = 3,14 und x = π. Die Funktion f(x) = ln(x)/x fällt für x > e. Weil 3,14 < π, ist ln(3,14)/3,14 > ln(π)/π, also π · ln(3,14) > 3,14 · ln(π)." },
+
+  /* ---------- Stochastik ---------- */
+  { kat: "stochastik", titel: "Frage 4", bild: "frage-q4.jpg", raetsel: true,
+    alt: "Multiple-Choice-Frage: Wenn du die Antwort auf diese Frage zufällig wählst, wie groß ist die Chance, richtig zu liegen? a) 25 %, b) 50 %, c) 0 %, d) 25 %.",
+    erkl: "Ein Paradoxon ohne richtige Antwort. Wäre 25 % richtig, gäbe es zwei richtige Antworten, die Chance wäre also 50 %. Wäre 50 % richtig, gäbe es nur eine richtige Antwort, also 25 %. Und 0 % wäre nur richtig, wenn keine Antwort stimmt, dann wäre aber c) richtig und die Chance 25 %. Jede Annahme widerlegt sich selbst." },
+  { kat: "stochastik", titel: "Erfolg ist reine Mathematik?",
+    text: '<span class="wer">Gesehen im Internet</span><p>„Erfolg ist kein Glück, sondern Mathe. Wenn deine Erfolgswahrscheinlichkeit 1/100 ist und du es 100-mal versuchst, hast du eine Chance von 100 %.“</p>',
+    erkl: "Wahrscheinlichkeiten darf man so nicht einfach addieren. Mit dem Gegenereignis: P(mindestens ein Erfolg) = 1 − 0,99<sup>100</sup> ≈ 0,634. Die Chance liegt also bei etwa 63 %, nicht bei 100 %. Dranbleiben lohnt sich trotzdem." },
+  { kat: "stochastik", titel: "Rangliste aller Menschen", bild: "rangliste-menschheit.jpg",
+    alt: "Eine Tier-Liste von Top bis F, in die alle Menschen der Erde einsortiert sind. Die Menge hat die Form einer Glockenkurve, die meisten liegen in der Mitte bei C.",
+    erkl: "Die meisten landen im Mittelfeld, ganz oben und ganz unten sind nur wenige: die Glockenkurve der Normalverteilung. Viele Merkmale, zum Beispiel die Körpergröße, sind ungefähr normalverteilt." },
+
+  /* ---------- Algebra und Zahlen ---------- */
+  { kat: "zahlen", titel: "Die vergessene Katze", bild: "katzen-binomisch.jpg",
+    alt: "Ein Mann mit der Aufschrift (a+b)² streichelt eine Katze mit der Aufschrift a² + b². Eine zweite Katze mit der Aufschrift 2ab schaut beleidigt zu.",
+    erkl: "Der Klassiker unter den Fehlern: (a + b)² ist nicht a² + b². Nach der ersten binomischen Formel gilt (a + b)² = a² + 2ab + b². Das 2ab will auch gestreichelt werden." },
+  { kat: "zahlen", titel: "Immer eindrucksvoller", bild: "quadratische-gleichung.jpg",
+    alt: "Drei Bilder einer Comicfigur, die immer erfahrener aussieht, daneben dieselbe quadratische Gleichung immer komplizierter geschrieben: ax² + bx + c = 0, dann ax² + bx¹ + cx⁰ = 0, dann als Summe.",
+    erkl: "Alle drei Zeilen sind dieselbe Gleichung, denn x¹ = x und x⁰ = 1. Die Summe ganz unten schreibt nur a₀ + a₁x + a₂x² = 0. Komplizierter heißt nicht klüger." },
+  { kat: "zahlen", titel: "Rechne vorsichtig!",
+    text: '<p>Ein Mathe-Meme, das wirklich lustig ist:</p><p class="gross">230 − 220 · 0,5 = ?</p><p>Du wirst es kaum glauben, aber die Antwort ist 5!</p>',
+    erkl: "Punkt vor Strich: 230 − 110 = 120. Und 120 = 5! = 5 · 4 · 3 · 2 · 1. Das Ausrufezeichen ist also keine Begeisterung, sondern die Fakultät." },
+  { kat: "zahlen", titel: "Meistertitel der Premier League", bild: "fibonacci-tabelle.jpg",
+    alt: "Tabelle der Meistertitel in der englischen Premier League: Blackburn 1, Leicester 1, Liverpool 2, Arsenal 3, Chelsea 5, Manchester City 8, Manchester United 13.",
+    erkl: "1, 1, 2, 3, 5, 8, 13: die Fibonacci-Folge! Jede Zahl ist die Summe der beiden davor. Reiner Zufall, aber schön." },
+  { kat: "zahlen", titel: "Ist 1,4999… näher an 1 oder an 2?",
+    text: '<span class="wer">Kommentar 1</span><p>„Mathematisch ist 1,4999… = 1,5. Wer glaubt, es gäbe einen Unterschied von 0,000…0001, hat das Unendliche nicht verstanden.“</p><span class="wer">Kommentar 2</span><p>„Nein. Es ist unendlich nah an 1,5, aber nicht gleich. Also ist es kleiner als 1,5 und damit näher an 1.“</p>',
+    erkl: "Kommentar 1 hat recht: 1,4999… ist genau 1,5, so wie 0,999… = 1. Beweis: 1/3 = 0,333…, mal 3 ergibt 1 = 0,999…. Eine Zahl 0,000…0001 mit einer letzten 1 nach unendlich vielen Nullen gibt es nicht. 1,4999… liegt also genau in der Mitte." },
+  { kat: "zahlen", titel: "Es ist passiert", bild: "pi-gleich-3.jpg",
+    alt: "Zwei Hälften einer Brücke treffen sich nicht, dazwischen ist eine große Lücke. Unten steht π = 3.",
+    erkl: "Mit π = 3 statt π ≈ 3,14159 liegt man um etwa 4,5 % daneben. Für eine Überschlagsrechnung reicht das, für eine Brücke nicht." },
+  { kat: "zahlen", titel: "π Jahre alt",
+    text: '<p>„Irgendwann in deinem Leben warst du genau π Jahre alt.“</p><span class="wer">Antwort</span><p>„Falsch. Wegen der Quanten-Zeit stimmt das nicht.“</p>',
+    erkl: "Natürlich stimmt es. Dein Alter wächst stetig von 0 bis heute, nach dem Zwischenwertsatz wird also jeder Wert dazwischen erreicht, auch π. Das war ungefähr 3 Jahre und 52 Tage nach deiner Geburt." },
+  { kat: "zahlen", titel: "Wie viele Löcher hat das T-Shirt?", bild: "t-shirt-loecher.jpg", raetsel: true,
+    alt: "Eine Frau hält ein Plakat mit einem roten T-Shirt, in das sechs runde Löcher geschnitten sind. Aufschrift: 99 % scheitern. Wie viele Löcher hat das T-Shirt?",
+    erkl: "Die beste Antwort im Netz war „Zehn“: Ein T-Shirt hat schon ohne Schere vier Löcher, nämlich Halsausschnitt, zwei Ärmel und unten. Dazu kommen die sechs ausgeschnittenen. So zählt man in der Topologie." },
+
+  /* ---------- Geometrie und Vektoren ---------- */
+  { kat: "geometrie", titel: "Wer wird Millionär?", bild: "vektoren-millionaer.jpg", raetsel: true,
+    alt: "Quizshow: Wenn 2, 3 und 6 Vektoren sind mit 2 × 3 = 6, was ist dann 6 · 2? Antworten A: 0, B: 2, C: 3, D: 6.",
+    erkl: "Antwort A: 0. Das × ist hier das Kreuzprodukt, und das Kreuzprodukt steht senkrecht auf beiden Vektoren. Also ist der Vektor 6 orthogonal zum Vektor 2, und das Skalarprodukt orthogonaler Vektoren ist 0." },
+  { kat: "geometrie", titel: "Wie weit stehen die Masten auseinander?", bild: "masten-kabel.jpg", raetsel: true,
+    alt: "Zwei 50 m hohe Masten, dazwischen hängt ein 80 m langes Kabel, dessen tiefster Punkt 10 m über dem Boden liegt. Gesucht ist der Abstand der Masten.",
+    erkl: "0 m! Das Kabel hängt 50 − 10 = 40 m tief durch. 40 m hinunter und 40 m wieder hinauf ergeben schon die ganzen 80 m. Das Kabel hängt also senkrecht, und die Masten stehen direkt nebeneinander." },
+  { kat: "geometrie", titel: "Der perfekte Spickzettel", bild: "moebius-spickzettel.jpg",
+    alt: "Jemand hält einen beidseitig vollgeschriebenen Spickzettel, der zu einem Möbiusband verdreht ist.",
+    erkl: "Erlaubt war „ein Blatt, einseitig beschrieben“. Ein Möbiusband hat nur eine Seite und nur eine Kante. Formal also alles korrekt." },
+
+  /* ---------- Berühmte Köpfe ---------- */
+  { kat: "koepfe", titel: "Fermat, Euler und ich", bild: "fermat-euler.jpg",
+    alt: "Fermat: Alle Fermat-Zahlen sind Primzahlen. Euler: F5 = 4294967297 ist keine Primzahl, sie ist 641 mal 6700417. Ich: Wie hat Euler das ohne moderne Hilfsmittel herausgefunden?",
+    erkl: "Fermat vermutete 1640, dass alle Zahlen 2<sup>2ⁿ</sup> + 1 Primzahlen sind. Euler fand 1732 heraus: F₅ = 4.294.967.297 = 641 · 6.700.417. Ohne Taschenrechner, nur mit Köpfchen und einem cleveren Trick, welche Teiler überhaupt infrage kommen." },
+  { kat: "koepfe", titel: "Gauß mit 7 Jahren", bild: "gauss-mit-7.jpg",
+    alt: "Links Gauß mit 7 Jahren und der Summenformel n(n+1)/2. Rechts ein Hund mit Bauhelm als Ingenieur mit 25 Jahren und der Rechnung 550 durch 2 gleich 225.",
+    erkl: "Der junge Gauß soll die Zahlen von 1 bis 100 blitzschnell addiert haben: 100 · 101 / 2 = 5050. Der Ingenieur dagegen rechnet 550 : 2 = 225. Richtig wäre 275." },
+  { kat: "koepfe", titel: "Neue mathematische Entdeckung", bild: "euler-parkplatz.jpg",
+    alt: "Oben ein scheinbar freier Parkplatz, beschriftet mit neue mathematische Entdeckung. Unten sieht man, dass dort schon ein kleines rotes Auto steht, beschriftet mit Euler.",
+    erkl: "Kaum glaubt man, etwas Neues entdeckt zu haben, steht dort schon Euler. Leonhard Euler hat so viel gefunden, dass unzählige Formeln, Sätze und Zahlen seinen Namen tragen." },
+  { kat: "koepfe", titel: "In der Schule von Athen", bild: "schule-von-athen.jpg",
+    alt: "Ausschnitt aus Raffaels Fresko Die Schule von Athen mit Platon und Aristoteles. Platon sagt: Es ist noch etwas von dem leckeren λ. Aristoteles antwortet: Ω.",
+    erkl: "Lies die griechischen Buchstaben laut: „Es ist noch etwas von dem leckeren Lamm da“ (Lambda). Antwort: „Oh, mega!“ (Omega). Das Bild ist ein Ausschnitt aus Raffaels Fresko „Die Schule von Athen“ (1510/11)." },
+  { kat: "koepfe", titel: "Der neue Papst",
+    text: '<p>„Der neue Papst hat einen Abschluss in Mathematik.</p><p>Er versteht nicht nur sin. Er versteht auch cos.“</p>',
+    erkl: "Ein englisches Wortspiel: „sin“ heißt Sünde, „cos“ klingt wie „because“, also „weil“. Papst Leo XIV. hat tatsächlich Mathematik studiert, an der Villanova University in den USA." },
+
+  /* ---------- Schulalltag ---------- */
+  { kat: "alltag", titel: "Was ich schon kann", bild: "schnee-schippen.jpg",
+    alt: "Ein riesiges, verschneites Dach mit der Aufschrift Mathe. In einer Ecke hat ein Mann ein winziges Stück freigeschaufelt, beschriftet mit die Mathe, die ich gelernt habe.",
+    erkl: "Die Mathematik ist riesig, und selbst Profis kennen nur einen kleinen Teil davon. Aber jedes freigeschaufelte Stück zählt." },
+  { kat: "alltag", titel: "Die Warteschlange", bild: "warteschlange.jpg",
+    alt: "Vor dem Schalter Math Memes steht eine lange Schlange, am Schalter Math wartet niemand.",
+    erkl: "Alle wollen Mathe-Memes, kaum jemand will Mathe. Wer bis hierher gekommen ist, steht hoffentlich an beiden Schaltern." },
+  { kat: "alltag", titel: "Plus oder Minus", bild: "plus-minus.jpg",
+    alt: "Links: Wenn man aus Versehen Minus schreibt, ein entspanntes Gesicht. Rechts: Wenn man aus Versehen Plus schreibt, ein entsetztes, dunkles Gesicht.",
+    erkl: "Ein falsches Minus ist schnell repariert: Ein Strich dazu, schon ist es ein Plus. Aus einem falschen Plus wird dagegen nie wieder ein sauberes Minus." },
+  { kat: "alltag", titel: "Von der Grundschule bis zum Job", bild: "schulstufen.jpg",
+    alt: "Mit jeder Stufe staunt ein Mann mehr: Grundschule 2 + 2 = 4, Mittelstufe Mitternachtsformel, Oberstufe Hauptsatz der Differenzial- und Integralrechnung, Studium Satz von Stokes, Job eine Summe in einer Tabellenkalkulation.",
+    erkl: "Erst das Einmaleins, dann die Mitternachtsformel, der Hauptsatz und im Studium der Satz von Stokes. Und der Höhepunkt im Berufsleben: eine Summe in einer Tabelle. Den Hauptsatz lernst du übrigens in der Q-Phase." },
+  { kat: "alltag", titel: "17 Gleichungen, die die Welt veränderten", bild: "17-gleichungen.jpg",
+    alt: "Liste der 17 Gleichungen aus dem Buch von Ian Stewart, vom Satz des Pythagoras bis zur Black-Scholes-Gleichung.",
+    erkl: "Kein Meme, sondern ein Klassiker aus dem Buch von Ian Stewart. Einige kennst du schon aus dem Unterricht: den Satz des Pythagoras, Logarithmen, die Ableitung und die Normalverteilung. Wie viele erkennst du?" }
+];
+
+/* ========= Ab hier musst du nichts mehr ändern ========= */
+let aktiv = "alle";
+
+function baueFilter() {
+  const f = document.getElementById("filter");
+  const alle = [{ id: "alle", name: "Alle" }].concat(KATEGORIEN);
+  alle.forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.id = k.id;
+    const n = k.id === "alle" ? MEMES.length : MEMES.filter(m => m.kat === k.id).length;
+    b.innerHTML = k.name + '<span class="anz">' + n + "</span>";
+    b.addEventListener("click", () => { aktiv = k.id; render(); });
+    f.appendChild(b);
+  });
+}
+
+function karte(m) {
+  const a = document.createElement("article"); a.className = "meme";
+  const h = document.createElement("h3"); h.textContent = m.titel; a.appendChild(h);
+  if (m.bild) {
+    const fig = document.createElement("figure");
+    const img = document.createElement("img");
+    img.src = "bilder/" + m.bild; img.alt = m.alt; img.loading = "lazy"; img.decoding = "async";
+    img.addEventListener("click", () => gross(img));
+    fig.appendChild(img); a.appendChild(fig);
+  } else {
+    const t = document.createElement("div"); t.className = "textmeme"; t.innerHTML = m.text; a.appendChild(t);
+  }
+  const d = document.createElement("details");
+  const s = document.createElement("summary"); s.textContent = m.raetsel ? "Lösung zeigen" : "Warum ist das witzig?";
+  const p = document.createElement("p"); p.innerHTML = m.erkl;
+  d.append(s, p); a.appendChild(d);
+  return a;
+}
+
+function render() {
+  document.querySelectorAll("#filter .chip").forEach(c => c.classList.toggle("active", c.dataset.id === aktiv));
+  const c = document.getElementById("inhalt"); c.innerHTML = "";
+  KATEGORIEN.forEach(k => {
+    if (aktiv !== "alle" && aktiv !== k.id) return;
+    const sec = document.createElement("section"); sec.className = "kat";
+    const h = document.createElement("h2"); h.textContent = k.name;
+    const p = document.createElement("p"); p.className = "kat-desc"; p.textContent = k.desc;
+    const r = document.createElement("div"); r.className = "raster";
+    MEMES.filter(m => m.kat === k.id).forEach(m => r.appendChild(karte(m)));
+    sec.append(h, p, r); c.appendChild(sec);
+  });
+}
+
+/* Großansicht */
+const box = document.getElementById("gross");
+function gross(img) { box.querySelector("img").src = img.src; box.querySelector("img").alt = img.alt; box.classList.add("auf"); }
+box.addEventListener("click", () => box.classList.remove("auf"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("auf"); });
+
+/* Hell/Dunkel und Schriftgröße, gemerkt im Browser */
+const themeBtn = document.getElementById("themeBtn");
+function zeigeTheme() {
+  const dunkel = document.documentElement.dataset.theme === "dark";
+  themeBtn.textContent = dunkel ? "Heller Modus" : "Dunkler Modus";
+  themeBtn.setAttribute("aria-pressed", dunkel ? "true" : "false");
+}
+themeBtn.addEventListener("click", () => {
+  const n = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = n;
+  try { localStorage.setItem("memes-theme", n); } catch (_) {}
+  zeigeTheme();
+});
+function schrift(d) {
+  const akt = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const n = Math.min(28, Math.max(14, akt + d));
+  document.documentElement.style.fontSize = n + "px";
+  try { localStorage.setItem("memes-fs", n); } catch (_) {}
+}
+document.getElementById("fsm").addEventListener("click", () => schrift(-1));
+document.getElementById("fsp").addEventListener("click", () => schrift(1));
+
+zeigeTheme();
+baueFilter();
+render();
+</script>
+<script src="../assets/zur-uebersicht.js" defer></script>
+</body>
+</html>
