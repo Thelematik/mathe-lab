@@ -442,7 +442,7 @@ function subLabels(labs){const tot={},seen={};labs.forEach(l=>tot[l]=(tot[l]||0)
    1. LAPLACE
    ========================================================= */
 const LP={dev:'sonder',sel:new Set(),ev:null,rad:5,urn:[3,2,1,0],faces:['K','A','N','A','D','A']};
-const DEVS=[['wuerfel','Würfel'],['sonder','Besonderer Würfel'],['muenze','Münze'],['rad','Glücksrad'],['urne','Urne'],['radu','Glücksrad (ungleich)']];
+const DEVS=[['wuerfel','Würfel'],['sonder','Besonderer Würfel'],['rad','Glücksrad'],['urne','Urne'],['radu','Glücksrad (ungleich)']];
 const FACE_PRESETS=['K A N A D A','1 1 2 2 2 3','2 2 4 4 4 6','K A F F E E'];
 const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,25],[72,25],[28,50],[72,50],[28,75],[72,75]]};
 const dieSVG=(n,s=62)=>`<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-label="Augenzahl ${n}"><rect x="5" y="5" width="90" height="90" rx="18" fill="#fff" stroke="#1c2230" stroke-width="4"/>${PIPS[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#1c2230"/>`).join('')}</svg>`;
