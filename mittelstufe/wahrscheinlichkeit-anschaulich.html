@@ -251,7 +251,7 @@ h3{font-size:1rem;margin:.2rem 0 .5rem}
 <section class="view" id="v-ohne">
   <div class="titlebar"><h1>Zweistufig: Ziehen ohne Zurücklegen</h1><button class="btn" data-merk="m-ohne">Merksatz</button></div>
   <div class="merk" id="m-ohne" hidden>
-    <p><b>Ohne Zurücklegen:</b> Das gezogene Objekt bleibt draußen. Auch „nacheinander zwei Lollis ziehen“ oder „zwei Karten ziehen“ ist ohne Zurücklegen gemeint.</p>
+    <p><b>Ohne Zurücklegen:</b> Das gezogene Objekt bleibt draußen. Auch „nacheinander zwei Stifte herausnehmen“ oder „zwei Karten ziehen“ ist ohne Zurücklegen gemeint.</p>
     <p>Beim 2. Zug ist ein Objekt weniger da: Der Nenner wird um 1 kleiner, und von der zuerst gezogenen Sorte ist eines weniger da. Die Wahrscheinlichkeiten auf der 2. Stufe hängen also vom 1. Zug ab.</p>
   </div>
   <div class="grid2">
@@ -277,7 +277,7 @@ h3{font-size:1rem;margin:.2rem 0 .5rem}
   <div class="merk" id="m-pfad" hidden>
     <p><b>1. Pfadregel (Produktregel):</b> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang dieses Pfades.</p>
     <p><b>2. Pfadregel (Summenregel):</b> Die Wahrscheinlichkeit eines Ereignisses ist die Summe der Wahrscheinlichkeiten aller Pfade, die zu diesem Ereignis gehören.</p>
-    <p><b>Reihenfolge egal?</b> „Ein Kirsch-Lolli und ein Apfel-Lolli“ bedeutet KA oder AK, also zwei Pfade. Haben beide Pfade dieselbe Wahrscheinlichkeit, rechnet man kurz 2 · (Pfadwahrscheinlichkeit).</p>
+    <p><b>Reihenfolge egal?</b> „Ein roter und ein blauer Stift“ bedeutet RB oder BR, also zwei Pfade. Haben beide Pfade dieselbe Wahrscheinlichkeit, rechnet man kurz 2 · (Pfadwahrscheinlichkeit).</p>
     <p><b>Gegenereignis:</b> Bei „mindestens einer“ oder „zwei verschiedene“ ist 1 − P(Gegenereignis) oft schneller.</p>
   </div>
   <div class="grid2">
@@ -299,7 +299,7 @@ h3{font-size:1rem;margin:.2rem 0 .5rem}
   <div class="titlebar"><h1>Mehrstufige Experimente</h1><button class="btn" data-merk="m-multi">Merksatz</button></div>
   <div class="merk" id="m-multi" hidden>
     <p>Die Pfadregeln gelten für beliebig viele Stufen: Entlang eines Pfades wird multipliziert, Pfade eines Ereignisses werden addiert.</p>
-    <p>Die Wahrscheinlichkeiten einer Stufe dürfen vom bisherigen Verlauf abhängen, zum Beispiel davon, welche Urne der Würfel ausgewählt hat oder welche Farbe zuletzt geleuchtet hat.</p>
+    <p>Die Wahrscheinlichkeiten einer Stufe dürfen vom bisherigen Verlauf abhängen, zum Beispiel davon, welche Urne das Glücksrad ausgewählt hat oder welche Kugeln vorher schon gezogen wurden.</p>
     <p>Ein Spiel heißt <b>fair</b>, wenn die Gewinnwahrscheinlichkeit 50 % beträgt.</p>
   </div>
   <div class="grid2">
@@ -332,11 +332,11 @@ h3{font-size:1rem;margin:.2rem 0 .5rem}
         <option value="rueck">Rückwärts denken</option>
       </select>
       <span style="margin-left:.6rem">Niveau:</span>
-      <div class="seg" id="tkLvl"><button data-tklvl="1" class="on">Grundlagen</button><button data-tklvl="2">Wettbewerbsniveau</button></div>
+      <div class="seg" id="tkLvl"><button data-tklvl="1" class="on">Grundlagen</button><button data-tklvl="2">Vertiefung</button></div>
     </div>
     <div id="tk-text" class="task"></div>
     <div class="row"><button class="btn primary" data-tknew>Neue Aufgabe</button><button class="btn" data-tkshow id="tkShowBtn">Lösung zeigen</button></div>
-    <p class="muted small" style="margin:0">Wie im Wettbewerb dürfen Ergebnisse als Produkt oder Summe stehen bleiben.</p>
+    <p class="muted small" style="margin:0">Ergebnisse als gekürzten Bruch angeben. Mit den Schaltern oben lässt sich die Lösung auch als Dezimalzahl oder in Prozent anzeigen.</p>
   </div>
   <div class="card" id="tk-solcard" hidden><h2>Lösung</h2><div id="tk-sol"></div></div>
 </section>
@@ -368,32 +368,33 @@ const ONE=new Fr(1,1);
 const fsum=fs=>{const L=fs.reduce((a,f)=>lcm(a,f.d),1);return new Fr(fs.reduce((a,f)=>a+f.n*L/f.d,0),L).red()};
 
 /* ---------- Zustand ---------- */
-const S={fmt:'frac',step:false,anim:true,tab:'laplace',steps:{},redEdge:false,cmp:false,ctx:'lollis',
-  counts:{kugeln:[3,2,0,0],lollis:[5,3,2,0],schoko:[6,6,4,4],skat:[8,8,8,8]}};
+const S={fmt:'frac',step:false,anim:true,tab:'laplace',steps:{},redEdge:false,cmp:false,ctx:'stifte',
+  counts:{kugeln:[3,2,0,0],stifte:[4,3,2,0],socken:[5,4,3,2],skat:[8,8,8,8]}};
 const dur=ms=>S.anim?ms:0;
 
 /* ---------- Kontexte ---------- */
 const KUG=[{k:'r',sg:'rote Kugel',pl:'rote Kugeln',css:'var(--c-r)',name:'rot'},{k:'b',sg:'blaue Kugel',pl:'blaue Kugeln',css:'var(--c-b)',name:'blau'},{k:'g',sg:'gelbe Kugel',pl:'gelbe Kugeln',css:'var(--c-y)',ink:'#1c2230',name:'gelb'},{k:'w',sg:'weiße Kugel',pl:'weiße Kugeln',css:'var(--c-w)',ink:'#1c2230',name:'weiß'}];
 const CTX={
   kugeln:{title:'Kugeln in einer Urne',box:'In einer Urne',inBox:'In der Urne',obj:'Kugel',objPl:'Kugeln',g:'f',attr:'Farbe',kinds:KUG},
-  lollis:{title:'Lollis in einem Beutel',box:'In einem Beutel',inBox:'Im Beutel',obj:'Lolli',objPl:'Lollis',g:'m',attr:'Sorte',kinds:[
-    {k:'C',sg:'Cola-Lolli',pl:'Cola-Lollis',css:'#7a4a2a',name:'Cola'},{k:'K',sg:'Kirsch-Lolli',pl:'Kirsch-Lollis',css:'#c8233c',name:'Kirsch'},
-    {k:'A',sg:'Apfel-Lolli',pl:'Apfel-Lollis',css:'#3f9b35',name:'Apfel'},{k:'Z',sg:'Zitronen-Lolli',pl:'Zitronen-Lollis',css:'#e3c000',ink:'#1c2230',name:'Zitrone'}]},
-  schoko:{title:'Schokokugeln in einer Packung',box:'In einer Packung',inBox:'In der Packung',obj:'Schokokugel',objPl:'Schokokugeln',g:'f',attr:'Sorte',kinds:[
-    {k:'N',sg:'Nuss-Kugel',pl:'Nuss-Kugeln',css:'#8b5a2b',name:'Nuss'},{k:'K',sg:'Krokant-Kugel',pl:'Krokant-Kugeln',css:'#d0921f',ink:'#1c2230',name:'Krokant'},
-    {k:'M',sg:'Marzipan-Kugel',pl:'Marzipan-Kugeln',css:'#e08aa6',ink:'#1c2230',name:'Marzipan'},{k:'Z',sg:'Zartbitter-Kugel',pl:'Zartbitter-Kugeln',css:'#3b2a22',name:'Zartbitter'}]},
+  stifte:{title:'Buntstifte in einem Mäppchen',box:'In einem Mäppchen',inBox:'Im Mäppchen',obj:'Stift',objPl:'Stifte',g:'m',attr:'Farbe',kinds:[
+    {k:'R',sg:'roter Stift',pl:'rote Stifte',css:'#d33a3a',name:'rot'},{k:'B',sg:'blauer Stift',pl:'blaue Stifte',css:'#2f6fdb',name:'blau'},
+    {k:'G',sg:'grüner Stift',pl:'grüne Stifte',css:'#2e9a4a',name:'grün'},{k:'S',sg:'schwarzer Stift',pl:'schwarze Stifte',css:'#2b2f38',name:'schwarz'}]},
+  socken:{title:'Socken in einer Schublade',box:'In einer Schublade',inBox:'In der Schublade',obj:'Socke',objPl:'Socken',g:'f',attr:'Farbe',kinds:[
+    {k:'S',sg:'schwarze Socke',pl:'schwarze Socken',css:'#24272e',name:'schwarz'},{k:'W',sg:'weiße Socke',pl:'weiße Socken',css:'#f4f4f4',ink:'#1c2230',name:'weiß'},
+    {k:'G',sg:'graue Socke',pl:'graue Socken',css:'#8a919c',name:'grau'},{k:'B',sg:'blaue Socke',pl:'blaue Socken',css:'#2a5fb0',name:'blau'}]},
   skat:{title:'Skatkarten',box:'In einem Stapel',inBox:'Im Stapel',obj:'Karte',objPl:'Karten',g:'f',attr:'Farbe',kinds:[
     {k:'♣',sg:'Kreuz-Karte',pl:'Kreuz-Karten',css:'#2b2f38',name:'Kreuz'},{k:'♠',sg:'Pik-Karte',pl:'Pik-Karten',css:'#56606f',name:'Pik'},
     {k:'♥',sg:'Herz-Karte',pl:'Herz-Karten',css:'#d12b3a',name:'Herz'},{k:'♦',sg:'Karo-Karte',pl:'Karo-Karten',css:'#e0652a',name:'Karo'}]},
-  sieben:{title:'Würfel S I E B E N, zweimal werfen',die:true,v1:'fällt',v2:'fallen',twoV:'fällt',fixed:[1,2,3],
-    note:'Die Buchstaben S, B und N spielen keine Rolle und werden zu x („anderer Buchstabe“) zusammengefasst. So bleibt der Baum klein.',
-    kinds:[{k:'I',one:'ein I',none:'kein I',two:'zweimal I',css:'#7c5cd6',name:'I'},{k:'E',one:'ein E',none:'kein E',two:'zweimal E',css:'#d9622b',name:'E'},
-      {k:'x',rest:true,one:'ein anderer Buchstabe',none:'kein anderer Buchstabe',two:'zweimal ein anderer Buchstabe',css:'var(--rest)',name:'S, B, N'}]},
-  w35:{title:'Würfel mit vier 3en und zwei 5en, zweimal werfen',die:true,v1:'fällt',v2:'fallen',twoV:'fällt',fixed:[4,2],
-    note:'Das Würfelnetz zeigt viermal die 3 und zweimal die 5.',
-    same:{label:'zweimal dieselbe Augenzahl',dass:'zweimal dieselbe Augenzahl fällt'},diff:{label:'zwei verschiedene Augenzahlen',dass:'zwei verschiedene Augenzahlen fallen'},
-    kinds:[{k:'3',one:'eine 3',none:'keine 3',two:'zweimal die 3',css:'#2f8f9d',name:'3'},{k:'5',one:'eine 5',none:'keine 5',two:'zweimal die 5',css:'#b0479a',name:'5'}],
-    extra:[6,8,10].map(s=>({id:'sum'+s,kind:'sum',label:`Augensumme ${s}`,dass:`die Augensumme ${s} beträgt`,t:l=>+l[0]+ +l[1]===s}))}
+  w6:{title:'Fairer Würfel, zweimal werfen',die:true,v1:'fällt',v2:'fallen',twoV:'fällt',fixed:[1,5],
+    note:'Wichtig ist nur, ob eine Sechs fällt. Die Augenzahlen 1 bis 5 werden zu x („keine Sechs“) zusammengefasst. So bleibt der Baum klein.',
+    kinds:[{k:'6',one:'eine Sechs',none:'keine Sechs',two:'zweimal die Sechs',css:'#2f8f9d',name:'6'},
+      {k:'x',rest:true,one:'keine Sechs',none:'',two:'',css:'var(--rest)',name:'1 bis 5'}]},
+  rad3:{title:'Glücksrad rot, blau, gelb, zweimal drehen',die:true,v1:'erscheint',v2:'erscheinen',twoV:'erscheint',fixed:[3,2,1],
+    note:'Das Glücksrad hat 6 gleich große Felder: 3 rote, 2 blaue und 1 gelbes.',
+    same:{label:'zweimal dieselbe Farbe',dass:'zweimal dieselbe Farbe erscheint'},diff:{label:'zwei verschiedene Farben',dass:'zwei verschiedene Farben erscheinen'},
+    kinds:[{k:'R',one:'ein rotes Feld',none:'kein rotes Feld',two:'zweimal Rot',css:'#d33a3a',name:'rot'},
+      {k:'B',one:'ein blaues Feld',none:'kein blaues Feld',two:'zweimal Blau',css:'#2f6fdb',name:'blau'},
+      {k:'G',one:'ein gelbes Feld',none:'kein gelbes Feld',two:'zweimal Gelb',css:'#e3b800',ink:'#1c2230',name:'gelb'}]}
 };
 function prep(C){
   const f=C.g==='f';
@@ -403,7 +404,7 @@ function prep(C){
     C.diff={label:`die beiden ${C.objPl} haben verschiedene ${C.attr}n`,dass:`die beiden ${C.objPl} verschiedene ${C.attr}n haben`}}
 }
 Object.values(CTX).forEach(prep);
-const URN_CTX=['lollis','schoko','skat','kugeln'];
+const URN_CTX=['stifte','socken','kugeln','skat'];
 const cntOf=id=>CTX[id].fixed||S.counts[id];
 function urnDesc(C,counts){return listDE(C.kinds.map((a,i)=>counts[i]?`${counts[i]} ${counts[i]===1?a.sg:a.pl}`:null).filter(Boolean))}
 
@@ -440,9 +441,9 @@ function subLabels(labs){const tot={},seen={};labs.forEach(l=>tot[l]=(tot[l]||0)
 /* =========================================================
    1. LAPLACE
    ========================================================= */
-const LP={dev:'sonder',sel:new Set(),ev:null,rad:5,urn:[3,2,1,0],faces:['S','I','E','B','E','N']};
-const DEVS=[['wuerfel','Würfel'],['sonder','Besonderer Würfel'],['muenze','Münze'],['rad','Glücksrad'],['urne','Urne'],['radu','Glücksrad (ungleich)']];
-const FACE_PRESETS=['S I E B E N','3 3 3 3 5 5','1 1 2 2 2 3','A N A N A S'];
+const LP={dev:'sonder',sel:new Set(),ev:null,rad:5,urn:[3,2,1,0],faces:['K','A','N','A','D','A']};
+const DEVS=[['wuerfel','Würfel'],['sonder','Besonderer Würfel'],['rad','Glücksrad'],['urne','Urne'],['radu','Glücksrad (ungleich)']];
+const FACE_PRESETS=['K A N A D A','1 1 2 2 2 3','2 2 4 4 4 6','K A F F E E'];
 const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,25],[72,25],[28,50],[72,50],[28,75],[72,75]]};
 const dieSVG=(n,s=62)=>`<svg viewBox="0 0 100 100" width="${s}" height="${s}" aria-label="Augenzahl ${n}"><rect x="5" y="5" width="90" height="90" rx="18" fill="#fff" stroke="#1c2230" stroke-width="4"/>${PIPS[n].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#1c2230"/>`).join('')}</svg>`;
 
@@ -478,7 +479,7 @@ function wheelSVG(o,{sel=new Set(),click=false,size=310}={}){
     const a1=a0+x.w/W*360,[x0,y0]=P(a0),[x1,y1]=P(a1),large=a1-a0>180?1:0,hue=(i*53+205)%360,on=sel.has(x.id);
     const d=`M${cx} ${cy}L${x0.toFixed(2)} ${y0.toFixed(2)}A${r} ${r} 0 ${large} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z`;
     const mid=(a0+a1)/2,tx=cx+r*.7*Math.sin(mid*Math.PI/180),ty=cy-r*.7*Math.cos(mid*Math.PI/180);
-    g+=`<g class="sector${on?' on':''}" ${click?`data-out="${x.id}"`:''}><path d="${d}" style="fill:${on?'var(--hl)':`hsl(${hue} 55% var(--wl))`}"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central">${x.lab}</text></g>`;
+    g+=`<g class="sector${on?' on':''}" ${click?`data-out="${x.id}"`:''}><path d="${d}" style="fill:${on?'var(--hl)':x.css||`hsl(${hue} 55% var(--wl))`}"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}"${x.css?' style="fill:#1c2230"':''} text-anchor="middle" dominant-baseline="central">${x.lab}</text></g>`;
     a0=a1;
   });
   return `<svg class="wheel" viewBox="0 0 300 312" width="${size}" style="max-width:100%">${g}<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="3"/><circle cx="${cx}" cy="${cy}" r="9" fill="var(--ink)"/><path d="M150 40 L137 6 L163 6Z" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/></svg>`;
@@ -552,9 +553,13 @@ function urnTree(kinds,counts,rep){
   });
   return{depth:2,kids};
 }
-const LED=[{lab:'R',css:'#e04646'},{lab:'G',css:'#2ea85c'},{lab:'B',css:'#3b74e0'}];
-function ledTree(){const mk=(prev,d)=>LED.filter(k=>k.lab!==prev).map(k=>({...k,p:new Fr(1,prev?2:3),kids:d<3?mk(k.lab,d+1):[]}));return{depth:3,kids:mk(null,1)}}
-const GRP=[{lab:'A',css:'#8a63d2',p:new Fr(1,6),faces:'1'},{lab:'B',css:'#1f9aa8',p:new Fr(3,6),faces:'2, 4 oder 6'},{lab:'C',css:'#d9822b',p:new Fr(2,6),faces:'3 oder 5'}];
+const RAD3=[['R','#ef8f8f'],['R','#ef8f8f'],['R','#ef8f8f'],['B','#94b6f2'],['B','#94b6f2'],['G','#f3d65a']].map(([l,c],i)=>({id:'r'+i,lab:l,css:c,w:1}));
+/* Dreimal ohne Zurücklegen ziehen (rote und blaue Kugeln) */
+const DK=[{lab:'R',css:'var(--c-r)'},{lab:'B',css:'var(--c-b)'}];
+function drawTree(cn,depth){const mk=(c,d)=>{const N=sum(c);return DK.map((k,i)=>{if(!c[i])return null;const c2=c.slice();c2[i]--;return{...k,p:new Fr(c[i],N),kids:d<depth&&sum(c2)?mk(c2,d+1):[]}}).filter(Boolean)};return{depth,kids:mk(cn,1)}}
+/* Glücksrad wählt die Urne: Feld A ist halb so groß wie das Rad, B ein Drittel, C ein Sechstel */
+const GRP=[{lab:'A',css:'#8a63d2',p:new Fr(1,2),faces:'Feld A: halbes Rad'},{lab:'B',css:'#1f9aa8',p:new Fr(1,3),faces:'Feld B: ein Drittel'},{lab:'C',css:'#d9822b',p:new Fr(1,6),faces:'Feld C: ein Sechstel'}];
+const GRPWHEEL=[{id:'A',lab:'A',w:3,css:'#c4b0ec'},{id:'B',lab:'B',w:2,css:'#9fd6dd'},{id:'C',lab:'C',w:1,css:'#f2c595'}];
 function gameTree(U){return{depth:2,kids:GRP.map(g=>{const[w,s]=U[g.lab],t=w+s,kids=[];if(w)kids.push({lab:'w',css:'#f4f4f4',ink:'#1c2230',p:new Fr(w,t),kids:[]});if(s)kids.push({lab:'s',css:'#20242c',p:new Fr(s,t),kids:[]});return{lab:g.lab,css:g.css,p:g.p,kids}})}}
 function leavesOf(T){const out=[];const rec=(n,path)=>{const P=[...path,n];if(!n.kids.length){out.push({labs:P.map(x=>x.lab),key:P.map(x=>x.lab).join(''),ps:P.map(x=>x.p),p:P.reduce((a,x)=>a.mul(x.p),ONE)});return}n.kids.forEach(k=>rec(k,P))};T.kids.forEach(k=>rec(k,[]));return out}
 const keysOf=(T,ev)=>new Set(leavesOf(T).filter(l=>ev.t(l.labs)).map(l=>l.key));
@@ -669,7 +674,7 @@ function urnInfo(mode){
   const a=D.drawn[0],A=C.kinds[a.i],c2=cn.slice();if(!rep)c2[a.i]--;
   if(D.drawn.length===1){
     if(rep)return `<p>Gezogen: <b>${A.sg}</b>. Notieren und <b>zurücklegen</b>.</p><p>${C.inBox} sind wieder ${urnDesc(C,c2)}. 2. Zug: ${probsTxt(C,c2)} <span class="muted">(wie beim 1. Zug)</span></p>`;
-    return `<p>Gezogen: <b>${A.sg}</b>. Sie bleibt draußen, also <b>nicht zurückgelegt</b>.</p><p>${C.inBox} sind nur noch ${urnDesc(C,c2)}, insgesamt ${N-1}. 2. Zug: ${probsTxt(C,c2)}</p><p class="muted">Der Nenner ist um 1 kleiner geworden, und von der Sorte ${A.name} ist eins weniger da.</p>`;
+    return `<p>Gezogen: <b>${A.sg}</b>. ${C.g==='m'?'Er':'Sie'} bleibt draußen, also <b>nicht zurückgelegt</b>.</p><p>${C.inBox} sind nur noch ${urnDesc(C,c2)}, insgesamt ${N-1}. 2. Zug: ${probsTxt(C,c2)}</p><p class="muted">Der Nenner ist um 1 kleiner geworden, und von der Sorte ${A.name} ist eins weniger da.</p>`;
   }
   const b=D.drawn[1],B=C.kinds[b.i],key=A.k+B.k,leaf=leavesOf(urnTree(C.kinds,cn,rep)).find(l=>l.key===key);
   const pr=ef(leaf.ps[0]).mul(ef(leaf.ps[1]));
@@ -707,14 +712,14 @@ function urnChanged(){urnReset('mit');urnReset('ohne');P4.sel=new Set();P4.ev=''
 /* =========================================================
    4. PFADREGELN
    ========================================================= */
-const P4={ctx:'lollis',rep:false,sel:new Set(),ev:'',comp:false,ctrl:false};
-const P4_CTX=['lollis','schoko','skat','kugeln','sieben','w35'];
+const P4={ctx:'stifte',rep:false,sel:new Set(),ev:'',comp:false,ctrl:false};
+const P4_CTX=['stifte','socken','kugeln','skat','w6','rad3'];
 function p4Tree(){const C=CTX[P4.ctx];return urnTree(C.kinds,cntOf(P4.ctx),C.die?true:P4.rep)}
 function p4Events(){const C=CTX[P4.ctx],T=p4Tree();return events(C,cntOf(P4.ctx)).filter(e=>!e.id.startsWith('seq')&&keysOf(T,e).size>0)}
 function renderPfad(){
   const v=$('#v-pfad'),C=CTX[P4.ctx],defs=p4Events();
   let h=`<div class="row"><span>Beispiel:</span>${ctxSelect('p4ctx',P4_CTX,P4.ctx)}</div>`;
-  if(C.die)h+=`<div class="note">${C.note} Zweimal würfeln ist wie Ziehen <b>mit</b> Zurücklegen.${P4.ctx==='w35'?dieTiles([3,3,3,3,5,5]):P4.ctx==='sieben'?letterTiles('SIEBEN'):''}</div>`;
+  if(C.die)h+=`<div class="note">${C.note} ${P4.ctx==='rad3'?'Zweimal drehen':'Zweimal würfeln'} ist wie Ziehen <b>mit</b> Zurücklegen.${P4.ctx==='w6'?dieTiles([1,2,3,4,5,6]):P4.ctx==='rad3'?`<div style="margin:.5rem 0 0">${wheelSVG(RAD3,{size:170})}</div>`:''}</div>`;
   else h+=`<div class="row">${counters('urn',C.kinds,S.counts[P4.ctx])}</div><div class="row"><span>Ziehen:</span><div class="seg"><button data-p4rep="1" class="${P4.rep?'on':''}">mit Zurücklegen</button><button data-p4rep="0" class="${!P4.rep?'on':''}">ohne Zurücklegen</button></div></div>`;
   h+=`<div class="row"><span>Ereignis E:</span><select id="p4ev" class="sel"><option value="">eigene Auswahl: Pfade antippen</option>${defs.map(d=>`<option value="${d.id}" ${P4.ev===d.id?'selected':''}>${d.label}</option>`).join('')}</select></div>`;
   $('.urnctl',v).innerHTML=h;
@@ -732,34 +737,35 @@ function renderPfad(){
 /* =========================================================
    5. MEHRSTUFIG
    ========================================================= */
-const MS={ex:'led',sel:new Set(),ev:'',comp:false,ctrl:false,U:{A:[3,3],B:[2,4],C:[4,2]}};
-const cntR=l=>l.filter(x=>x==='R').length;
-const LED_EV=[
-  {id:'rgb',label:'Reihenfolge R, G, B',dass:'die Leuchte in der Reihenfolge R, G, B leuchtet',t:l=>l.join('')==='RGB'},
-  {id:'r2',label:'zweimal rot',dass:'die Leuchte zweimal rot leuchtet',t:l=>cntR(l)===2},
-  {id:'drei',label:'drei verschiedene Farben',dass:'die Leuchte in drei verschiedenen Farben leuchtet',t:l=>new Set(l).size===3},
-  {id:'zwei',label:'nur zwei verschiedene Farben',dass:'insgesamt nur zwei verschiedene Farben leuchten',t:l=>new Set(l).size===2},
-  {id:'r3',label:'nur rot',dass:'die Leuchte nur rot leuchtet',t:l=>cntR(l)===3},
-  {id:'min',label:'mindestens einmal rot',dass:'die Leuchte mindestens einmal rot leuchtet',t:l=>cntR(l)>0},
-  {id:'kein',label:'keinmal rot',dass:'die Leuchte keinmal rot leuchtet',t:l=>cntR(l)===0},
-  {id:'start',label:'beginnt mit rot',dass:'die Leuchte mit Rot beginnt',t:l=>l[0]==='R'}];
+const MS={ex:'drei',sel:new Set(),ev:'',comp:false,ctrl:false,D:[3,2],U:{A:[2,4],B:[3,3],C:[5,1]}};
+const cntB=l=>l.filter(x=>x==='B').length;
+const DREI_EV=[
+  {id:'r3',label:'dreimal rot',dass:'dreimal eine rote Kugel gezogen wird',t:l=>cntB(l)===0&&l.length===3},
+  {id:'g2',label:'genau zwei rote Kugeln',dass:'genau zwei rote Kugeln gezogen werden',t:l=>l.length-cntB(l)===2},
+  {id:'g1',label:'genau eine rote Kugel',dass:'genau eine rote Kugel gezogen wird',t:l=>l.length-cntB(l)===1},
+  {id:'minb',label:'mindestens eine blaue Kugel',dass:'mindestens eine blaue Kugel gezogen wird',t:l=>cntB(l)>0},
+  {id:'last',label:'die 3. Kugel ist blau',dass:'die dritte gezogene Kugel blau ist',t:l=>l[2]==='B'},
+  {id:'rbr',label:'Reihenfolge R, B, R',dass:'in der Reihenfolge rot, blau, rot gezogen wird',t:l=>l.join('')==='RBR'},
+  {id:'gleich',label:'alle drei Kugeln gleichfarbig',dass:'alle drei Kugeln dieselbe Farbe haben',t:l=>new Set(l).size===1}];
 const GAME_EV=[
   {id:'win',label:'gewinnen (weiße Kugel)',dass:'man gewinnt',t:l=>l[1]==='w'},
   {id:'lose',label:'verlieren (schwarze Kugel)',dass:'man verliert',t:l=>l[1]==='s'},
   {id:'C',label:'aus Urne C ziehen',dass:'aus Urne C gezogen wird',t:l=>l[0]==='C'},
-  {id:'Aw',label:'eine 1 würfeln und gewinnen',dass:'man eine 1 würfelt und gewinnt',t:l=>l.join('')==='Aw'},
-  {id:'Bs',label:'eine gerade Zahl würfeln und verlieren',dass:'man eine gerade Augenzahl würfelt und verliert',t:l=>l.join('')==='Bs'},
-  {id:'ugw',label:'eine ungerade Zahl würfeln und gewinnen',dass:'man eine ungerade Augenzahl würfelt und gewinnt',t:l=>l[0]!=='B'&&l[1]==='w'}];
-const msTree=()=>MS.ex==='led'?ledTree():gameTree(MS.U);
-const msEvents=()=>MS.ex==='led'?LED_EV:GAME_EV;
+  {id:'Aw',label:'Feld A und gewinnen',dass:'das Glücksrad auf A stehen bleibt und man gewinnt',t:l=>l.join('')==='Aw'},
+  {id:'Bs',label:'Feld B und verlieren',dass:'das Glücksrad auf B stehen bleibt und man verliert',t:l=>l.join('')==='Bs'},
+  {id:'nAw',label:'nicht Feld A und gewinnen',dass:'das Glücksrad nicht auf A stehen bleibt und man trotzdem gewinnt',t:l=>l[0]!=='A'&&l[1]==='w'}];
+const msTree=()=>MS.ex==='drei'?drawTree(MS.D,3):gameTree(MS.U);
+const msEvents=()=>MS.ex==='drei'?DREI_EV.filter(e=>keysOf(drawTree(MS.D,3),e).size>0):GAME_EV;
 function gameDesc(U){const k=(n,c)=>`${n} ${c}${n===1?' Kugel':' Kugeln'}`;return GRP.map(g=>`Urne ${g.lab}: ${listDE([U[g.lab][0]?k(U[g.lab][0],'weiße'):null,U[g.lab][1]?k(U[g.lab][1],'schwarze'):null].filter(Boolean))}`).join('; ')}
-function urnsVis(U){return `<div class="urns">${GRP.map(g=>`<div class="murn"><h3>Urne ${g.lab}</h3><div class="small muted">Augenzahl ${g.faces}</div>${ballRow([{k:'',css:'#f4f4f4'},{k:'',css:'#20242c'}],U[g.lab])}</div>`).join('')}</div>`}
+function urnsVis(U){return `<div class="urns">${GRP.map(g=>`<div class="murn"><h3>Urne ${g.lab}</h3><div class="small muted">${g.faces}</div>${ballRow([{k:'',css:'#f4f4f4'},{k:'',css:'#20242c'}],U[g.lab])}</div>`).join('')}</div>`}
 function renderMulti(){
   const v=$('#v-multi');
-  let h=`<div class="row"><div class="seg"><button data-msex="led" class="${MS.ex==='led'?'on':''}">LED-Leuchte (3 Stufen)</button><button data-msex="spiel" class="${MS.ex==='spiel'?'on':''}">Würfel wählt die Urne</button></div></div>`;
-  if(MS.ex==='led')h+=`<div class="note">Eine LED leuchtet rot (R), grün (G) oder blau (B), jeweils gleich wahrscheinlich. Alle 5 s wechselt sie zufällig zu einer <b>anderen</b> Farbe. Der Baum zeigt die ersten 15 s.</div>`;
-  else{
-    h+=`<div class="note">Zuerst wird gewürfelt. Bei 1 zieht man aus Urne A, bei 2, 4 oder 6 aus Urne B, bei 3 oder 5 aus Urne C. Eine weiße Kugel gewinnt.</div>${urnsVis(MS.U)}`;
+  let h=`<div class="row"><div class="seg"><button data-msex="drei" class="${MS.ex==='drei'?'on':''}">Dreimal ziehen (3 Stufen)</button><button data-msex="spiel" class="${MS.ex==='spiel'?'on':''}">Glücksrad wählt die Urne</button></div></div>`;
+  if(MS.ex==='drei'){
+    h+=`<div class="note">In einer Urne liegen ${MS.D[0]} rote und ${MS.D[1]} blaue Kugeln. Es werden nacheinander drei Kugeln <b>ohne</b> Zurücklegen gezogen. Die Wahrscheinlichkeiten jeder Stufe hängen davon ab, was vorher gezogen wurde.</div>${ballRow([{k:'R',css:'var(--c-r)'},{k:'B',css:'var(--c-b)'}],MS.D)}`;
+    h+=`<div class="row">${['rot','blau'].map((n,i)=>`<div class="counter"><span class="cname">${n}</span><button class="cbtn" data-msd="${i}" data-d="-1">−</button><span class="cball" style="background:${DK[i].css};color:#fff">${MS.D[i]}</span><button class="cbtn" data-msd="${i}" data-d="1">+</button></div>`).join('')}</div>`;
+  }else{
+    h+=`<div class="note">Zuerst wird das Glücksrad gedreht. Bleibt es auf A stehen, zieht man aus Urne A, bei B aus Urne B, bei C aus Urne C. Eine weiße Kugel gewinnt.</div><div style="margin:.3rem 0">${wheelSVG(GRPWHEEL,{size:170})}</div>${urnsVis(MS.U)}`;
     h+=`<div class="row">${GRP.map(g=>`<div class="counter"><span class="cname">${g.lab} weiß</span><button class="cbtn" data-mscnt="${g.lab}" data-i="0" data-d="-1">−</button><span class="cball" style="background:#f4f4f4;color:#1c2230">${MS.U[g.lab][0]}</span><button class="cbtn" data-mscnt="${g.lab}" data-i="0" data-d="1">+</button><span class="cname" style="margin-left:.4rem">schwarz</span><button class="cbtn" data-mscnt="${g.lab}" data-i="1" data-d="-1">−</button><span class="cball" style="background:#20242c;color:#fff">${MS.U[g.lab][1]}</span><button class="cbtn" data-mscnt="${g.lab}" data-i="1" data-d="1">+</button></div>`).join('')}</div>`;
   }
   h+=`<div class="row"><span>Ereignis E:</span><select id="msev" class="sel"><option value="">eigene Auswahl: Pfade antippen</option>${msEvents().map(d=>`<option value="${d.id}" ${MS.ev===d.id?'selected':''}>${d.label}</option>`).join('')}</select></div>`;
@@ -779,7 +785,7 @@ function renderMulti(){
    6. AUFGABEN
    ========================================================= */
 const TK={topic:'mix',lvl:1,t:null,show:false};
-const WORDS=['SIEBEN','BANANE','ANANAS','KLASSE','KAKADU','TOMATE','PAPAYA'];
+const WORDS=['KANADA','KAFFEE','SOMMER','HAMMER','KAKTUS','TUNNEL','PIRATE'];
 const LCOL=['#7c5cd6','#d9622b','#2f8f9d','#b0479a'];
 const L=(tag,html,cls='')=>`<div class="line"><span class="tag ${cls}">${tag}</span> ${html}</div>`;
 const pOf=(T,keys)=>fsum(leavesOf(T).filter(l=>keys.has(l.key)).map(l=>l.p));
@@ -818,7 +824,7 @@ function twoTask(C,counts,rep,ev,intro){
       return out}};
 }
 function validEv(C,counts,rep,ev){const T=urnTree(C.kinds,counts,rep),k=keysOf(T,ev);if(!k.size)return false;const p=pOf(T,k);return p.n<p.d}
-function randCounts(id){return{lollis:[rnd(2,6),rnd(1,5),rnd(1,4),0],schoko:[rnd(2,6),rnd(2,6),rnd(1,5),rnd(1,5)],skat:[8,8,8,8],kugeln:[rnd(1,4),rnd(1,4),rnd(0,3),0]}[id]}
+function randCounts(id){return{stifte:[rnd(2,6),rnd(1,5),rnd(1,4),0],socken:[rnd(2,6),rnd(2,6),rnd(1,5),rnd(1,4)],skat:[8,8,8,8],kugeln:[rnd(1,4),rnd(1,4),rnd(0,3),0]}[id]}
 function urnEventTask(ids,rep,pool){
   for(let t=0;t<400;t++){
     const id=pick(ids),C=CTX[id],cn=randCounts(id),r=rep===null?Math.random()<.5:rep;
@@ -855,49 +861,74 @@ function twoTaskDie(w,kinds,counts,ev,used){
       if(ev.id.startsWith('min')){const k=ev.m[0],kk=leavesOf(Tf()).filter(l=>!l.labs.includes(k)),pk=fsum(kk.map(l=>l.p));out.push(L('Alternative',`1 − P(${kinds[0].none}, zweimal) = 1 − ${F(pk)} = <span class="result">${R(new Fr(pk.d-pk.n,pk.d))}</span>`,'tc'))}
       return out}};
 }
-function netDieTask(lvl,single){
-  for(let t=0;t<200;t++){
-    const a=rnd(1,5),b=rnd(a+1,6),ca=rnd(2,5),cb=6-ca,faces=[...Array(ca).fill(a),...Array(cb).fill(b)];
-    const C={kinds:[{k:''+a,one:`eine ${a}`,none:`keine ${a}`,two:`zweimal die ${a}`,css:'#2f8f9d',name:''+a},{k:''+b,one:`eine ${b}`,none:`keine ${b}`,two:`zweimal die ${b}`,css:'#b0479a',name:''+b}],v1:'fällt',v2:'fallen',twoV:'fällt',die:true,
-      extra:[2*a,a+b,2*b].map(s=>({id:'sum'+s,kind:'sum',label:`die Augensumme ist ${s}`,dass:`die Augensumme ${s} beträgt`,t:l=>+l[0]+ +l[1]===s}))};
-    const counts=[ca,cb],evs=events(C,counts).filter(e=>(lvl===1?['sum','seq','zw']:['sum','min','gen']).some(p=>e.id.startsWith(p)));
-    const ev=pick(evs);if(!validEv(C,counts,true,ev))continue;
-    const Tf=()=>urnTree(C.kinds,counts,true),keys=keysOf(Tf(),ev);
-    if(single){const x=pick([a,b]),cx=x===a?ca:cb;
-      return{text:`Das Netz eines besonderen Würfels zeigt ${ca}-mal die Augenzahl ${a} und ${cb}-mal die Augenzahl ${b}. Mit welcher Wahrscheinlichkeit fällt beim einmaligen Werfen die Augenzahl ${x}?`,vis:dieTiles(faces),
-        sol:()=>lapSol(faces.map((f,i)=>f+`<sub>${i+1}</sub>`),faces.map(f=>f===x),`Die ${x} steht auf ${cx} der 6 gleich wahrscheinlichen Seiten.`)}}
-    return{text:`Das Netz eines besonderen Würfels zeigt ${ca}-mal die Augenzahl ${a} und ${cb}-mal die Augenzahl ${b}. Der Würfel wird zweimal geworfen. Bestimme die Wahrscheinlichkeit dafür, dass ${ev.dass}.`,vis:dieTiles(faces),tree:()=>treeSVG(Tf(),{sel:keys}),sol:()=>calcLines(Tf(),keys,`„${ev.label}“`)};
+function specialDieTask(lvl,single){
+  const col=['#2f8f9d','#b0479a','#d9822b'],word=n=>['','einmal','zweimal','dreimal','viermal'][n];
+  for(let t=0;t<300;t++){
+    const v=[];while(v.length<3){const x=rnd(1,6);if(!v.includes(x))v.push(x)}v.sort((a,b)=>a-b);
+    const ca=rnd(1,4),cb=rnd(1,5-ca),cs=[ca,cb,6-ca-cb],faces=v.flatMap((x,i)=>Array(cs[i]).fill(x));
+    const desc=listDE(v.map((x,i)=>`${word(cs[i])} die ${x}`));
+    if(single){
+      const ev=pick([{q:`die ${v[0]}`,f:x=>x===v[0]},{q:`eine Zahl größer als ${v[0]}`,f:x=>x>v[0]},{q:'eine gerade Zahl',f:x=>x%2===0},{q:`keine ${v[2]}`,f:x=>x!==v[2]}]);
+      const inE=faces.map(ev.f);if(!inE.some(Boolean)||inE.every(Boolean))continue;
+      return{text:`Ein besonderer Würfel trägt auf seinen sechs Seiten ${desc}. Er wird einmal geworfen. Mit welcher Wahrscheinlichkeit fällt ${ev.q}?`,vis:dieTiles(faces),
+        sol:()=>lapSol(faces.map((f,i)=>f+`<sub>${i+1}</sub>`),inE,'Jede der 6 Seiten ist gleich wahrscheinlich. Gleiche Zahlen auf verschiedenen Seiten werden einzeln gezählt.')};
+    }
+    const sums=[...new Set(v.flatMap(a=>v.map(b=>a+b)))];
+    const C={kinds:v.map((x,i)=>({k:''+x,one:`eine ${x}`,none:`keine ${x}`,two:`zweimal die ${x}`,css:col[i],name:''+x})),v1:'fällt',v2:'fallen',twoV:'fällt',die:true,
+      same:{label:'zweimal dieselbe Augenzahl',dass:'zweimal dieselbe Augenzahl fällt'},diff:{label:'zwei verschiedene Augenzahlen',dass:'zwei verschiedene Augenzahlen fallen'},
+      extra:sums.map(s=>({id:'sum'+s,kind:'sum',label:`Augensumme ${s}`,dass:`die Augensumme ${s} beträgt`,t:l=>+l[0]+ +l[1]===s}))};
+    const pool=lvl===1?['sum','seq','zw']:['sum','min','gen','diff','kein'];
+    const ev=pick(events(C,cs).filter(e=>pool.some(p=>e.id.startsWith(p))));
+    if(!ev||!validEv(C,cs,true,ev))continue;
+    const Tf=()=>urnTree(C.kinds,cs,true),keys=keysOf(Tf(),ev);
+    return{text:`Ein besonderer Würfel trägt auf seinen sechs Seiten ${desc}. Er wird zweimal geworfen. Bestimme die Wahrscheinlichkeit dafür, dass ${ev.dass}.`,vis:dieTiles(faces),tree:()=>treeSVG(Tf(),{sel:keys}),
+      sol:()=>{const out=calcLines(Tf(),keys,`„${ev.label}“`);
+        if(ev.id.startsWith('min')){const k=ev.m[0],pk=fsum(leavesOf(Tf()).filter(l=>!l.labs.includes(k)).map(l=>l.p));out.push(L('Alternative',`Mit dem Gegenereignis „zweimal keine ${k}“: P(E) = 1 − ${F(pk)} = <span class="result">${R(new Fr(pk.d-pk.n,pk.d))}</span>`,'tc'))}
+        return out}};
   }
 }
-function wheelTask(lvl){
-  const evs1=[()=>{const z=rnd(1,5)*10+rnd(1,5);return{dass:`man die Zahl ${z} erhält`,f:(x,y)=>x*10+y===z}},
-    ()=>({dass:'die Zehnerstelle doppelt so groß wie die Einerstelle ist',f:(x,y)=>x===2*y}),
-    ()=>({dass:'beide Ziffern gleich sind',f:(x,y)=>x===y}),
-    ()=>({dass:'die Zahl gerade ist',f:(x,y)=>y%2===0})];
-  const evs2=[()=>({dass:'die Zahl durch 11 teilbar ist',f:(x,y)=>(10*x+y)%11===0}),
-    ()=>{const k=rnd(2,4);return{dass:`die Zahl größer als ${k}0 ist`,f:(x,y)=>10*x+y>k*10}},
-    ()=>({dass:'die Einerstelle kleiner als die Zehnerstelle ist',f:(x,y)=>y<x}),
-    ()=>{const s=rnd(4,8);return{dass:`die Summe der beiden Ziffern ${s} ergibt`,f:(x,y)=>x+y===s}},
-    ()=>({dass:'die Zahl eine Primzahl ist',f:(x,y)=>isPrime(10*x+y)})];
+/* Zwei faire Würfel: 36 gleich wahrscheinliche Paare */
+function diceGrid(f){
+  let h='<table style="border-collapse:collapse;margin:.4rem 0;font-family:\'Source Code Pro\',monospace;font-size:.85rem"><tr><td></td>'+range(6).map(y=>`<td style="padding:.15rem .4rem;color:var(--c-b);font-weight:700;text-align:center">${y}</td>`).join('')+'</tr>';
+  for(let x=1;x<=6;x++)h+=`<tr><td style="padding:.15rem .4rem;color:var(--c-r);font-weight:700">${x}</td>`+range(6).map(y=>`<td style="width:2rem;height:1.7rem;text-align:center;border:1px solid var(--line);${f(x,y)?'background:var(--hl-soft);font-weight:700':'color:var(--muted)'}">${f(x,y)?'✓':''}</td>`).join('')+'</tr>';
+  return h+'</table><div class="small muted">Zeilen: roter Würfel, Spalten: blauer Würfel</div>';
+}
+function twoDiceTask(lvl){
+  const evs1=[()=>{const s=rnd(3,11);return{dass:`die Augensumme ${s} beträgt`,f:(x,y)=>x+y===s}},
+    ()=>({dass:'ein Pasch fällt, also zweimal dieselbe Augenzahl',f:(x,y)=>x===y}),
+    ()=>({dass:'beide Augenzahlen gerade sind',f:(x,y)=>x%2===0&&y%2===0}),
+    ()=>({dass:'der rote Würfel eine größere Augenzahl zeigt als der blaue',f:(x,y)=>x>y})];
+  const evs2=[()=>({dass:'das Produkt der beiden Augenzahlen gerade ist',f:(x,y)=>x*y%2===0,gegen:['beide Augenzahlen ungerade',9]}),
+    ()=>{const k=rnd(8,10);return{dass:`die Augensumme mindestens ${k} beträgt`,f:(x,y)=>x+y>=k}},
+    ()=>({dass:'sich die beiden Augenzahlen um genau 1 unterscheiden',f:(x,y)=>Math.abs(x-y)===1}),
+    ()=>({dass:'mindestens eine Sechs fällt',f:(x,y)=>x===6||y===6,gegen:['keine Sechs',25]}),
+    ()=>({dass:'die Augensumme eine Primzahl ist',f:(x,y)=>isPrime(x+y)})];
   const ev=pick(lvl===1?evs1:evs2)();
-  const all=[];for(let x=1;x<=5;x++)for(let y=1;y<=5;y++)all.push([x,y]);
-  const E=all.filter(([x,y])=>ev.f(x,y)).map(([x,y])=>10*x+y);
-  return{text:`Ein Glücksrad hat fünf gleich große Felder mit den Ziffern 1, 2, 3, 4 und 5. Es wird zweimal gedreht. Die erste Drehung legt die Zehnerstelle, die zweite die Einerstelle einer zweistelligen Zahl fest. Bestimme die Wahrscheinlichkeit dafür, dass ${ev.dass}.`,
-    vis:`<div style="margin:.5rem 0">${wheelSVG(range(5).map(n=>({id:''+n,lab:''+n,w:1})),{size:190})}</div>`,
-    sol:()=>[L('Ergebnisse','Es gibt 5 · 5 = 25 gleich wahrscheinliche Zahlen von 11 bis 55. Jede hat die Wahrscheinlichkeit '+F(new Fr(1,5))+' · '+F(new Fr(1,5))+' = '+F(new Fr(1,25))+'.'),
-      L('Ereignis',`Günstig: ${E.length?E.join(', '):'keine'} <span class="muted">→ ${E.length} Zahlen</span>`),
-      L('Ergebnis',`P(E) = ${E.length} · ${F(new Fr(1,5))} · ${F(new Fr(1,5))} = <span class="result">${chain(new Fr(E.length,25))}</span>`)]};
+  const all=[];for(let x=1;x<=6;x++)for(let y=1;y<=6;y++)all.push([x,y]);
+  const E=all.filter(([x,y])=>ev.f(x,y)).map(([x,y])=>`(${x}|${y})`);
+  return{text:`Ein roter und ein blauer Würfel werden gleichzeitig geworfen. Bestimme die Wahrscheinlichkeit dafür, dass ${ev.dass}.`,vis:dieTiles([1,2,3,4,5,6]),
+    sol:()=>{const out=[L('Ergebnisse',`Es gibt 6 · 6 = 36 gleich wahrscheinliche Paare (rot|blau). Jedes hat die Wahrscheinlichkeit ${F(new Fr(1,6))} · ${F(new Fr(1,6))} = ${F(new Fr(1,36))}.`),
+      L('Tabelle',diceGrid(ev.f)),
+      L('Ereignis',`Günstig: ${E.length<=18?E.join(', '):E.length+' Paare (in der Tabelle markiert)'} <span class="muted">→ ${E.length} Paare</span>`),
+      L('Laplace',`P(E) = <span class="result">${chain(new Fr(E.length,36))}</span>`)];
+      if(ev.gegen)out.push(L('Alternative',`Gegenereignis „${ev.gegen[0]}“: ${ev.gegen[1]} Paare, also P(E) = 1 − ${F(new Fr(ev.gegen[1],36))} = <span class="result">${R(new Fr(36-ev.gegen[1],36))}</span>`,'tc'));
+      return out}};
+}
+function urnOne(ids,neg){
+  const id=pick(ids),C=CTX[id],cn=randCounts(id),i=pick(cn.map((c,j)=>c?j:-1).filter(j=>j>=0)),a=C.kinds[i],N=sum(cn),art=C.g==='f'?'eine':'ein';
+  if(!neg)return{text:`${C.box} befinden sich ${urnDesc(C,cn)}. Es wird zufällig ${art} ${C.obj} gezogen. Mit welcher Wahrscheinlichkeit ist es ${a.one}?`,vis:ballRow(C.kinds,cn),
+    sol:()=>[L('Möglich',`Insgesamt ${N} ${C.objPl}, jede${C.g==='f'?'':'r'} wird mit gleicher Wahrscheinlichkeit gezogen.`),L('Günstig',`${cn[i]} ${cn[i]===1?a.sg:a.pl}`),L('Laplace',`P(E) = <span class="result">${chain(new Fr(cn[i],N))}</span>`)]};
+  return{text:`${C.box} befinden sich ${urnDesc(C,cn)}. Es wird zufällig ${art} ${C.obj} gezogen. Mit welcher Wahrscheinlichkeit ist es ${a.none}?`,vis:ballRow(C.kinds,cn),
+    sol:()=>[L('Günstig',`Alle außer den ${a.pl}: ${N} − ${cn[i]} = ${N-cn[i]}`),L('Laplace',`P = <span class="result">${chain(new Fr(N-cn[i],N))}</span>`),L('Alternative',`P = 1 − ${F(new Fr(cn[i],N))} = ${R(new Fr(N-cn[i],N))}`,'tc')]};
 }
 function genLap(lvl){
   if(lvl===1){
-    const v=pick(['word','net','urn','die']);
+    const v=pick(['word','die3','urn','die']);
     if(v==='word'){const w=pick(WORDS),ls=[...new Set(w)],X=pick(ls),Y=pick(ls.filter(l=>l!==X));
       const ev=pick([{q:`ein ${X}`,f:c=>c===X},{q:`ein ${X} oder ein ${Y}`,f:c=>c===X||c===Y},{q:`kein ${X}`,f:c=>c!==X}]);
       return{text:`Ein Würfel ist mit den Buchstaben ${[...w].join(', ')} beschriftet und wird einmal geworfen. Mit welcher Wahrscheinlichkeit fällt ${ev.q}?`,vis:letterTiles(w),sol:()=>lapSol(subLabels([...w]),[...w].map(ev.f),'Gleiche Buchstaben auf verschiedenen Seiten werden einzeln gezählt.')}}
-    if(v==='net')return netDieTask(1,true);
-    if(v==='urn'){const id=pick(['lollis','kugeln','schoko']),C=CTX[id],cn=randCounts(id),i=pick(cn.map((c,j)=>c?j:-1).filter(j=>j>=0)),a=C.kinds[i],N=sum(cn);
-      return{text:`${C.box} befinden sich ${urnDesc(C,cn)}. Es wird zufällig ${C.g==='f'?'eine':'ein'} ${C.obj} gezogen. Mit welcher Wahrscheinlichkeit ist es ${a.one}?`,vis:ballRow(C.kinds,cn),
-        sol:()=>[L('Möglich',`Insgesamt ${N} ${C.objPl}, jede${C.g==='f'?'':'r'} wird mit gleicher Wahrscheinlichkeit gezogen.`),L('Günstig',`${cn[i]} ${cn[i]===1?a.sg:a.pl}`),L('Laplace',`P(E) = <span class="result">${chain(new Fr(cn[i],N))}</span>`)]}}
+    if(v==='die3')return specialDieTask(1,true);
+    if(v==='urn')return urnOne(['stifte','kugeln','socken'],false);
     const ev=pick([{q:'eine gerade Augenzahl',f:n=>n%2===0},{q:'eine Primzahl',f:isPrime},{q:'eine Zahl größer als 4',f:n=>n>4},{q:'eine durch 3 teilbare Zahl',f:n=>n%3===0}]);
     return{text:`Ein fairer Würfel wird einmal geworfen. Mit welcher Wahrscheinlichkeit fällt ${ev.q}?`,sol:()=>lapSol(range(6),range(6).map(ev.f))};
   }
@@ -905,49 +936,60 @@ function genLap(lvl){
   if(v==='card'){for(;;){const N=pick([12,15,18,20,24,30]),k=pick([3,4,5,6]);
     const ev=pick([{d:`ein Vielfaches von ${k}`,f:n=>n%k===0},{d:'eine Primzahl',f:isPrime},{d:`ein Teiler von ${N}`,f:n=>N%n===0},{d:'eine Quadratzahl',f:n=>Number.isInteger(Math.sqrt(n))}]);
     const om=range(N),inE=om.map(ev.f);if(inE.some(Boolean)&&!inE.every(Boolean))return{text:`Auf ${N} Karten stehen die Zahlen 1 bis ${N}. Eine Karte wird zufällig gezogen. Mit welcher Wahrscheinlichkeit ist die Zahl ${ev.d}?`,sol:()=>lapSol(om,inE)}}}
-  if(v==='gegen'){const ps=[new Fr(7,10),new Fr(3,5),new Fr(4,5),new Fr(2,3),new Fr(3,4),new Fr(5,8)],p=pick(ps),an=pick([['Spatzen','Max beobachtet jeden Morgen sein Vogelhäuschen.'],['Regen','Ein Wetterbericht wird ausgewertet.'],['Verspätung','Ein Bus wird jeden Morgen beobachtet.']]);
-    const txt=an[0]==='Spatzen'?['Spatzen zu sehen','keine Spatzen zu sehen']:an[0]==='Regen'?['dass es morgen regnet','dass es morgen nicht regnet']:['dass der Bus Verspätung hat','dass der Bus pünktlich ist'];
-    return{text:`${an[1]} Die Wahrscheinlichkeit, ${txt[0]}, beträgt ${F(p)}. Wie groß ist die Wahrscheinlichkeit, ${txt[1]}?`,sol:()=>[L('Gegenereignis',`Das gesuchte Ereignis ist das Gegenereignis.`,'tc'),L('Ergebnis',`P = 1 − ${F(p)} = <span class="result">${R(new Fr(p.d-p.n,p.d))}</span>`)]}}
+  if(v==='gegen'){const p=pick([new Fr(7,10),new Fr(3,5),new Fr(4,5),new Fr(2,3),new Fr(3,4),new Fr(5,8),new Fr(9,10)]);
+    const an=pick([['Ein Wetterbericht wird ausgewertet.','dass es morgen regnet','dass es morgen nicht regnet'],
+      ['Ein Schulbus wird jeden Morgen beobachtet.','dass der Bus Verspätung hat','dass der Bus pünktlich ist'],
+      ['Auf einer Packung Tomatensamen steht die Keimwahrscheinlichkeit.','dass ein Samen keimt','dass ein Samen nicht keimt'],
+      ['Eine Fußballerin übt Elfmeter.','dass sie trifft','dass sie nicht trifft']]);
+    return{text:`${an[0]} Die Wahrscheinlichkeit, ${an[1]}, beträgt ${F(p)}. Wie groß ist die Wahrscheinlichkeit, ${an[2]}?`,sol:()=>[L('Gegenereignis',`Das gesuchte Ereignis ist das Gegenereignis.`,'tc'),L('Ergebnis',`P = 1 − ${F(p)} = <span class="result">${R(new Fr(p.d-p.n,p.d))}</span>`)]}}
   if(v==='word2'){const w=pick(WORDS);const vow=[...w].map(c=>'AEIOU'.includes(c));if(vow.every(Boolean)||!vow.some(Boolean))return genLap(2);
     return{text:`Ein Würfel ist mit den Buchstaben ${[...w].join(', ')} beschriftet. Mit welcher Wahrscheinlichkeit fällt beim einmaligen Werfen ein Vokal, mit welcher ein Konsonant?`,vis:letterTiles(w),
       sol:()=>{const k=vow.filter(Boolean).length;return[...lapSol(subLabels([...w]),vow,'Vokale sind A, E, I, O, U.'),L('Gegenereignis',`Konsonant: P = 1 − ${F(new Fr(k,6).red())} = <span class="result">${R(new Fr(6-k,6))}</span>`,'tc')]}}}
-  const id=pick(['lollis','schoko']),C=CTX[id],cn=randCounts(id),i=pick(cn.map((c,j)=>c?j:-1).filter(j=>j>=0)),a=C.kinds[i],N=sum(cn);
-  return{text:`${C.box} befinden sich ${urnDesc(C,cn)}. Es wird zufällig ${C.g==='f'?'eine':'ein'} ${C.obj} gezogen. Mit welcher Wahrscheinlichkeit ist es ${a.none}?`,vis:ballRow(C.kinds,cn),
-    sol:()=>[L('Günstig',`Alle außer den ${a.pl}: ${N} − ${cn[i]} = ${N-cn[i]}`),L('Laplace',`P = <span class="result">${chain(new Fr(N-cn[i],N))}</span>`),L('Alternative',`P = 1 − ${F(new Fr(cn[i],N))} = ${R(new Fr(N-cn[i],N))}`,'tc')]};
+  return urnOne(['stifte','socken'],true);
 }
-const genMit=lvl=>{const v=pick(['letter','net','wheel','urn']);return v==='letter'?letterDieTask(lvl):v==='net'?netDieTask(lvl):v==='wheel'?wheelTask(lvl):urnEventTask(['kugeln','lollis'],true,lvl===1?['zw','seq','und']:['same','diff','min','kein','gen'])};
+const genMit=lvl=>{const v=pick(['letter','die3','dice','urn']);return v==='letter'?letterDieTask(lvl):v==='die3'?specialDieTask(lvl):v==='dice'?twoDiceTask(lvl):urnEventTask(['kugeln','stifte'],true,lvl===1?['zw','seq','und']:['same','diff','min','kein','gen'])};
 const genOhne=lvl=>urnEventTask(URN_CTX,false,lvl===1?['zw','und','seq']:['same','diff','gen','min','kein','und']);
 function genPfad(lvl){
-  if(lvl===2&&Math.random()<.25){
-    const ps=[new Fr(7,10),new Fr(3,5),new Fr(4,5),new Fr(2,3)],qs=[new Fr(1,5),new Fr(1,4),new Fr(2,5),new Fr(1,3)],p=pick(ps),q=pick(qs);
-    const nq=new Fr(q.d-q.n,q.d),np=new Fr(p.d-p.n,p.d);
-    const T={depth:2,kids:[{lab:'S',css:'#8b5a2b',p,kids:[{lab:'M',css:'#2f6fdb',p:q,kids:[]},{lab:'m',css:'var(--rest)',p:nq,kids:[]}]},{lab:'s',css:'var(--rest)',p:np,kids:[{lab:'M',css:'#2f6fdb',p:q,kids:[]},{lab:'m',css:'var(--rest)',p:nq,kids:[]}]}]};
-    return{text:`Max beobachtet jeden Morgen sein Vogelhäuschen. Die Wahrscheinlichkeit, Spatzen zu sehen, beträgt ${F(p)}, für Meisen beträgt sie ${F(q)}. Beides soll unabhängig voneinander sein. Wie groß ist die Wahrscheinlichkeit, morgens Spatzen, aber keine Meisen zu sehen?`,
-      tree:()=>treeSVG(T,{sel:new Set(['Sm'])}),
-      sol:()=>[L('Bezeichnungen','S: Spatzen, s: keine Spatzen, M: Meisen, m: keine Meisen'),L('Gegenereignis',`P(keine Meisen) = 1 − ${F(q)} = ${F(nq)}`,'tc'),L('1. Pfadregel',`P(Sm) = ${F(p)} · ${F(nq)} = <span class="result">${chain(p.mul(nq))}</span>`)]};
+  if(lvl===2&&Math.random()<.3){
+    const ps=[new Fr(1,2),new Fr(2,3),new Fr(3,5),new Fr(3,4),new Fr(2,5)],p=pick(ps),q=pick(ps.filter(x=>x!==p)),np=new Fr(p.d-p.n,p.d),nq=new Fr(q.d-q.n,q.d);
+    const g={lab:'G',css:'#2e9a4a'},r={lab:'R',css:'#d33a3a'},kids=()=>[{...g,p:q,kids:[]},{...r,p:nq,kids:[]}];
+    const Tr={depth:2,kids:[{...g,p,kids:kids()},{...r,p:np,kids:kids()}]};
+    const v=pick([{dass:'die erste Ampel Grün und die zweite Rot zeigt',label:'erst Grün, dann Rot',k:['GR']},{dass:'Mia genau einmal bei Grün durchfahren kann',label:'genau einmal Grün',k:['GR','RG']},{dass:'Mia mindestens einmal an einer roten Ampel warten muss',label:'mindestens einmal Rot',k:['GR','RG','RR'],alt:true}]);
+    const keys=new Set(v.k);
+    return{text:`Auf Mias Schulweg liegen zwei Ampeln. Wenn sie mit dem Fahrrad ankommt, zeigt die erste Ampel mit der Wahrscheinlichkeit ${F(p)} Grün, die zweite mit der Wahrscheinlichkeit ${F(q)}. Die beiden Ampeln schalten unabhängig voneinander. Bestimme die Wahrscheinlichkeit dafür, dass ${v.dass}.`,
+      tree:()=>treeSVG(Tr,{sel:keys}),
+      sol:()=>{const out=[L('Bezeichnungen','G: Ampel zeigt Grün, R: Ampel zeigt Rot. 1. Stufe: erste Ampel, 2. Stufe: zweite Ampel.'),L('Gegenereignis',`P(R) = 1 − P(G), also ${F(np)} bei der ersten und ${F(nq)} bei der zweiten Ampel.`,'tc'),...calcLines(Tr,keys,`„${v.label}“`)];
+        if(v.alt){const gg=p.mul(q);out.push(L('Alternative',`Gegenereignis „zweimal Grün“: P(E) = 1 − ${F(p)} · ${F(q)} = 1 − ${F(gg)} = <span class="result">${R(new Fr(gg.d-gg.n,gg.d))}</span>`,'tc'))}
+        return out}};
   }
   return urnEventTask(URN_CTX,null,lvl===1?['und','same','erst']:['same','diff','min','kein','gen','und']);
 }
 function genMulti(lvl){
   if(Math.random()<.45){
-    const evs=lvl===1?LED_EV.filter(e=>['rgb','r2','start','r3'].includes(e.id)):LED_EV.filter(e=>['drei','zwei','min','kein'].includes(e.id));
-    const ev=pick(evs),keys=keysOf(ledTree(),ev);
-    return{text:`Eine LED-Leuchte leuchtet nach dem Einschalten rot (R), grün (G) oder blau (B), jeweils mit gleicher Wahrscheinlichkeit. Alle 5 s wechselt sie zufällig die Farbe, wobei immer eine <b>andere</b> Farbe folgt. Betrachtet werden die ersten 15 s, also drei Farben. Bestimme die Wahrscheinlichkeit dafür, dass ${ev.dass}.`,
-      tree:()=>treeSVG(ledTree(),{sel:keys}),
-      sol:()=>{const out=calcLines(ledTree(),keys,`„${ev.label}“`);if(ev.id==='min'){const pk=pOf(ledTree(),keysOf(ledTree(),LED_EV.find(e=>e.id==='kein')));out.push(L('Alternative',`1 − P(keinmal rot) = 1 − ${F(pk)} = <span class="result">${R(new Fr(pk.d-pk.n,pk.d))}</span>`,'tc'))}return out}};
+    for(let t=0;t<100;t++){
+      const D=[rnd(2,5),rnd(2,4)],Tf=()=>drawTree(D,3);
+      const ev=pick(DREI_EV.filter(e=>(lvl===1?['r3','rbr','last']:['g2','g1','minb','gleich']).includes(e.id)));
+      const keys=keysOf(Tf(),ev);if(!keys.size)continue;
+      return{text:`In einer Urne liegen ${D[0]} rote und ${D[1]} blaue Kugeln. Es werden nacheinander drei Kugeln <b>ohne</b> Zurücklegen gezogen. Bestimme die Wahrscheinlichkeit dafür, dass ${ev.dass}.`,
+        vis:ballRow(DK.map(k=>({k:k.lab,css:k.css})),D),tree:()=>treeSVG(Tf(),{sel:keys}),
+        sol:()=>{const out=calcLines(Tf(),keys,`„${ev.label}“`);
+          if(ev.id==='minb'){const pk=pOf(Tf(),keysOf(Tf(),DREI_EV[0]));out.push(L('Alternative',`Gegenereignis „dreimal rot“: 1 − ${F(pk)} = <span class="result">${R(new Fr(pk.d-pk.n,pk.d))}</span>`,'tc'))}
+          return out}};
+    }
   }
   const U={A:[rnd(1,5),0],B:[rnd(1,5),0],C:[rnd(1,5),0]};GRP.forEach(g=>U[g.lab][1]=6-U[g.lab][0]);
-  const intro=`Ein Glücksspiel: Zuerst wird gewürfelt. Bei einer 1 wird aus Urne A gezogen, bei 2, 4 oder 6 aus Urne B, bei 3 oder 5 aus Urne C. Man gewinnt mit einer weißen Kugel. (${gameDesc(U)}.)`;
+  const intro=`Ein Glücksspiel: Zuerst wird ein Glücksrad gedreht. Feld A nimmt das halbe Rad ein, Feld B ein Drittel und Feld C ein Sechstel. Je nach Feld zieht man eine Kugel aus Urne A, B oder C und gewinnt mit einer weißen Kugel. (${gameDesc(U)}.)`;
+  const vis=`<div style="margin:.4rem 0">${wheelSVG(GRPWHEEL,{size:160})}</div>${urnsVis(U)}`;
   if(lvl===1&&Math.random()<.35){
-    return{text:`${intro} Paul hat bereits eine 2 gewürfelt. Mit welcher Wahrscheinlichkeit zieht er nun eine schwarze Kugel?`,vis:urnsVis(U),
-      sol:()=>[L('Überlegung','Die 2 ist schon gefallen, Paul zieht also sicher aus Urne B. Nur noch die 2. Stufe zählt.'),L('Laplace',`In Urne B sind ${U.B[1]} von 6 Kugeln schwarz: P = <span class="result">${chain(new Fr(U.B[1],6))}</span>`)]};
+    return{text:`${intro} Bei Jonas ist das Glücksrad bereits auf B stehen geblieben. Mit welcher Wahrscheinlichkeit zieht er nun eine schwarze Kugel?`,vis,
+      sol:()=>[L('Überlegung','Das Glücksrad zeigt schon B, Jonas zieht also sicher aus Urne B. Nur noch die 2. Stufe zählt.'),L('Laplace',`In Urne B sind ${U.B[1]} von 6 Kugeln schwarz: P = <span class="result">${chain(new Fr(U.B[1],6))}</span>`)]};
   }
-  const ev=pick(lvl===1?GAME_EV.filter(e=>['C','Aw','Bs'].includes(e.id)):GAME_EV.filter(e=>['win','lose','ugw'].includes(e.id))),Tf=()=>gameTree(U),keys=keysOf(Tf(),ev);
-  return{text:`${intro} Bestimme die Wahrscheinlichkeit dafür, dass ${ev.dass}.`,vis:urnsVis(U),tree:()=>treeSVG(Tf(),{sel:keys}),sol:()=>calcLines(Tf(),keys,`„${ev.label}“`)};
+  const ev=pick(lvl===1?GAME_EV.filter(e=>['C','Aw','Bs'].includes(e.id)):GAME_EV.filter(e=>['win','lose','nAw'].includes(e.id))),Tf=()=>gameTree(U),keys=keysOf(Tf(),ev);
+  return{text:`${intro} Bestimme die Wahrscheinlichkeit dafür, dass ${ev.dass}.`,vis,tree:()=>treeSVG(Tf(),{sel:keys}),sol:()=>calcLines(Tf(),keys,`„${ev.label}“`)};
 }
 function genTerm(lvl){
   for(let t=0;t<300;t++){
-    const id=pick(['lollis','schoko','kugeln','skat']),C=CTX[id],cn=randCounts(id),rep=lvl===2&&Math.random()<.3,N=sum(cn),Nm=rep?N:N-1;
+    const id=pick(['stifte','socken','kugeln','skat']),C=CTX[id],cn=randCounts(id),rep=lvl===2&&Math.random()<.3,N=sum(cn),Nm=rep?N:N-1;
     const idx=cn.map((c,j)=>c?j:-1).filter(j=>j>=0);if(idx.length<3)continue;
     const i=pick(idx),j=pick(idx.filter(x=>x!==i)),a=cn[i],b=cn[j],A=C.kinds[i],B=C.kinds[j],r1=rep?0:1;
     const types=lvl===1?['zwei','seq','und','kein']:['zwei','seq','und','kein','1-zwei','1-kein'];
@@ -967,23 +1009,33 @@ function genTerm(lvl){
   }
 }
 function genRueck(lvl){
-  const v=lvl===1?pick(['eaten','howmany']):pick(['eaten','howmany','fair']);
-  if(v==='eaten'){
-    for(;;){const C=CTX.schoko,cn=[rnd(4,8),rnd(3,7),rnd(2,6),rnd(2,6)],N=sum(cn),i=rnd(0,3),A=C.kinds[i],a=cn[i],m=rnd(4,Math.min(12,N-4)),x=rnd(0,Math.min(a-1,m));
-      const p=new Fr(a-x,N-m).red();
-      return{text:`Lena hat eine Packung mit ${N} Schokokugeln: ${urnDesc(C,cn)}. Sie hat bereits ${m} Kugeln gegessen. Die Wahrscheinlichkeit, jetzt zufällig eine ${A.sg} zu ziehen, beträgt ${F(p)}. Wie viele ${A.pl} hat Lena schon gegessen?`,
-        sol:()=>[L('Übrig',`Es sind noch ${N} − ${m} = ${N-m} Kugeln in der Packung.`),L('Rechnung',`Anzahl der ${A.pl} jetzt: ${F(p)} · ${N-m} = ${a-x}`),L('Ergebnis',`Gegessen: ${a} − ${a-x} = <span class="result">${x}</span> ${x===1?A.sg:A.pl}`),L('Probe',`${F(new Fr(a-x,N-m))} = ${F(p)} ✓`)]}}
+  const v=lvl===1?pick(['fehlt','mitZ']):pick(['dazu','ohneZ','fair']);
+  if(v==='fehlt'){
+    for(;;){const r=rnd(2,6),b=rnd(2,10),p=new Fr(r,r+b).red();if(p.n===r&&r>2&&Math.random()<.5)continue;
+      return{text:`In einem Mäppchen liegen ${r} rote Buntstifte und einige blaue. Sonst ist nichts darin. Die Wahrscheinlichkeit, zufällig einen roten Stift herauszunehmen, beträgt ${F(p)}. Wie viele blaue Stifte liegen im Mäppchen?`,
+        sol:()=>[L('Ansatz',`Bei insgesamt n Stiften gilt: ${T(r,'n')} = ${F(p)}`),L('Rechnung',`n = ${r} : ${F(p)} = ${r} · ${F(new Fr(p.d,p.n))} = ${r+b}`),L('Ergebnis',`Blaue Stifte: ${r+b} − ${r} = <span class="result">${b}</span>`),L('Probe',`${F(new Fr(r,r+b))} = ${F(p)} ✓`)]}}
   }
-  if(v==='howmany'){
-    const N=lvl===1?rnd(5,10):rnd(8,16),k=rnd(2,N-1),p=new Fr(k*(k-1),N*(N-1)).red();
-    return{text:`In einem Beutel sind ${N} Lollis, einige davon sind Cola-Lollis. Es werden zufällig zwei Lollis ohne Zurücklegen gezogen. Die Wahrscheinlichkeit für zwei Cola-Lollis beträgt ${F(p)}. Wie viele Cola-Lollis sind im Beutel?`,
-      sol:()=>[L('Ansatz',`Bei k Cola-Lollis gilt: ${T('k',N)} · ${T('k − 1',N-1)} = ${F(p)}`),L('Umformen',`k · (k − 1) = ${F(p)} · ${N} · ${N-1} = ${k*(k-1)}`),L('Ergebnis',`${k} · ${k-1} = ${k*(k-1)}, also <span class="result">k = ${k}</span>`),L('Probe',`${F(new Fr(k,N))} · ${F(new Fr(k-1,N-1))} = ${chain(new Fr(k*(k-1),N*(N-1)))} ✓`)]};
+  if(v==='mitZ'){
+    const N=rnd(5,12),k=rnd(1,N-1),q=new Fr(k,N).red(),p=q.mul(q);
+    return{text:`In einer Urne liegen ${N} Kugeln, einige davon sind rot. Es wird zweimal mit Zurücklegen gezogen. Die Wahrscheinlichkeit, zweimal eine rote Kugel zu ziehen, beträgt ${F(p)}. Wie viele rote Kugeln liegen in der Urne?`,
+      sol:()=>[L('Ansatz',`Bei k roten Kugeln gilt: ${T('k',N)} · ${T('k',N)} = ${F(p)}`),L('Wurzel',`${T('k',N)} = ${F(q)}, denn ${F(q)} · ${F(q)} = ${F(p)}`),L('Ergebnis',`k = ${F(q)} · ${N} = <span class="result">${k}</span>`)]};
   }
-  for(;;){const wB=rnd(0,6),wC=rnd(0,6),wA=18-3*wB-2*wC;if(wA<0||wA>6)continue;
-    return{text:`Ein Glücksspiel: Zuerst wird gewürfelt. Bei einer 1 wird aus Urne A gezogen, bei 2, 4 oder 6 aus Urne B, bei 3 oder 5 aus Urne C. Man gewinnt mit einer weißen Kugel. Jede Urne enthält 6 Kugeln, in Urne B sind ${wB}, in Urne C ${wC} weiß. Wie viele Kugeln in Urne A müssen weiß sein, damit das Spiel fair ist (Gewinnwahrscheinlichkeit 50 %)?`,
-      sol:()=>[L('Ansatz',`P(gewinnen) = ${F(new Fr(1,6))} · ${T('w',6)} + ${F(new Fr(3,6))} · ${F(new Fr(wB,6))} + ${F(new Fr(2,6))} · ${F(new Fr(wC,6))} = ${F(new Fr(1,2))}`),
-        L('Sechsunddreißigstel',`${T('w',36)} + ${F(new Fr(3*wB,36))} + ${F(new Fr(2*wC,36))} = ${F(new Fr(18,36))}`),
-        L('Ergebnis',`w = 18 − ${3*wB} − ${2*wC} = <span class="result">${wA}</span> weiße Kugeln in Urne A`)]}}
+  if(v==='dazu'){
+    for(;;){const s=rnd(2,6),w=rnd(1,5),x=rnd(1,8),N=s+w+x,p=new Fr(w+x,N).red(),q=new Fr(s,N).red();if(p.d>12)continue;
+      return{text:`In einer Schublade liegen ${s} schwarze und ${w} weiße Socken. Wie viele weiße Socken muss man dazulegen, damit man mit der Wahrscheinlichkeit ${F(p)} zufällig eine weiße Socke herausnimmt?`,
+        sol:()=>[L('Gegenereignis',`Dann ist P(schwarz) = 1 − ${F(p)} = ${F(q)}. Die ${s} schwarzen Socken bleiben gleich.`,'tc'),L('Rechnung',`${T(s,'n')} = ${F(q)}, also n = ${s} : ${F(q)} = ${N} Socken insgesamt`),L('Ergebnis',`Dazulegen: ${N} − ${s} − ${w} = <span class="result">${x}</span> weiße Socken`),L('Probe',`${F(new Fr(w+x,N))} = ${F(p)} ✓`)]}}
+  }
+  if(v==='ohneZ'){
+    for(;;){const N=rnd(6,14),m=rnd(2,N-2),p=new Fr(m*(m-1),N*(N-1)).red();
+      return{text:`In einer Schublade liegen ${N} Socken, schwarze und weiße. Im Dunkeln werden zwei Socken ohne Zurücklegen herausgenommen. Die Wahrscheinlichkeit, dass keine der beiden schwarz ist, beträgt ${F(p)}. Wie viele schwarze Socken liegen in der Schublade?`,
+        sol:()=>[L('Überlegung','„Keine schwarze“ bedeutet: zwei weiße Socken. Gesucht ist zuerst die Anzahl m der weißen Socken.'),L('Ansatz',`${T('m',N)} · ${T('m − 1',N-1)} = ${F(p)}`),L('Umformen',`m · (m − 1) = ${F(p)} · ${N} · ${N-1} = ${m*(m-1)}`),L('Probieren',`${m} · ${m-1} = ${m*(m-1)}, also m = ${m} weiße Socken`),L('Ergebnis',`Schwarze Socken: ${N} − ${m} = <span class="result">${N-m}</span>`)]}}
+  }
+  for(;;){const wA=rnd(0,6),wB=rnd(0,6),wC=18-3*wA-2*wB;if(wC<0||wC>6)continue;
+    return{text:`Ein Glücksspiel: Zuerst wird ein Glücksrad gedreht. Feld A nimmt das halbe Rad ein, Feld B ein Drittel und Feld C ein Sechstel. Je nach Feld zieht man aus Urne A, B oder C und gewinnt mit einer weißen Kugel. Jede Urne enthält 6 Kugeln, in Urne A sind ${wA}, in Urne B ${wB} weiß. Wie viele Kugeln in Urne C müssen weiß sein, damit das Spiel fair ist (Gewinnwahrscheinlichkeit 50 %)?`,
+      vis:`<div style="margin:.4rem 0">${wheelSVG(GRPWHEEL,{size:160})}</div>`,
+      sol:()=>[L('Ansatz',`P(gewinnen) = ${F(new Fr(1,2))} · ${F(new Fr(wA,6))} + ${F(new Fr(1,3))} · ${F(new Fr(wB,6))} + ${F(new Fr(1,6))} · ${T('w',6)} = ${F(new Fr(1,2))}`),
+        L('Sechsunddreißigstel',`${F(new Fr(3*wA,36))} + ${F(new Fr(2*wB,36))} + ${T('w',36)} = ${F(new Fr(18,36))}`),
+        L('Ergebnis',`w = 18 − ${3*wA} − ${2*wB} = <span class="result">${wC}</span> weiße Kugeln in Urne C`)]}}
 }
 const GEN={lap:genLap,mit:genMit,ohne:genOhne,pfad:genPfad,multi:genMulti,term:genTerm,rueck:genRueck};
 function genTask(){let t=TK.topic;if(t==='mix')t=pick(Object.keys(GEN));return GEN[t](TK.lvl)}
@@ -1031,6 +1083,7 @@ document.addEventListener('click',e=>{
     render();return;
   }
   if(ds.mscnt){const u=MS.U[ds.mscnt],i=+ds.i,nv=u[i]+(+ds.d);if(nv<0||nv>6||u[0]+u[1]-u[i]+nv<1)return;u[i]=nv;MS.sel=new Set(MS.ev?[...keysOf(msTree(),msEvents().find(x=>x.id===MS.ev))]:[]);renderMulti();return}
+  if(ds.msd){const i=+ds.msd,nv=MS.D[i]+(+ds.d);if(nv<0||nv>6||sum(MS.D)-MS.D[i]+nv<3)return;MS.D[i]=nv;MS.sel=new Set(MS.ev&&msEvents().some(x=>x.id===MS.ev)?[...keysOf(msTree(),msEvents().find(x=>x.id===MS.ev))]:[]);if(!MS.sel.size)MS.ev='';renderMulti();return}
   if(ds.dev){LP.dev=ds.dev;LP.sel=new Set();LP.ev=null;S.steps.lp=0;renderLaplace();return}
   if(ds.rad){const n=LP.rad+(+ds.rad);if(n<2||n>12)return;LP.rad=n;LP.sel=new Set();LP.ev=null;S.steps.lp=0;renderLaplace();return}
   if(ds.faces){LP.faces=ds.faces.split(' ');LP.sel=new Set();LP.ev=null;S.steps.lp=0;renderLaplace();return}
@@ -1070,8 +1123,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='lp-fa
   let t=null;try{t=localStorage.getItem('wa-theme')}catch(e){}
   if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   setTheme(t);
-  LP.sel=new Set(['f1','f2','f4']);LP.ev='Vokal';
-  P4.ev='undKA';P4.sel=keysOf(p4Tree(),p4Events().find(x=>x.id==='undKA'));
+  LP.sel=new Set(['f1','f3','f5']);LP.ev='Vokal';
+  P4.ev='undRB';P4.sel=keysOf(p4Tree(),p4Events().find(x=>x.id==='undRB'));
   go(location.hash.slice(1));
 })();
 </script>
