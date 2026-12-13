@@ -83,18 +83,28 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
   .result div{margin:2px 0}
   .panel h2 .pn{text-transform:none;font-size:.8rem}
   .pn{font-style:italic;font-family:var(--serif)}
+  details.teacher>summary{cursor:pointer;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:650}
+  details.teacher[open]>summary{margin-bottom:.35rem}
   .teacher p{font-size:.72rem;margin:.25rem 0;color:var(--ink)}
   footer{text-align:center;font-size:.68rem;color:var(--muted);padding:.3rem 0 1rem}
   .copyfield{width:100%;font-size:.66rem;margin-top:.3rem;display:none}
+  /* Zwei Modi auf einer Seite: Funktionenscharen (Standard) und Funktionsplotter (?modus=einfach) */
+  body.einfach .nur-schar{display:none!important}
+  body:not(.einfach) .nur-einfach{display:none!important}
+  .modelink{font-size:.75rem;color:var(--accent)}
 </style>
 </head>
 <body>
+<script>if(/[?&]modus=einfach(&|$)/.test(location.search)){document.body.classList.add("einfach");document.title="Funktionsplotter";}</script>
 <header>
   <div class="top">
     <div>
-      <p class="eyebrow">Q4.1 Funktionenscharen · Analysis</p>
-      <h1>Funktionenscharen-Plotter</h1>
-      <p class="lead">Parameter verändern, Scharkurven zeichnen, besondere Punkte untersuchen, Ortskurven und Integrale</p>
+      <p class="eyebrow nur-schar">Q4.1 Funktionenscharen · Analysis</p>
+      <p class="eyebrow nur-einfach">E.1 Funktionen und ihre Darstellung · E.3 Anwendungen des Ableitungsbegriffs</p>
+      <h1 class="nur-schar">Funktionenscharen-Plotter</h1>
+      <h1 class="nur-einfach">Funktionsplotter</h1>
+      <p class="lead nur-schar">Parameter verändern, Scharkurven zeichnen, besondere Punkte untersuchen, Ortskurven und Integrale · <a class="modelink" href="funktionenscharen.html?modus=einfach">Zum Funktionsplotter ohne Parameter</a></p>
+      <p class="lead nur-einfach">Funktionen zeichnen, Nullstellen, Extrem- und Wendepunkte ablesen, Schnittpunkte und Flächen bestimmen · <a class="modelink" href="funktionenscharen.html">Zum Funktionenscharen-Plotter</a></p>
     </div>
     <div class="tools" role="group" aria-label="Ansicht">
       <button type="button" class="btn" id="themeBtn" aria-pressed="false">Dunkler Modus</button>
@@ -110,16 +120,26 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
       <h2>Funktionsterm</h2>
       <div class="row">
         <select id="preset" style="flex:1"><option value="">Beispiel wählen …</option></select>
-        <label for="param">Parameter</label>
-        <select id="param"><option>a</option><option>k</option><option>t</option></select>
+        <label for="param" class="nur-schar">Parameter</label>
+        <select id="param" class="nur-schar"><option>a</option><option>k</option><option>t</option></select>
       </div>
       <input id="term" class="term" type="text" spellcheck="false" autocomplete="off" aria-label="Funktionsterm">
       <div class="err" id="termErr"></div>
       <div class="row"><div class="recog" id="recog" style="flex:1"></div></div>
-      <div class="hint">Eingabe z. B. <code>x^3 - a x</code>, <code>(x-a) e^x</code>, <code>x*e^(-a x)</code>, <code>a sin(x)</code>. Erlaubt: + − * / ^, Klammern, sin, cos, tan, e^, exp, ln, sqrt, abs, pi. Kommazahlen mit Komma oder Punkt.</div>
+      <div class="hint nur-einfach">Eingabe z. B. <code>x^3 - 3x</code>, <code>0,5x^2 - 2</code>, <code>x*e^(-x)</code>, <code>2 sin(x)</code>. Erlaubt: + − * / ^, Klammern, sin, cos, tan, e^, exp, ln, sqrt, abs, pi. Kommazahlen mit Komma oder Punkt.</div>
+      <div class="hint nur-schar">Eingabe z. B. <code>x^3 - a x</code>, <code>(x-a) e^x</code>, <code>x*e^(-a x)</code>, <code>a sin(x)</code>. Erlaubt: + − * / ^, Klammern, sin, cos, tan, e^, exp, ln, sqrt, abs, pi. Kommazahlen mit Komma oder Punkt.</div>
     </section>
 
-    <section class="panel">
+    <section class="panel nur-einfach">
+      <h2>Zweite Funktion <i>g</i></h2>
+      <label class="chk"><input type="checkbox" data-k="gon"> Graph von <i>g</i> einblenden</label>
+      <input id="gterm" class="term" type="text" spellcheck="false" autocomplete="off" aria-label="Term der zweiten Funktion g">
+      <div class="err" id="gErr"></div>
+      <div class="row"><div class="recog" id="grecog" style="flex:1"></div></div>
+      <label class="chk"><input type="checkbox" data-k="sp"> Schnittpunkte von <i>f</i> und <i>g</i></label>
+    </section>
+
+    <section class="panel nur-schar">
       <h2>Parameter <span class="pn">a</span></h2>
       <div class="row" style="justify-content:space-between">
         <span class="aval"><span class="pn">a</span> = <input id="aNum" type="number" step="any" style="width:5rem"></span>
@@ -133,7 +153,7 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel nur-schar">
       <h2>Schar</h2>
       <label class="chk"><input type="checkbox" data-k="schar"> Scharkurven einblenden</label>
       <div class="row"><label>Abstand der Scharkurven: Δ<span class="pn">a</span> = <input id="sstep" type="number" step="any" min="0.01"></label></div>
@@ -142,7 +162,8 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
     </section>
 
     <section class="panel">
-      <h2>Untersuchung für das aktuelle <span class="pn">a</span></h2>
+      <h2 class="nur-schar">Untersuchung für das aktuelle <span class="pn">a</span></h2>
+      <h2 class="nur-einfach">Untersuchung von <i>f</i></h2>
       <div class="grid2">
         <label class="chk"><input type="checkbox" data-k="N"> Nullstellen</label>
         <label class="chk"><input type="checkbox" data-k="E"> Extrempunkte</label>
@@ -153,7 +174,7 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
       </div>
     </section>
 
-    <section class="panel">
+    <section class="panel nur-schar">
       <h2>Ortskurven (Leistungskurs)</h2>
       <label class="chk"><input type="checkbox" data-k="ok"> Spur der Extrempunkte</label>
       <label class="chk"><input type="checkbox" data-k="ow"> Spur der Wendepunkte</label>
@@ -170,8 +191,10 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
         <label>von <input id="il" type="text" style="width:4.2rem" spellcheck="false"></label>
         <label>bis <input id="ih" type="text" style="width:4.2rem" spellcheck="false"></label>
       </div>
+      <label class="chk nur-einfach"><input type="checkbox" data-k="ib"> Fläche zwischen <i>f</i> und <i>g</i> statt zur <i>x</i>-Achse</label>
       <div class="err" id="intErr"></div>
-      <div class="hint">Grenzen dürfen den Parameter enthalten, z. B. <code>0</code> und <code>2a</code>.</div>
+      <div class="hint nur-schar">Grenzen dürfen den Parameter enthalten, z. B. <code>0</code> und <code>2a</code>.</div>
+      <div class="hint nur-einfach">Als Grenzen eignen sich oft Nullstellen oder Schnittpunkte, z. B. <code>-sqrt(3)</code> und <code>0</code>.</div>
       <div class="result" id="intRes"></div>
     </section>
 
@@ -198,11 +221,13 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
       <div class="hint">Verschieben mit der Maus oder waagerecht mit dem Finger, zoomen mit Mausrad, zwei Fingern oder ＋/－. Der Link enthält alle Einstellungen.</div>
     </section>
 
-    <section class="panel teacher">
-      <h2>Hinweis für Lehrkräfte</h2>
-      <p>KCGO Mathematik, Q4.1 Funktionenscharen: Untersuchen und Integrieren von Scharen ganzrationaler Funktionen und Bedeutung des Parameters; Scharen mit Exponentialfunktionen (Addition, Multiplikation, Verkettung); Scharen weiterer Funktionsklassen bei Streckung oder Verschiebung. Erhöhtes Niveau: Ortskurven von Extrem- und Wendepunkten.</p>
-      <p>Besondere Punkte, Scharkurven und Spuren sind beim Start ausgeblendet, damit die Lerngruppe zuerst Vermutungen aufstellen kann. Mit „Link kopieren“ lassen sich vorbereitete Ansichten weitergeben; „Bild speichern“ erzeugt immer ein helles Bild für Arbeitsblätter.</p>
-    </section>
+    <details class="panel teacher">
+      <summary>Hinweise für Lehrkräfte</summary>
+      <p class="nur-einfach">KCGO Mathematik, E.1 Funktionen und ihre Darstellung: grafisches Bestimmen von Achsenschnittpunkten und Schnittpunkten zweier Graphen. E.3 Anwendungen des Ableitungsbegriffs: Funktionsuntersuchung ganzrationaler Funktionen (Extrem- und Wendepunkte, Zusammenhang von <i>f</i>, <i>f</i>′ und <i>f</i>″). Weiter nutzbar für E.4 und E.5 (e-Funktion, Sinus und Kosinus) sowie in der Q-Phase für Integrale und Flächen zwischen zwei Graphen.</p>
+      <p class="nur-einfach">Besondere Punkte, Ableitungsgraphen, Schnittpunkte und Flächen sind beim Start ausgeblendet, damit die Lerngruppe zuerst Vermutungen aufstellen kann. Mit „Link kopieren“ lassen sich vorbereitete Ansichten weitergeben; „Bild speichern“ erzeugt immer ein helles Bild für Arbeitsblätter. Für Funktionen mit Parameter führt der Link oben zum Funktionenscharen-Plotter.</p>
+      <p class="nur-schar">KCGO Mathematik, Q4.1 Funktionenscharen: Untersuchen und Integrieren von Scharen ganzrationaler Funktionen und Bedeutung des Parameters; Scharen mit Exponentialfunktionen (Addition, Multiplikation, Verkettung); Scharen weiterer Funktionsklassen bei Streckung oder Verschiebung. Erhöhtes Niveau: Ortskurven von Extrem- und Wendepunkten.</p>
+      <p class="nur-schar">Besondere Punkte, Scharkurven und Spuren sind beim Start ausgeblendet, damit die Lerngruppe zuerst Vermutungen aufstellen kann. Mit „Link kopieren“ lassen sich vorbereitete Ansichten weitergeben; „Bild speichern“ erzeugt immer ein helles Bild für Arbeitsblätter.</p>
+    </details>
   </aside>
 
   <main class="main">
@@ -212,12 +237,13 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
     <div class="points" id="points"></div>
   </main>
 </div>
-<footer>Punkte und Integrale werden numerisch bestimmt und auf zwei Nachkommastellen gerundet.<br>Mathematik · Q-Phase · Verantwortlich: S. Thel</footer>
+<footer>Punkte und Integrale werden numerisch bestimmt und auf zwei Nachkommastellen gerundet.<br>Mathematik · <span class="nur-schar">Q-Phase</span><span class="nur-einfach">Oberstufe</span> · Verantwortlich: S. Thel</footer>
 
 <script>
 (function(){
 "use strict";
 const $=id=>document.getElementById(id);
+const EINFACH=document.body.classList.contains("einfach");   // Funktionsplotter ohne Parameter
 
 /* =========================================================
    Term-Parser (ohne eval): Text -> Syntaxbaum
@@ -249,7 +275,7 @@ function tokenize(s,param){
       const w=s.slice(i,j); let k=0;
       while(k<w.length){
         const n=names.find(nm=>w.startsWith(nm,k));
-        if(!n) throw new Error("Unbekannter Name: „"+w.slice(k)+"“ (Parameter ist "+param+")");
+        if(!n) throw new Error("Unbekannter Name: „"+w.slice(k)+"“"+(EINFACH?"":" (Parameter ist "+param+")"));
         if(FUNC_NAMES.includes(n)) t.push({type:"func",name:n});
         else if(n in CONSTS) t.push({type:"const",name:n});
         else if(n==="x") t.push({type:"var"});
@@ -445,9 +471,18 @@ function R(n,m){
    Zustand
    ========================================================= */
 const S={f:"x^3 - a x",p:"a",a:1,amin:-3,amax:3,astep:0.1,schar:false,sstep:0.5,lab:true,cp:false,
-         N:false,E:false,W:false,co:true,d1:false,d2:false,ok:false,ow:false,ot:false,ott:"",int:false,il:"0",ih:"a"};
+         N:false,E:false,W:false,co:true,d1:false,d2:false,ok:false,ow:false,ot:false,ott:"",int:false,il:"0",ih:"a",
+         g:"x + 1",gon:false,sp:false,ib:false};
+if(EINFACH){ S.f="x^3 - 3x"; S.ih="2"; }
 let V={xmin:-5,xmax:5,ymin:-5,ymax:5};
-let F=null, OT=null, BL=null, BH=null;
+let F=null, G=null, OT=null, BL=null, BH=null;
+
+/* Im Funktionsplotter ist der Parameterbuchstabe kein erlaubter Name */
+function parseF(src){
+  const ast=parse(src,S.p);
+  if(EINFACH&&has(ast,"p")) throw new Error("Unbekannter Name: „"+S.p+"“. Für Funktionen mit Parameter gibt es den Funktionenscharen-Plotter.");
+  return ast;
+}
 
 const PRESETS=[
   {n:"x³ − a·x",f:"x^3 - a x",min:-3,max:3,a:1,ss:0.5},
@@ -463,6 +498,20 @@ const PRESETS=[
   {n:"a·sin(x) (Streckung)",f:"a sin(x)",min:-3,max:3,a:1,ss:0.5},
   {n:"e^(x − a) (Verschiebung)",f:"e^(x - a)",min:-3,max:3,a:0,ss:1},
   {n:"ln(x) + a (Verschiebung)",f:"ln(x) + a",min:-3,max:3,a:0,ss:1}
+];
+/* Beispiele für den Funktionsplotter: f und passende zweite Funktion g */
+const PRESETS_E=[
+  {n:"x² − 4 und Gerade",f:"x^2 - 4",g:"x - 2"},
+  {n:"x³ − 3x",f:"x^3 - 3x",g:"x"},
+  {n:"x⁴ − 4x²",f:"x^4 - 4x^2",g:"-x^2"},
+  {n:"−0,5x³ + 1,5x² (Sattel- und Wendepunkt)",f:"-0,5x^3 + 1,5x^2",g:"2"},
+  {n:"x³ (Sattelpunkt)",f:"x^3",g:"x"},
+  {n:"(x − 1)²·(x + 2)",f:"(x-1)^2 (x+2)",g:"x + 2"},
+  {n:"eˣ und Gerade",f:"e^x",g:"x + 1"},
+  {n:"x·e^(−x)",f:"x e^(-x)",g:"0,2x"},
+  {n:"2·sin(x)",f:"2 sin(x)",g:"cos(x)"},
+  {n:"ln(x)",f:"ln(x)",g:"x - 1"},
+  {n:"√x",f:"sqrt(x)",g:"0,5x"}
 ];
 
 /* Parameterbuchstaben im Term austauschen (z. B. a -> k) */
@@ -667,8 +716,8 @@ function scharValues(){
   return out;
 }
 
-const COL_L={f:"#1e3a8a",d1:"#ea580c",d2:"#16a34a",E:"#7c3aed",W:"#db2777",N:"#1e3a8a",cp:"#111827",ot:"#111827"};
-const COL_D={f:"#7aa2ff",d1:"#fb923c",d2:"#4ade80",E:"#b794f6",W:"#f472b6",N:"#7aa2ff",cp:"#e5e7eb",ot:"#e5e7eb"};
+const COL_L={g:"#dc2626",f:"#1e3a8a",d1:"#ea580c",d2:"#16a34a",E:"#7c3aed",W:"#db2777",N:"#1e3a8a",cp:"#111827",ot:"#111827"};
+const COL_D={g:"#f87171",f:"#7aa2ff",d1:"#fb923c",d2:"#4ade80",E:"#b794f6",W:"#f472b6",N:"#7aa2ff",cp:"#e5e7eb",ot:"#e5e7eb"};
 const TH_L={bg:"#ffffff",g1:"#f1f3f7",g2:"#e1e5ec",axis:"#334155",lab:"#475569",halo:"rgba(255,255,255,.92)",area:"rgba(30,58,138,.16)",areaLine:"rgba(30,58,138,.55)",hover:"rgba(30,58,138,.25)"};
 const TH_D={bg:"#161d26",g1:"#1b2430",g2:"#263241",axis:"#b6c2cf",lab:"#9aa8b6",halo:"rgba(22,29,38,.92)",area:"rgba(122,162,255,.2)",areaLine:"rgba(122,162,255,.6)",hover:"rgba(122,162,255,.35)"};
 let COL=COL_L, TH=TH_L, KIND_COL={}, forceLight=false;
@@ -679,7 +728,7 @@ function setPalette(){
   KIND_COL={N:COL.N,H:COL.E,T:COL.E,W:COL.W,S:COL.W};
 }
 setPalette();
-const fname=(m)=> m==="h"?'<i>f</i><sub><i>'+S.p+'</i></sub>':"f"+({a:"ₐ",k:"ₖ",t:"ₜ"}[S.p]);
+const fname=(m)=> EINFACH?(m==="h"?"<i>f</i>":"f"):m==="h"?'<i>f</i><sub><i>'+S.p+'</i></sub>':"f"+({a:"ₐ",k:"ₖ",t:"ₜ"}[S.p]);
 
 function draw(caption){
   W=cv.width/dpr; H=cv.height/dpr;
@@ -695,11 +744,15 @@ function draw(caption){
     let lo=BL(0,a), hi=BH(0,a);
     if(isFinite(lo)&&isFinite(hi)){
       if(lo>hi)[lo,hi]=[hi,lo];
-      ctx.save(); ctx.fillStyle=TH.area; ctx.beginPath(); ctx.moveTo(X(lo),Y(0));
-      const n=700; for(let i=0;i<=n;i++){ const x=lo+(hi-lo)*i/n; let y=F.f(x,a); if(!isFinite(y)) y=0; ctx.lineTo(X(x),Math.max(-5*H,Math.min(6*H,Y(y)))); }
-      ctx.lineTo(X(hi),Y(0)); ctx.closePath(); ctx.fill();
+      const bt=betweenFG();   // untere Begrenzung: g oder x-Achse
+      const lowF=bt?(x=>G.f(x,a)):(()=>0);
+      const cl=y=>Math.max(-5*H,Math.min(6*H,Y(isFinite(y)?y:0)));
+      ctx.save(); ctx.fillStyle=TH.area; ctx.beginPath(); ctx.moveTo(X(lo),cl(lowF(lo)));
+      const n=700; for(let i=0;i<=n;i++){ const x=lo+(hi-lo)*i/n; ctx.lineTo(X(x),cl(F.f(x,a))); }
+      for(let i=n;i>=0;i--){ const x=lo+(hi-lo)*i/n; ctx.lineTo(X(x),cl(lowF(x))); }
+      ctx.closePath(); ctx.fill();
       ctx.strokeStyle=TH.areaLine; ctx.setLineDash([4,4]); ctx.lineWidth=1; ctx.beginPath();
-      for(const b of [lo,hi]){ const yb=F.f(b,a); if(isFinite(yb)){ ctx.moveTo(X(b),Y(0)); ctx.lineTo(X(b),Y(yb)); } }
+      for(const b of [lo,hi]){ const yb=F.f(b,a), y0=lowF(b); if(isFinite(yb)&&isFinite(y0)){ ctx.moveTo(X(b),cl(y0)); ctx.lineTo(X(b),cl(yb)); } }
       ctx.stroke(); ctx.restore();
     }
   }
@@ -739,6 +792,7 @@ function draw(caption){
     ctx.globalAlpha=1;
   }
 
+  if(gOn()) plotFunc(G.f,a,COL.g,2.6);
   if(S.d1) plotFunc(F.d1,a,COL.d1,2,[9,5]);
   if(S.d2) plotFunc(F.d2,a,COL.d2,2,[2,4]);
   plotFunc(F.f,a,COL.f,3.2);
@@ -754,7 +808,7 @@ function draw(caption){
     const above=p.k!=="T";
     halo(lbl,px+7,above?py-9:py+18,KIND_COL[p.k],fnt(12.5,600),"left");
   }
-  const cps=S.cp?commonPoints():[];
+  const cps=EINFACH?(S.sp&&gOn()?intersections():[]):(S.cp?commonPoints():[]);
   for(const p of cps){
     const px=X(p.x), py=Y(p.y);
     ctx.fillStyle=COL.cp; ctx.fillRect(px-5,py-5,10,10); ctx.strokeStyle=TH.bg; ctx.lineWidth=1.5; ctx.strokeRect(px-5,py-5,10,10);
@@ -772,7 +826,7 @@ function draw(caption){
   }
 
   if(caption){
-    const txt=fname("t")+"(x) = "+R(F.ast,"t")+(S.schar?"   ("+S.p+" von "+fmt(S.amin)+" bis "+fmt(S.amax)+", hervorgehoben "+S.p+" = "+fmt(a)+")":"   ("+S.p+" = "+fmt(a)+")");
+    const txt=EINFACH?"f(x) = "+R(F.ast,"t")+(gOn()?"     g(x) = "+R(G.ast,"t"):""):fname("t")+"(x) = "+R(F.ast,"t")+(S.schar?"   ("+S.p+" von "+fmt(S.amin)+" bis "+fmt(S.amax)+", hervorgehoben "+S.p+" = "+fmt(a)+")":"   ("+S.p+" = "+fmt(a)+")");
     ctx.font=fnt(15,"",SERIF);
     const w=ctx.measureText(txt).width;
     ctx.fillStyle="rgba(255,255,255,.94)"; ctx.fillRect(8,8,w+16,26);
@@ -780,6 +834,20 @@ function draw(caption){
     ctx.fillStyle="#111"; ctx.textAlign="left"; ctx.fillText(txt,16,26);
   }
   updateInfo(pts,cps);
+}
+function gOn(){ return EINFACH&&S.gon&&!!G; }
+function betweenFG(){ return EINFACH&&S.ib&&!!G; }
+/* Schnittpunkte von f und g: Vorzeichenwechsel von f − g und Berührpunkte */
+let SC={key:"",pts:[]};
+function intersections(){
+  const key=[S.f,S.g,V.xmin,V.xmax].join("|");
+  if(SC.key===key) return SC.pts;
+  const h=x=>F.f(x,0)-G.f(x,0), dh=x=>F.d1(x,0)-G.d1(x,0);
+  let xs=roots(h,V.xmin,V.xmax,900);
+  for(const x of roots(dh,V.xmin,V.xmax,900)) if(Math.abs(h(x))<1e-8*(1+Math.abs(F.f(x,0)))) xs.push(x);
+  xs=dedupe(xs,(V.xmax-V.xmin)*1e-4);
+  SC={key,pts:xs.map(x=>({x,y:F.f(x,0)})).filter(p=>isFinite(p.y))};
+  return SC.pts;
 }
 function req(){ if(!raf) raf=requestAnimationFrame(()=>{raf=0;draw();}); }
 
@@ -791,25 +859,33 @@ function updateInfo(pts,cps){
   const st=$("status");
   if(F&&hover){
     const x=iX(hover.x);
-    st.innerHTML="<i>x</i> = "+fmt(x)+" &nbsp;·&nbsp; "+fname("h")+"(<i>x</i>) = "+fmt(F.f(x,S.a))+" &nbsp;·&nbsp; "+fname("h")+"′(<i>x</i>) = "+fmt(F.d1(x,S.a));
-  } else st.innerHTML=F?"Aktuell: <i>"+S.p+"</i> = "+fmt(S.a,3)+" &nbsp;·&nbsp; Maus über den Graphen bewegen (oder tippen), um Werte abzulesen.":"";
+    st.innerHTML="<i>x</i> = "+fmt(x)+" &nbsp;·&nbsp; "+fname("h")+"(<i>x</i>) = "+fmt(F.f(x,S.a))+" &nbsp;·&nbsp; "+fname("h")+"′(<i>x</i>) = "+fmt(F.d1(x,S.a))+
+      (gOn()?" &nbsp;·&nbsp; <i>g</i>(<i>x</i>) = "+fmt(G.f(x,0)):"");
+  } else st.innerHTML=!F?"":EINFACH?"Maus über den Graphen bewegen (oder tippen), um Werte abzulesen.":"Aktuell: <i>"+S.p+"</i> = "+fmt(S.a,3)+" &nbsp;·&nbsp; Maus über den Graphen bewegen (oder tippen), um Werte abzulesen.";
   // Legende
   const L=[];
-  L.push('<span><span class="sw" style="border-color:'+COL.f+'"></span>'+fname("h")+' mit <i>'+S.p+'</i> = '+fmt(S.a)+'</span>');
+  L.push('<span><span class="sw" style="border-color:'+COL.f+'"></span>'+fname("h")+(EINFACH?'':' mit <i>'+S.p+'</i> = '+fmt(S.a))+'</span>');
+  if(gOn()) L.push('<span><span class="sw" style="border-color:'+COL.g+'"></span><i>g</i></span>');
   if(S.schar) L.push('<span><span class="grad"></span>Scharkurven, <i>'+S.p+'</i> von '+fmt(S.amin)+' bis '+fmt(S.amax)+'</span>');
   if(S.d1) L.push('<span><span class="sw" style="border-color:'+COL.d1+';border-top-style:dashed"></span>'+fname("h")+'′</span>');
   if(S.d2) L.push('<span><span class="sw" style="border-color:'+COL.d2+';border-top-style:dotted"></span>'+fname("h")+'″</span>');
   if(S.ok) L.push('<span><span class="dot" style="background:'+COL.E+'"></span>Spur der Extrempunkte</span>');
   if(S.ow) L.push('<span><span class="dot" style="background:'+COL.W+'"></span>Spur der Wendepunkte</span>');
   if(S.ot&&OT) L.push('<span><span class="sw" style="border-color:'+COL.ot+';border-top-style:dashed"></span>eigene Ortskurve</span>');
-  if(S.cp) L.push('<span><span class="dot" style="background:'+COL.cp+';border-radius:1px"></span>gemeinsame Punkte</span>');
+  if(EINFACH&&S.sp&&gOn()) L.push('<span><span class="dot" style="background:'+COL.cp+';border-radius:1px"></span>Schnittpunkte von <i>f</i> und <i>g</i></span>');
+  if(S.cp&&!EINFACH) L.push('<span><span class="dot" style="background:'+COL.cp+';border-radius:1px"></span>gemeinsame Punkte</span>');
   $("legend").innerHTML=L.join("");
   // Punkte
   const order={N:0,H:1,T:2,W:3,S:4};
   const names={N:"Nullstelle",H:"Hochpunkt",T:"Tiefpunkt",W:"Wendepunkt",S:"Sattelpunkt"};
   const sorted=[...pts].sort((p,q)=>order[p.k]-order[q.k]||p.x-q.x);
   let html=sorted.map(p=>'<span class="pt" title="'+names[p.k]+'" style="color:'+KIND_COL[p.k]+'">'+p.k+"("+fmt(p.x)+" | "+fmt(p.y)+")</span>").join("");
-  if(S.cp){
+  if(EINFACH&&S.sp){
+    if(!gOn()) html+='<span class="pt">Für Schnittpunkte den Graphen von g einblenden.</span>';
+    else if(!cps.length) html+='<span class="pt">Keine Schnittpunkte von f und g im Ausschnitt.</span>';
+    else html+=cps.map(p=>'<span class="pt" title="Schnittpunkt von f und g"><b>P</b>('+fmt(p.x)+" | "+fmt(p.y)+")</span>").join("");
+  }
+  if(S.cp&&!EINFACH){
     if(F&&!has(F.ast,"p")) html+='<span class="pt">Der Term enthält keinen Parameter.</span>';
     else if(!cps.length) html+='<span class="pt">Keine gemeinsamen Punkte im Ausschnitt.</span>';
     else html+=cps.map(p=>'<span class="pt" title="gemeinsamer Punkt aller Scharkurven"><b>P</b>('+fmt(p.x)+" | "+fmt(p.y)+")</span>").join("");
@@ -820,17 +896,22 @@ function updateInfo(pts,cps){
   const ir=$("intRes");
   if(S.int&&F&&BL&&BH){
     const a=S.a, lo=BL(0,a), hi=BH(0,a);
-    if(!isFinite(lo)||!isFinite(hi)){ ir.innerHTML="Die Grenzen sind für dieses <i>"+S.p+"</i> nicht definiert."; }
+    const bt=betweenFG();
+    if(!isFinite(lo)||!isFinite(hi)){ ir.innerHTML=EINFACH?"Die Grenzen sind nicht definiert.":"Die Grenzen sind für dieses <i>"+S.p+"</i> nicht definiert."; }
     else{
-      const g=x=>F.f(x,a);
+      const g=bt?(x=>F.f(x,a)-G.f(x,a)):(x=>F.f(x,a));
+      const dg=bt?(z=>F.d1(z,a)-G.d1(z,a)):(z=>F.d1(z,a));
       const I=simpson(g,lo,hi,4000);
       const a0=Math.min(lo,hi), a1=Math.max(lo,hi);
       let cuts=roots(g,a0,a1,2000);
-      for(const x of roots(z=>F.d1(z,a),a0,a1,2000)) if(Math.abs(g(x))<1e-8) cuts.push(x);
+      for(const x of roots(dg,a0,a1,2000)) if(Math.abs(g(x))<1e-8) cuts.push(x);
       cuts=dedupe(cuts,(a1-a0)*1e-6).filter(x=>x>a0&&x<a1);
       const b=[a0,...cuts,a1]; let A=0;
       for(let i=0;i<b.length-1;i++) A+=Math.abs(simpson(g,b[i],b[i+1],2000));
       if(!isFinite(I)) ir.innerHTML="Das Integral existiert auf diesem Intervall nicht (Definitionslücke).";
+      else if(bt) ir.innerHTML="<div>∫ von "+fmt(lo)+" bis "+fmt(hi)+" (<i>f</i>(<i>x</i>) − <i>g</i>(<i>x</i>)) d<i>x</i> ≈ <b>"+fmt(I,3)+"</b></div>"+
+                        "<div>Fläche zwischen den Graphen von <i>f</i> und <i>g</i> ≈ <b>"+fmt(A,3)+"</b> FE</div>"+
+                        (cuts.length?'<div class="hint">Im Intervall schneiden sich die Graphen, daher unterscheiden sich Integralwert und Fläche.</div>':"");
       else ir.innerHTML="<div>∫ von "+fmt(lo)+" bis "+fmt(hi)+" "+fname("h")+"(<i>x</i>) d<i>x</i> ≈ <b>"+fmt(I,3)+"</b></div>"+
                         "<div>Fläche zwischen Graph und <i>x</i>-Achse ≈ <b>"+fmt(A,3)+"</b> FE</div>"+
                         (cuts.length?'<div class="hint">Im Intervall liegen Nullstellen, daher unterscheiden sich Integralwert und Fläche.</div>':"");
@@ -846,12 +927,21 @@ function updateInfo(pts,cps){
    ========================================================= */
 function setTerm(){
   try{
-    const ast=parse(S.f,S.p), d1=D(ast), d2=D(d1);
+    const ast=parseF(S.f), d1=D(ast), d2=D(d1);
     F={ast,f:compile(ast),d1:compile(d1),d2:compile(d2)};
     $("recog").innerHTML=fname("h")+"(<i>x</i>) = "+R(ast,"h");
     $("termErr").textContent="";
-    OC.key=""; CC.key="";
+    OC.key=""; CC.key=""; SC.key="";
   }catch(e){ $("termErr").textContent=e.message; }
+}
+function setG(){
+  if(!EINFACH) return;
+  try{
+    const ast=parseF(S.g);
+    G={ast,f:compile(ast),d1:compile(D(ast))};
+    $("grecog").innerHTML="<i>g</i>(<i>x</i>) = "+R(ast,"h");
+    $("gErr").textContent=""; SC.key="";
+  }catch(e){ G=null; $("grecog").innerHTML=""; $("gErr").textContent=e.message; }
 }
 function setOT(){
   OT=null; $("otErr").textContent="";
@@ -865,7 +955,7 @@ function setOT(){
 function setBounds(){
   BL=BH=null; $("intErr").textContent="";
   try{
-    const l=parse(S.il,S.p), h=parse(S.ih,S.p);
+    const l=parseF(S.il), h=parseF(S.ih);
     if(has(l,"x")||has(h,"x")) throw new Error("Die Grenzen dürfen kein x enthalten.");
     BL=compile(l); BH=compile(h);
   }catch(e){ $("intErr").textContent="Grenzen: "+e.message; }
@@ -880,7 +970,7 @@ function syncUI(){
   $("amin").value=S.amin; $("amax").value=S.amax; $("astep").value=S.astep; $("sstep").value=S.sstep;
   const sl=$("aSlider"); sl.min=S.amin; sl.max=S.amax; sl.step=S.astep;
   syncA();
-  $("ott").value=S.ott; $("il").value=S.il; $("ih").value=S.ih;
+  $("ott").value=S.ott; $("il").value=S.il; $("ih").value=S.ih; $("gterm").value=S.g;
   document.querySelectorAll("input[data-k]").forEach(el=>el.checked=!!S[el.dataset.k]);
   document.querySelectorAll(".pn").forEach(el=>el.textContent=S.p);
 }
@@ -919,8 +1009,12 @@ function changed(){ req(); writeHash(); }
 
 // Beispiele
 const ps=$("preset");
-PRESETS.forEach((p,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=p.n; ps.appendChild(o); });
+(EINFACH?PRESETS_E:PRESETS).forEach((p,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=p.n; ps.appendChild(o); });
 ps.addEventListener("change",()=>{
+  if(EINFACH){
+    const p=PRESETS_E[+ps.value]; if(!p) return;
+    S.f=p.f; S.g=p.g; ps.value=""; syncUI(); setTerm(); setG(); setBounds(); resetView(); changed(); return;
+  }
   const p=PRESETS[+ps.value]; if(!p) return;
   S.f=S.p==="a"?p.f:convertParam(p.f,"a",S.p);
   S.amin=p.min; S.amax=p.max; S.a=p.a; S.sstep=p.ss;
@@ -932,6 +1026,7 @@ $("param").addEventListener("change",e=>{
   S.p=np; syncUI(); setTerm(); setOT(); setBounds(); changed();
 });
 $("term").addEventListener("input",e=>{ S.f=e.target.value; setTerm(); changed(); });
+$("gterm").addEventListener("input",e=>{ S.g=e.target.value; setG(); if(S.g.trim()&&!S.gon){S.gon=true;syncUI();} changed(); });
 $("aSlider").addEventListener("input",e=>{ S.a=parseFloat(e.target.value); syncA(); changed(); });
 $("aNum").addEventListener("input",e=>{
   const v=parseFloat(String(e.target.value).replace(",",".")); if(!isFinite(v)) return;
@@ -991,7 +1086,7 @@ $("png").addEventListener("click",()=>{
   forceLight=true; draw(true); forceLight=false;
   cv.toBlob(b=>{
     const u=URL.createObjectURL(b), l=document.createElement("a");
-    l.href=u; l.download="Funktionenschar.png"; document.body.appendChild(l); l.click(); l.remove();
+    l.href=u; l.download=EINFACH?"Funktion.png":"Funktionenschar.png"; document.body.appendChild(l); l.click(); l.remove();
     setTimeout(()=>URL.revokeObjectURL(u),2000); draw();
   });
 });
@@ -1076,7 +1171,7 @@ new ResizeObserver(()=>{
 
 // Start
 readHash();
-syncUI(); setTerm(); setOT(); setBounds();
+syncUI(); setTerm(); setG(); setOT(); setBounds();
 })();
 </script>
 <script src="../assets/zur-uebersicht.js" defer></script>
