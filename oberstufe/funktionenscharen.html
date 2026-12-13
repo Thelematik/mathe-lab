@@ -83,6 +83,8 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
   .result div{margin:2px 0}
   .panel h2 .pn{text-transform:none;font-size:.8rem}
   .pn{font-style:italic;font-family:var(--serif)}
+  details.teacher>summary{cursor:pointer;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:650}
+  details.teacher[open]>summary{margin-bottom:.35rem}
   .teacher p{font-size:.72rem;margin:.25rem 0;color:var(--ink)}
   footer{text-align:center;font-size:.68rem;color:var(--muted);padding:.3rem 0 1rem}
   .copyfield{width:100%;font-size:.66rem;margin-top:.3rem;display:none}
@@ -219,13 +221,13 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
       <div class="hint">Verschieben mit der Maus oder waagerecht mit dem Finger, zoomen mit Mausrad, zwei Fingern oder ＋/－. Der Link enthält alle Einstellungen.</div>
     </section>
 
-    <section class="panel teacher">
-      <h2>Hinweis für Lehrkräfte</h2>
+    <details class="panel teacher">
+      <summary>Hinweise für Lehrkräfte</summary>
       <p class="nur-einfach">KCGO Mathematik, E.1 Funktionen und ihre Darstellung: grafisches Bestimmen von Achsenschnittpunkten und Schnittpunkten zweier Graphen. E.3 Anwendungen des Ableitungsbegriffs: Funktionsuntersuchung ganzrationaler Funktionen (Extrem- und Wendepunkte, Zusammenhang von <i>f</i>, <i>f</i>′ und <i>f</i>″). Weiter nutzbar für E.4 und E.5 (e-Funktion, Sinus und Kosinus) sowie in der Q-Phase für Integrale und Flächen zwischen zwei Graphen.</p>
       <p class="nur-einfach">Besondere Punkte, Ableitungsgraphen, Schnittpunkte und Flächen sind beim Start ausgeblendet, damit die Lerngruppe zuerst Vermutungen aufstellen kann. Mit „Link kopieren“ lassen sich vorbereitete Ansichten weitergeben; „Bild speichern“ erzeugt immer ein helles Bild für Arbeitsblätter. Für Funktionen mit Parameter führt der Link oben zum Funktionenscharen-Plotter.</p>
       <p class="nur-schar">KCGO Mathematik, Q4.1 Funktionenscharen: Untersuchen und Integrieren von Scharen ganzrationaler Funktionen und Bedeutung des Parameters; Scharen mit Exponentialfunktionen (Addition, Multiplikation, Verkettung); Scharen weiterer Funktionsklassen bei Streckung oder Verschiebung. Erhöhtes Niveau: Ortskurven von Extrem- und Wendepunkten.</p>
       <p class="nur-schar">Besondere Punkte, Scharkurven und Spuren sind beim Start ausgeblendet, damit die Lerngruppe zuerst Vermutungen aufstellen kann. Mit „Link kopieren“ lassen sich vorbereitete Ansichten weitergeben; „Bild speichern“ erzeugt immer ein helles Bild für Arbeitsblätter.</p>
-    </section>
+    </details>
   </aside>
 
   <main class="main">
