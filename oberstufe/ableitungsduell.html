@@ -146,7 +146,7 @@ details.teacher p,details.teacher li{font-size:.95rem}
 kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--soft)}
 
 footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:.85rem;color:var(--muted)}
-@media (pointer:coarse){svg.plot{touch-action:pan-y}}
+@media (pointer:coarse){svg.plot{touch-action:pan-y}#keys{display:none}}
 @media (max-width:520px){.wrap{padding:0 14px}.card{padding:14px}}
 </style>
 </head>
@@ -234,7 +234,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:.85rem;col
     <div class="actions">
       <button type="button" class="btn" id="hintBtn">Tipp: waagerechte Tangenten markieren</button>
       <button type="button" class="btn primary big" id="nextBtn" hidden>Nächste Runde</button>
-      <span class="small" id="keys">Tasten <kbd>1</kbd> bis <kbd>6</kbd> wählen, <kbd>Enter</kbd> geht weiter.</span>
+      <span class="small" id="keys"></span>
     </div>
   </section>
 
@@ -709,6 +709,7 @@ function nextRound(){
   S.round++;S.answered=false;S.hint=false;S.task=t;
   S.teams.forEach(x=>x.last=0);
   $("turn").textContent=S.mode==="duell"?S.teams[S.team].name+" ist dran":"";
+  {const n=t.opts.length;$("keys").innerHTML=`Tasten <kbd>1</kbd> bis <kbd>${n}</kbd> oder <kbd>A</kbd> bis <kbd>${"ABCDEF"[n-1]}</kbd> wählen, <kbd>Enter</kbd> geht weiter.`;}
   $("fClass").textContent="Funktionstyp: "+t.label;
   $("roundInfo").textContent="";
   $("hintbox").hidden=true;$("feedback").hidden=true;$("nextBtn").hidden=true;
