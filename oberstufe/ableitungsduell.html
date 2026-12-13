@@ -265,6 +265,8 @@ const $=id=>document.getElementById(id);
 const de=(x,d)=>(Math.abs(x)<1e-12?0:x).toLocaleString("de-DE",{maximumFractionDigits:d});
 const R=Math.random, pick=a=>a[Math.floor(R()*a.length)], ri=(a,b)=>a+Math.floor(R()*(b-a+1));
 const PI=Math.PI;
+/* Fisher-Yates: jede Reihenfolge gleich wahrscheinlich (sort mit Zufallsvergleich ist stark verzerrt) */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 function renderTeX(el,src,display){
   if(!window.katex){el.textContent=src;return;}
@@ -542,7 +544,7 @@ function buildRound(level){
     else pool=["f","f2","neg","anti","shiftX","shiftY","stretch"];
     pool=pool.filter(k=>cand[k]);
     /* f oder f″ ist immer dabei, die übrigen zufällig */
-    pool.sort(()=>R()-.5);
+    shuffle(pool);
     const lead=pick(["f","f2"]); pool=[lead].concat(pool.filter(k=>k!==lead));
     const chosen=[];
     /* f′ darf nicht wie f aussehen (z. B. eˣ) */
@@ -559,7 +561,7 @@ function buildRound(level){
     }
     if(chosen.length<want) continue;
     const opts=[{type:"right",g:d1}].concat(chosen.map(k=>({type:k,g:cand[k]})));
-    opts.sort(()=>R()-.5);
+    shuffle(opts);
     t.opts=opts; t.xs=xs;
     return t;
   }
