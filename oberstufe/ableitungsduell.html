@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ableitungsduell</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script src="../assets/lib/katex/katex.min.js"></script>
+<style>
+:root{
+  --paper:#fbfaf6; --card:#ffffff; --ink:#1e2a3a; --muted:#5b6676; --line:#d9dee5; --soft:#f2f4f7;
+  --f:#1f5fbf; --fs:#e3ecfa; --s:#d9601a; --ss:#fbe7da; --t:#0f766e; --ts:#dcf2ef; --warn:#9a3412;
+  --grid:#eef0f3; --axis:#9aa4b2; --wrongbg:#fdecec; --wrongln:#c24141; --wrongtx:#8f1f1f; --primhover:#0b5f58;
+  --opt:#334155;
+  --body:"Source Sans 3", system-ui, sans-serif; --head:"Source Serif 4", Georgia, serif; --mono:"Source Code Pro", ui-monospace, monospace;
+}
+html[data-theme="dark"]{
+  --paper:#12161c; --card:#1a2029; --ink:#e6eaf0; --muted:#9aa5b4; --line:#2e3744; --soft:#222a35;
+  --f:#6ea3ff; --fs:#1c2a42; --s:#ff9a5c; --ss:#3a2618; --t:#3cc3b3; --ts:#12302d; --warn:#ffb38a;
+  --grid:#232b36; --axis:#5b6676; --wrongbg:#3a1d1d; --wrongln:#e06c6c; --wrongtx:#ffb4b4; --primhover:#2aa597;
+  --opt:#cbd5e1;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;font-size:19px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5}
+h1,h2,h3{font-family:var(--head);line-height:1.2;text-wrap:balance}
+p,li{text-wrap:pretty}
+button,input,select{font-family:inherit;font-size:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+header .wrap{padding-top:20px;padding-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t);font-weight:600}
+h1{font-size:clamp(1.8rem,4.2vw,2.6rem);margin:.25rem 0 .2rem}
+.lead{color:var(--muted);margin:0;max-width:54rem}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:.9rem}
+.btn:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+.btn.primary{background:var(--t);border-color:var(--t);color:#fff}
+.btn.primary:hover{background:var(--primhover)}
+.btn.big{font-size:1rem;padding:9px 18px}
+
+main{padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:1.25rem;margin:0 0 .6rem}
+.small{font-size:.88rem;color:var(--muted)}
+
+/* Einstellungen */
+details.settings>summary{cursor:pointer;font-family:var(--head);font-size:1.2rem;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+details.settings>summary::-webkit-details-marker{display:none}
+details.settings>summary::before{content:"▸";font-family:var(--mono);color:var(--t);transition:transform .15s}
+details.settings[open]>summary::before{transform:rotate(90deg)}
+details.settings>summary .small{font-family:var(--body);font-weight:400}
+.setgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 28px;margin-top:14px}
+@media (max-width:820px){.setgrid{grid-template-columns:minmax(0,1fr)}}
+.setgrid h3{font-size:1rem;font-family:var(--body);margin:0 0 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.switch{display:flex;align-items:center;gap:12px;padding:7px 0;cursor:pointer;border-bottom:1px solid var(--soft)}
+.switch:last-child{border-bottom:0}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{flex:none;width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked+.track{background:var(--t)}
+.switch input:checked+.track::after{transform:translateX(20px)}
+.switch input:focus-visible+.track{outline:3px solid var(--f);outline-offset:2px}
+.switch .lbl{display:flex;flex-direction:column;line-height:1.25}
+.switch .lbl b{font-weight:600}
+.switch .lbl span{font-size:.8rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap;margin:0 0 4px}
+.seg button{border:0;background:var(--card);color:var(--muted);padding:6px 12px;font-weight:600;cursor:pointer;font-size:.9rem}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.setrow{margin:0 0 14px}
+.setrow .small{margin:2px 0 0}
+.note{font-size:.88rem;color:var(--warn);margin:8px 0 0;min-height:1.2em}
+
+/* Punktestand */
+.board{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.stat{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat .k{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.stat .v{font-family:var(--mono);font-size:1.45rem;font-weight:600;line-height:1.2}
+.stat.team{border-width:2px}
+.stat.team.active{border-color:var(--t);background:var(--ts)}
+.stat .sub{font-size:.8rem;color:var(--muted);font-family:var(--mono)}
+.streak .v{color:var(--s)}
+.pop{display:inline-block;margin-left:8px;font-size:.9rem;color:var(--t);font-weight:700;opacity:0;transition:opacity .3s}
+.pop.on{opacity:1}
+
+/* Spielfeld */
+.ask{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.ask h2{margin:0}
+.turn{font-weight:700;color:var(--t)}
+svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+svg text{font-family:var(--mono)}
+.fbox{margin:0 0 14px}
+.fcap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin:6px 2px 0}
+.fcap .name{font-weight:700;color:var(--f)}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.n3,.opts.n6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:820px){.opts.n3,.opts.n6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.opts,.opts.n3,.opts.n6{grid-template-columns:minmax(0,1fr)}}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt svg.plot{border:0;border-radius:6px}
+.opt .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 4px 0;font-size:.9rem}
+.opt .letter{font-family:var(--mono);font-weight:700;display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--soft)}
+.opt .what{font-weight:600;color:var(--muted);text-align:right}
+.opt.right{border-color:var(--t);background:var(--ts)}
+.opt.right .letter{background:var(--t);color:#fff}
+.opt.right .what{color:var(--t)}
+.opt.wrong{border-color:var(--wrongln);background:var(--wrongbg)}
+.opt.wrong .letter{background:var(--wrongln);color:#fff}
+.opt.wrong .what{color:var(--wrongtx)}
+.opt.dim{opacity:.72}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.feedback{margin:14px 0 0;border-radius:10px;padding:14px 18px;border-left:5px solid var(--t);background:var(--ts)}
+.feedback.bad{border-left-color:var(--wrongln);background:var(--wrongbg)}
+.feedback[hidden]{display:none}
+.feedback .head{font-weight:700;font-size:1.05rem;margin:0 0 4px}
+.feedback.good .head{color:var(--t)}
+.feedback.bad .head{color:var(--wrongtx)}
+.feedback p{margin:4px 0}
+.terms{display:flex;flex-wrap:wrap;gap:4px 24px;margin:8px 0 0;overflow-x:auto}
+.terms math{font-size:1.1em}
+.hintbox{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--fs);border-left:5px solid var(--f);font-size:.95rem}
+.hintbox[hidden]{display:none}
+
+/* Auswertung */
+.summary h2{margin-bottom:.3rem}
+.summary table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0}
+.summary th,.summary td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.summary th:first-child,.summary td:first-child{text-align:left}
+.summary th{font-weight:600;color:var(--muted);font-size:.85rem}
+.summary td.num{font-family:var(--mono)}
+.winner{font-size:1.2rem;font-weight:700;color:var(--t);margin:.2rem 0 .6rem}
+
+details.teacher>summary{cursor:pointer;font-family:var(--head);font-size:1.1rem;font-weight:600}
+details.teacher p,details.teacher li{font-size:.95rem}
+kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--soft)}
+
+footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:.85rem;color:var(--muted)}
+@media (pointer:coarse){svg.plot{touch-action:pan-y}}
+@media (max-width:520px){.wrap{padding:0 14px}.card{padding:14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <span class="eyebrow">E.2 Einführung des Ableitungsbegriffs · Q2.1 Vertiefung der Analysis</span>
+      <div class="tools" role="group" aria-label="Ansicht">
+        <button type="button" class="btn" id="themeBtn" aria-pressed="false">Dunkler Modus</button>
+        <button type="button" class="btn" id="fsm" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button>
+        <button type="button" class="btn" id="fsp" title="Schrift größer" aria-label="Schrift größer">A+</button>
+      </div>
+    </div>
+    <h1>Ableitungsduell</h1>
+    <p class="lead">Oben siehst du den Graphen einer Funktion f. Welcher der Graphen darunter gehört zur Ableitungsfunktion f′? Achte auf waagerechte Tangenten, auf steigende und fallende Abschnitte und darauf, wie steil der Graph ist.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <details class="card settings" id="settings" open>
+    <summary>Einstellungen <span class="small" id="setSummary"></span></summary>
+    <div class="setgrid">
+      <div>
+        <h3>Funktionsklassen</h3>
+        <label class="switch"><input type="checkbox" data-cls="poly" checked><span class="track"></span><span class="lbl"><b>Ganzrationale Funktionen</b><span>Grad 2 bis 4</span></span></label>
+        <label class="switch"><input type="checkbox" data-cls="exp"><span class="track"></span><span class="lbl"><b>e-Funktionen</b><span>auch mit ganzrationalen Funktionen verknüpft</span></span></label>
+        <label class="switch"><input type="checkbox" data-cls="trig"><span class="track"></span><span class="lbl"><b>Trigonometrische Funktionen</b><span>a · sin(b(x − c)) + d und a · cos(b(x − c)) + d</span></span></label>
+        <label class="switch"><input type="checkbox" data-cls="rat"><span class="track"></span><span class="lbl"><b>Gebrochenrationale Funktionen</b><span>mit und ohne Polstelle</span></span></label>
+        <label class="switch"><input type="checkbox" data-cls="root"><span class="track"></span><span class="lbl"><b>Wurzel- und Logarithmusfunktionen</b><span>√x und ln(x), verschoben und gestreckt</span></span></label>
+        <p class="note" id="clsNote" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="setrow">
+          <h3>Spielform</h3>
+          <div class="seg" id="segMode" role="group" aria-label="Spielform">
+            <button type="button" data-v="solo" aria-pressed="true">Allein</button>
+            <button type="button" data-v="duell" aria-pressed="false">Zwei Teams</button>
+          </div>
+          <p class="small">Bei zwei Teams wird abwechselnd geantwortet, zum Beispiel am Activeboard.</p>
+        </div>
+        <div class="setrow">
+          <h3>Schwierigkeit</h3>
+          <div class="seg" id="segLevel" role="group" aria-label="Schwierigkeit">
+            <button type="button" data-v="1" aria-pressed="false">Einstieg</button>
+            <button type="button" data-v="2" aria-pressed="true">Standard</button>
+            <button type="button" data-v="3" aria-pressed="false">Profi</button>
+          </div>
+          <p class="small" id="levelInfo"></p>
+        </div>
+        <div class="setrow">
+          <h3>Runden</h3>
+          <div class="seg" id="segRounds" role="group" aria-label="Anzahl der Runden">
+            <button type="button" data-v="5" aria-pressed="false">5</button>
+            <button type="button" data-v="10" aria-pressed="true">10</button>
+            <button type="button" data-v="20" aria-pressed="false">20</button>
+            <button type="button" data-v="0" aria-pressed="false">ohne Ende</button>
+          </div>
+        </div>
+        <button type="button" class="btn primary" id="newGame">Neues Spiel starten</button>
+        <p class="note" id="setNote" aria-live="polite"></p>
+      </div>
+    </div>
+  </details>
+
+  <div class="board" id="board" aria-live="polite"></div>
+
+  <section class="card" id="game">
+    <div class="ask">
+      <h2>Welcher Graph gehört zu f′?</h2>
+      <span class="turn" id="turn"></span>
+    </div>
+    <div class="fbox">
+      <svg class="plot" id="plotF" viewBox="0 0 720 300" role="img" aria-label="Graph der Funktion f"></svg>
+      <div class="fcap"><span><span class="name">Graph von f</span> <span class="small" id="fClass"></span></span><span class="small" id="roundInfo"></span></div>
+    </div>
+    <div class="opts" id="opts"></div>
+    <div class="hintbox" id="hintbox" hidden></div>
+    <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" class="btn" id="hintBtn">Tipp: waagerechte Tangenten markieren</button>
+      <button type="button" class="btn primary big" id="nextBtn" hidden>Nächste Runde</button>
+      <span class="small" id="keys">Tasten <kbd>1</kbd> bis <kbd>6</kbd> wählen, <kbd>Enter</kbd> geht weiter.</span>
+    </div>
+  </section>
+
+  <section class="card summary" id="summary" hidden></section>
+
+  <details class="card teacher">
+    <summary>Hinweise für Lehrkräfte</summary>
+    <p><strong>KCGO Mathematik (Ausgabe 2024):</strong> Das Spiel übt das „wechselseitige begründete Zuordnen und Darstellen von Ableitungsgraphen und Funktionsgraphen“ und das grafische Ableiten aus Themenfeld <strong>E.2</strong>. Die Funktionsklassen lassen sich passend zum Unterrichtsstand zuschalten:</p>
+    <ul>
+      <li><strong>Ganzrationale Funktionen:</strong> E.2 und E.3 (Monotonie- und Krümmungsverhalten, Graph der Ableitungsfunktion erster und zweiter Ordnung).</li>
+      <li><strong>e-Funktionen:</strong> E.4 (Ableitung von eˣ, Produkt- und Kettenregel, Typen a · e<sup>kx+c</sup> + b und (ax + b) · e<sup>kx</sup>) sowie Q1.3 (Verknüpfungen mit ganzrationalen Funktionen, im Leistungskurs Glockenkurven).</li>
+      <li><strong>Trigonometrische Funktionen:</strong> E.5 (Ableitung von Sinus und Kosinus durch grafisches Differenzieren, a · sin[b · (x − c)] + d mit der Kettenregel).</li>
+      <li><strong>Gebrochenrationale Funktionen und Wurzelfunktionen:</strong> Q2.1 (einfache gebrochenrationale Funktionen und einfache Wurzelfunktion, Verschiebung und Streckung, Symmetrie des Ableitungsgraphen).</li>
+      <li><strong>Logarithmusfunktion:</strong> Q2.1, erhöhtes Niveau (Leistungskurs). Im Grundkurs besser ausgeschaltet lassen.</li>
+    </ul>
+    <p><strong>Falsche Antworten</strong> zeigen typische Verwechslungen: den Graphen von f selbst, den Graphen von f″, eine Stammfunktion von f, die an der x-Achse gespiegelte Ableitung sowie waagerecht oder senkrecht verschobene Ableitungen. Auf der Stufe „Profi“ kommt eine gestreckte Ableitung hinzu: Die Form stimmt, nur die Werte an der y-Achse verraten den Fehler. Jeder Graph hat eine eigene y-Skalierung, die x-Achse ist bei allen gleich.</p>
+    <p>Nach jeder Runde werden alle Antworten benannt und die Funktionsterme von f und f′ gezeigt. Die Auswertung am Ende zählt, welche Fehler wie oft gewählt wurden. Das eignet sich als Gesprächsanlass, etwa „Warum ist die Wahl von f″ so verlockend?“.</p>
+    <p>Der Tipp markiert die Stellen mit waagerechter Tangente und halbiert die Punkte der Runde. Punkte: 10 je richtiger Antwort, dazu 2 Bonuspunkte für jede vorherige richtige Antwort in Serie (höchstens 10). Es werden keine Ergebnisse gespeichert, nur Schriftgröße und Hell/Dunkel bleiben im Browser.</p>
+  </details>
+
+</main>
+<footer><div class="wrap">Mathematik · E-Phase und Q-Phase · Verantwortlich: S. Thel</div></footer>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const de=(x,d)=>(Math.abs(x)<1e-12?0:x).toLocaleString("de-DE",{maximumFractionDigits:d});
+const R=Math.random, pick=a=>a[Math.floor(R()*a.length)], ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const PI=Math.PI;
+
+function renderTeX(el,src,display){
+  if(!window.katex){el.textContent=src;return;}
+  try{katex.render(src,el,{throwOnError:false,displayMode:!!display,output:"mathml"});}catch(e){el.textContent=src;}
+}
+
+/* ---------- Schriftgröße und Modus ---------- */
+(function(){
+  const scales=[0.85,0.92,1,1.1,1.22,1.36,1.5]; let si=2; const base=19;
+  try{const raw=localStorage.getItem("st-scale");const v=+raw;if(raw!==null&&v>=0&&v<scales.length)si=v;}catch(e){}
+  function apply(){document.documentElement.style.fontSize=(base*scales[si])+"px";$("fsm").disabled=si===0;$("fsp").disabled=si===scales.length-1;try{localStorage.setItem("st-scale",si);}catch(e){}}
+  $("fsm").onclick=()=>{if(si>0){si--;apply();}};
+  $("fsp").onclick=()=>{if(si<scales.length-1){si++;apply();}};
+  apply();
+  const btn=$("themeBtn"); let dark=false; try{const saved=localStorage.getItem("st-theme");dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}
+  function th(){document.documentElement.dataset.theme=dark?"dark":"light";btn.textContent=dark?"Heller Modus":"Dunkler Modus";btn.setAttribute("aria-pressed",dark?"true":"false");}
+  btn.onclick=()=>{dark=!dark;th();try{localStorage.setItem("st-theme",dark?"dark":"light");}catch(e){}};
+  th();
+})();
+
+/* ---------- Brüche für saubere Terme ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function Q(n,d){d=d===undefined?1:d;if(d<0){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
+const qv=q=>q.n/q.d, qadd=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d), qmul=(a,b)=>Q(a.n*b.n,a.d*b.d), qneg=a=>Q(-a.n,a.d), qz=a=>a.n===0;
+const qint=k=>Q(k,1);
+function qAbsTex(q){const n=Math.abs(q.n);return q.d===1?String(n):`\\frac{${n}}{${q.d}}`;}
+function qTex(q){return (q.n<0?"-":"")+qAbsTex(q);}
+/* Summand mit Koeffizient: term(Q, "x^{2}", erster?) */
+function term(c,body,first){
+  if(qz(c)) return "";
+  const sign=c.n<0?"-":(first?"":"+");
+  if(!body) return sign+qAbsTex(c);
+  if(Math.abs(c.n)===1&&c.d===1) return sign+body;
+  return sign+qAbsTex(c)+body;
+}
+function sumTex(parts){let s="",first=true;for(const [c,b] of parts){const t=term(c,b,first);if(t){s+=t;first=false;}}return s||"0";}
+/* Faktor vor Klammer oder Funktion: coefTex(Q) liefert "", "-", "2", "\frac{1}{2}" */
+function coefTex(c){if(c.n===c.d)return "";if(c.n===-c.d)return "-";return qTex(c);}
+const xpow=k=>k===0?"":k===1?"x":`x^{${k}}`;
+/* (x − c) als TeX */
+function xm(c){if(qz(c))return "x";return c.n>0?`x-${qAbsTex(c)}`:`x+${qAbsTex(c)}`;}
+const plusConst=d=>qz(d)?"":(d.n>0?"+":"-")+qAbsTex(d);
+
+/* ---------- Polynome ---------- */
+function polyFromRoots(roots){let p=[qint(1)];for(const r of roots){const np=Array(p.length+1).fill(null).map(()=>qint(0));
+  p.forEach((c,i)=>{np[i+1]=qadd(np[i+1],c);np[i]=qadd(np[i],qmul(qneg(r),c));});p=np;}return p;} /* p[i] = Koeffizient von x^i */
+const pEval=(p,x)=>p.reduce((s,c,i)=>s+qv(c)*Math.pow(x,i),0);
+const pDiff=p=>p.slice(1).map((c,i)=>qmul(c,qint(i+1)));
+const pInt=p=>[qint(0)].concat(p.map((c,i)=>qmul(c,Q(1,i+1))));
+function pTex(p){const parts=[];for(let i=p.length-1;i>=0;i--)parts.push([p[i],xpow(i)]);return sumTex(parts);}
+const NICE=[Q(1,8),Q(1,6),Q(1,4),Q(1,3),Q(1,2),Q(2,3),Q(3,4),Q(1),Q(3,2),Q(2),Q(3)];
+function niceScale(target){let best=NICE[0],bd=1e9;for(const q of NICE){const d=Math.abs(Math.log(qv(q)/target));if(d<bd){bd=d;best=q;}}return best;}
+
+/* ---------- Aufgaben-Generatoren ----------
+   Jede Aufgabe: f, d1 (analytisch), F (Stammfunktion, optional), win [xmin,xmax], poles, texF, texD, cls, trig */
+const GEN={
+  poly(){
+    const g=pick([2,3,3,4,4]);
+    let rootsD, win;
+    if(g===2){const p=ri(-2,2);rootsD=[qint(p)];win=[p-4,p+4];}
+    else if(g===3){
+      const k=R();
+      if(k<0.7){let a=ri(-3,2),b=ri(a+1,Math.min(a+4,3));rootsD=[qint(a),qint(b)];}
+      else if(k<0.85){const a=ri(-2,2);rootsD=[qint(a),qint(a)];}
+      else rootsD=null;
+    } else {
+      const k=R();
+      if(k<0.75){const s=new Set();while(s.size<3)s.add(ri(-3,3));const r=[...s].sort((a,b)=>a-b);if(r[2]-r[0]>5){r[0]=r[2]-ri(3,5);}rootsD=r.map(qint);}
+      else if(k<0.9){const a=ri(-2,1),b=ri(a+1,a+3);rootsD=R()<.5?[qint(a),qint(a),qint(b)]:[qint(a),qint(b),qint(b)];}
+      else{const a=ri(-1,1);rootsD=[qint(a)];}
+    }
+    let dRaw;
+    if(rootsD===null){const p=ri(-1,1);dRaw=polyFromRoots([qint(p),qint(p)]);dRaw[0]=qadd(dRaw[0],qint(1));win=[p-3,p+3];} /* (x−p)²+1: keine Extrema */
+    else{
+      dRaw=polyFromRoots(rootsD);
+      if(g===4&&rootsD.length===1){dRaw=polyFromRoots([rootsD[0]]);const q=polyFromRoots([qint(0),qint(0)]);q[0]=qint(1);
+        dRaw=[qint(0),qint(0),qint(0),qint(0)];const lin=polyFromRoots([rootsD[0]]);for(let i=0;i<2;i++)for(let j=0;j<3;j++)dRaw[i+j]=qadd(dRaw[i+j],qmul(lin[i],q[j]));}
+      if(!win){const xs=rootsD.map(qv);win=[Math.min(...xs)-2,Math.max(...xs)+2];if(win[1]-win[0]<6){const m=(win[0]+win[1])/2;win=[m-3,m+3];}}
+    }
+    win=[Math.floor(win[0]),Math.ceil(win[1])];
+    let fRaw=pInt(dRaw);
+    let peak=0;for(let i=0;i<=60;i++){const x=win[0]+(win[1]-win[0])*i/60;peak=Math.max(peak,Math.abs(pEval(fRaw,x)-pEval(fRaw,(win[0]+win[1])/2)));}
+    let m=niceScale(6/Math.max(peak,1e-6)); if(R()<.5)m=qneg(m);
+    let fp=fRaw.map(c=>qmul(c,m)); fp[0]=qint(ri(-2,2));
+    /* Mitte auf vernünftige Höhe bringen */
+    const mid=pEval(fp,(win[0]+win[1])/2); if(Math.abs(mid)>4) fp[0]=qadd(fp[0],qint(-Math.round(mid)));
+    const dp=pDiff(fp), Fp=pInt(fp);
+    return {cls:"poly",label:"ganzrationale Funktion vom Grad "+(fp.length-1),f:x=>pEval(fp,x),d1:x=>pEval(dp,x),F:x=>pEval(Fp,x),win,poles:[],texF:pTex(fp),texD:pTex(dp)};
+  },
+  exp(){
+    const t=pick((S.level===3?["lin"]:[]).concat(["prod","prod","prod","grenz","grenz","x2","bell"])); /* a·e^(kx)+b nur für Profis: f, f′ und f″ haben dort dieselbe Form */
+    const e=(k,body)=>`e^{${body}}`;
+    if(t==="lin"){ /* a·e^(kx)+b */
+      const k=pick([Q(1,2),Q(-1,2),Q(1),Q(-1),Q(2),Q(-2)]),a=pick([Q(1,2),Q(1),Q(2),Q(-1),Q(-2),Q(-1,2)]),b=qint(ri(-2,2));
+      const K=qv(k),A=qv(a),B=qv(b); const s=Math.sign(K),L=4/Math.abs(K),Rr=1.6/Math.abs(K);
+      const win=s>0?[-L,Rr]:[-Rr,L];
+      const ak=qmul(a,k), ex=term(k,"x",true);
+      return {cls:"exp",label:"e-Funktion",f:x=>A*Math.exp(K*x)+B,d1:x=>A*K*Math.exp(K*x),F:x=>A/K*Math.exp(K*x)+B*x,win,poles:[],
+        texF:`${coefTex(a)}e^{${ex}}${plusConst(b)}`,texD:`${coefTex(ak)}e^{${ex}}`};
+    }
+    if(t==="prod"){ /* (ax+b)·e^(kx) */
+      const k=pick([Q(1),Q(-1),Q(1,2),Q(-1,2)]),a=pick([Q(1),Q(-1),Q(1,2),Q(-1,2),Q(2)]),b=qint(ri(-2,2));
+      const K=qv(k),A=qv(a),B=qv(b),s=Math.sign(K);
+      const win=s>0?[-5/Math.abs(K),1.5/Math.abs(K)]:[-1.5/Math.abs(K),5/Math.abs(K)];
+      const ex=term(k,"x",true);
+      const c1=qmul(a,k), c0=qadd(a,qmul(b,k));
+      const lin=(p,q)=>{const s2=sumTex([[p,"x"],[q,""]]);return (qz(p)||qz(q))?s2:`(${s2})`;};
+      const texF=qz(b)?`${coefTex(a)}x\\,e^{${ex}}`:`${lin(a,b)}\\cdot e^{${ex}}`;
+      let texD; if(qz(c1)) texD=`${coefTex(c0)}e^{${ex}}`; else if(qz(c0)) texD=`${coefTex(c1)}x\\,e^{${ex}}`; else texD=`${lin(c1,c0)}\\cdot e^{${ex}}`;
+      return {cls:"exp",label:"Produkt aus linearer Funktion und e-Funktion",f:x=>(A*x+B)*Math.exp(K*x),d1:x=>(A*K*x+A+B*K)*Math.exp(K*x),
+        F:x=>((A/K)*x+(B/K-A/(K*K)))*Math.exp(K*x),win,poles:[],texF,texD};
+    }
+    if(t==="grenz"){ /* S − c·e^(−kx) bzw. S + c·e^(−kx) */
+      const k=pick([Q(1,2),Q(1)]),c=qint(pick([2,3,4])),S=qint(ri(-1,3)),up=R()<.6;
+      const K=qv(k),C=qv(c)*(up?-1:1),Sv=qv(S); const cs=up?qneg(c):c;
+      const ex=term(qneg(k),"x",true), ck=qmul(qneg(k),cs);
+      return {cls:"exp",label:"begrenztes Wachstum",f:x=>Sv+C*Math.exp(-K*x),d1:x=>-K*C*Math.exp(-K*x),F:x=>Sv*x-C/K*Math.exp(-K*x),win:[-1/K,6/K],poles:[],
+        texF:qz(S)?`${coefTex(cs)}e^{${ex}}`:`${qTex(S)}${cs.n<0?"-":"+"}${coefTex(Q(Math.abs(cs.n),cs.d))}e^{${ex}}`,texD:`${coefTex(ck)}e^{${ex}}`};
+    }
+    if(t==="x2"){ /* a·x²·e^(−x) */
+      const a=pick([Q(1),Q(2),Q(-1),Q(3,2)]),A=qv(a);
+      return {cls:"exp",label:"Produkt aus x² und e-Funktion",f:x=>A*x*x*Math.exp(-x),d1:x=>A*(2*x-x*x)*Math.exp(-x),F:x=>-A*(x*x+2*x+2)*Math.exp(-x),win:[-1,8],poles:[],
+        texF:`${coefTex(a)}x^{2}\\,e^{-x}`,texD:`${a.n<0?"-":""}${coefTex(Q(Math.abs(a.n),a.d))}(2x-x^{2})\\,e^{-x}`};
+    }
+    /* Glockenkurve a·e^(−½(x−p)²)+b */
+    const a=pick([Q(2),Q(3),Q(-2),Q(4)]),p=qint(ri(-1,1)),b=qint(ri(-1,1)),A=qv(a),P=qv(p),B=qv(b);
+    const sq=qz(p)?"x^{2}":`(${xm(p)})^{2}`, ex=`-\\frac{1}{2}${sq}`;
+    const ma=qneg(a);
+    const texD=qz(p)?`${coefTex(ma)}x\\,e^{${ex}}`:`${coefTex(ma)}(${xm(p)})\\,e^{${ex}}`;
+    return {cls:"exp",label:"Glockenkurve",f:x=>A*Math.exp(-0.5*(x-P)*(x-P))+B,d1:x=>-A*(x-P)*Math.exp(-0.5*(x-P)*(x-P)),F:null,win:[P-4,P+4],poles:[],
+      texF:`${coefTex(a)}e^{${ex}}${plusConst(b)}`,texD};
+  },
+  trig(){
+    const fn=pick(["sin","cos"]),a=pick([Q(1),Q(2),Q(3,2),Q(-1),Q(-2),Q(1,2)]),b=pick([Q(1),Q(1),Q(2),Q(1,2)]),
+      cPi=pick([Q(0),Q(0),Q(1,4),Q(1,2),Q(-1,4),Q(1,3)]),d=qint(ri(-1,1));
+    const A=qv(a),B=qv(b),C=qv(cPi)*PI,D=qv(d),P=2*PI/B;
+    const cTex=qz(cPi)?"":(()=>{const n=Math.abs(cPi.n),dd=cPi.d;const pi=n===1?"\\pi":n+"\\pi";return (cPi.n>0?"-":"+")+(dd===1?pi:`\\frac{${pi}}{${dd}}`);})();
+    const inner=qz(cPi)?term(b,"x",true):(b.n===b.d?`x${cTex}`:`${qTex(b)}\\left(x${cTex}\\right)`);
+    const arg=inner==="x"?"(x)":`\\left(${inner}\\right)`;
+    const ab=qmul(a,b);
+    let f,d1,F,texF,texD;
+    if(fn==="sin"){f=x=>A*Math.sin(B*(x-C))+D;d1=x=>A*B*Math.cos(B*(x-C));F=x=>-A/B*Math.cos(B*(x-C))+D*x;
+      texF=`${coefTex(a)}\\sin${arg}${plusConst(d)}`;texD=`${coefTex(ab)}\\cos${arg}`;}
+    else{f=x=>A*Math.cos(B*(x-C))+D;d1=x=>-A*B*Math.sin(B*(x-C));F=x=>A/B*Math.sin(B*(x-C))+D*x;
+      texF=`${coefTex(a)}\\cos${arg}${plusConst(d)}`;texD=`${coefTex(qneg(ab))}\\sin${arg}`;}
+    return {cls:"trig",label:fn==="sin"?"Sinusfunktion":"Kosinusfunktion",f,d1,F,win:[-P,P],poles:[],texF,texD,trig:P/4};
+  },
+  rat(){
+    const t=pick(["inv","inv","inv2","inv2","bell","odd"]);
+    if(t==="inv"||t==="inv2"){
+      const n=t==="inv"?1:2,a=pick([Q(1),Q(2),Q(3),Q(-1),Q(-2),Q(-3)]),c=qint(ri(-2,2)),d=qint(ri(-2,2));
+      const A=qv(a),C=qv(c),D=qv(d);
+      const den=qz(c)?(n===1?"x":"x^{2}"):(n===1?`${xm(c)}`:`(${xm(c)})^{2}`);
+      const denD=qz(c)?`x^{${n+1}}`:`(${xm(c)})^{${n+1}}`;
+      const fracT=(q,dn)=>(q.n<0?"-":"")+`\\frac{${Math.abs(q.n)}}{${q.d===1?"":q.d}${dn}}`;
+      const an=qmul(qneg(a),qint(n));
+      return {cls:"rat",label:"gebrochenrationale Funktion mit Polstelle",f:x=>A/Math.pow(x-C,n)+D,d1:x=>-n*A/Math.pow(x-C,n+1),
+        F:n===1?(x=>A*Math.log(Math.abs(x-C))+D*x):(x=>-A/(x-C)+D*x),win:[C-4,C+4],poles:[C],
+        texF:fracT(a,den)+plusConst(d),texD:fracT(an,denD)};
+    }
+    if(t==="bell"){
+      const a=pick([Q(2),Q(3),Q(4),Q(-2),Q(-3)]),d=qint(ri(-1,1)),A=qv(a),D=qv(d);
+      return {cls:"rat",label:"gebrochenrationale Funktion ohne Polstelle",f:x=>A/(x*x+1)+D,d1:x=>-2*A*x/Math.pow(x*x+1,2),F:x=>A*Math.atan(x)+D*x,win:[-4,4],poles:[],
+        texF:(a.n<0?"-":"")+`\\frac{${Math.abs(a.n)}}{x^{2}+1}`+plusConst(d),texD:(a.n>0?"-":"")+`\\frac{${2*Math.abs(a.n)}x}{(x^{2}+1)^{2}}`};
+    }
+    const a=pick([Q(2),Q(3),Q(4),Q(-2),Q(-3)]),A=qv(a);
+    return {cls:"rat",label:"gebrochenrationale Funktion ohne Polstelle",f:x=>A*x/(x*x+1),d1:x=>A*(1-x*x)/Math.pow(x*x+1,2),F:x=>A/2*Math.log(x*x+1),win:[-5,5],poles:[],
+      texF:(a.n<0?"-":"")+`\\frac{${Math.abs(a.n)}x}{x^{2}+1}`,texD:`${a.n<0?"-":""}\\frac{${Math.abs(a.n)}(1-x^{2})}{(x^{2}+1)^{2}}`};
+  },
+  root(){
+    const t=pick(["sqrt","sqrt","sqrtm","ln","ln","ln2","xln"]);
+    if(t==="sqrt"||t==="sqrtm"){
+      const a=pick([Q(1),Q(2),Q(-1),Q(-2),Q(3,2)]),c=qint(ri(-2,1)),d=qint(ri(-2,1)),A=qv(a),C=qv(c),D=qv(d);
+      if(t==="sqrt"){
+        const a2=qmul(a,Q(1,2));
+        return {cls:"root",label:"Wurzelfunktion",f:x=>A*Math.sqrt(x-C)+D,d1:x=>x>C?A/(2*Math.sqrt(x-C)):NaN,F:x=>x>=C?2*A/3*Math.pow(x-C,1.5)+D*x:NaN,win:[C-1.5,C+8],poles:[],
+          texF:`${coefTex(a)}\\sqrt{${xm(c)}}${plusConst(d)}`,texD:(a2.n<0?"-":"")+`\\frac{${Math.abs(a2.n)}}{${a2.d===1?"":a2.d}\\sqrt{${xm(c)}}}`};
+      }
+      const a2=qmul(qneg(a),Q(1,2)); const inn=qz(c)?"-x":`${qTex(c)}-x`;
+      return {cls:"root",label:"gespiegelte Wurzelfunktion",f:x=>A*Math.sqrt(C-x)+D,d1:x=>x<C?-A/(2*Math.sqrt(C-x)):NaN,F:x=>x<=C?-2*A/3*Math.pow(C-x,1.5)+D*x:NaN,win:[C-8,C+1.5],poles:[],
+        texF:`${coefTex(a)}\\sqrt{${inn}}${plusConst(d)}`,texD:(a2.n<0?"-":"")+`\\frac{${Math.abs(a2.n)}}{${a2.d===1?"":a2.d}\\sqrt{${inn}}}`};
+    }
+    if(t==="ln"){
+      const a=pick([Q(1),Q(2),Q(-1),Q(-2),Q(3,2)]),c=qint(ri(-2,1)),d=qint(ri(-1,2)),A=qv(a),C=qv(c),D=qv(d);
+      return {cls:"root",label:"Logarithmusfunktion",f:x=>A*Math.log(x-C)+D,d1:x=>x>C?A/(x-C):NaN,F:x=>x>C?A*((x-C)*Math.log(x-C)-(x-C))+D*x:NaN,win:[C-1.5,C+8],poles:[],
+        texF:`${coefTex(a)}\\ln(${xm(c)})${plusConst(d)}`,texD:(a.n<0?"-":"")+`\\frac{${Math.abs(a.n)}}{${a.d===1?"":a.d}${qz(c)?"x":"("+xm(c)+")"}}`.replace(/\{\((x[^)]*)\)\}$/,"{$1}")};
+    }
+    if(t==="ln2"){
+      const a=pick([Q(1),Q(2),Q(-1),Q(3,2)]),d=qint(ri(-1,1)),A=qv(a),D=qv(d),a2=qmul(a,qint(2));
+      return {cls:"root",label:"Logarithmusfunktion (verkettet)",f:x=>A*Math.log(x*x+1)+D,d1:x=>2*A*x/(x*x+1),F:x=>A*(x*Math.log(x*x+1)-2*x+2*Math.atan(x))+D*x,win:[-5,5],poles:[],
+        texF:`${coefTex(a)}\\ln(x^{2}+1)${plusConst(d)}`,texD:(a2.n<0?"-":"")+`\\frac{${Math.abs(a2.n)===1?"":Math.abs(a2.n)}x}{${a2.d===1?"":a2.d+"("}x^{2}+1${a2.d===1?"":")"}}`};
+    }
+    const a=pick([Q(1),Q(-1),Q(2),Q(1,2)]),A=qv(a);
+    return {cls:"root",label:"Produkt aus x und ln(x)",f:x=>A*x*Math.log(x),d1:x=>x>0?A*(Math.log(x)+1):NaN,F:x=>x>0?A*(x*x/2*Math.log(x)-x*x/4):NaN,win:[-1,5],poles:[],
+      texF:`${coefTex(a)}x\\ln(x)`,texD:`${coefTex(a)}${a.n===a.d?"":"\\left("}\\ln(x)+1${a.n===a.d?"":"\\right)"}`};
+  }
+};
+const CLASSNAME={poly:"ganzrational",exp:"e-Funktion",trig:"trigonometrisch",rat:"gebrochenrational",root:"Wurzel oder Logarithmus"};
+
+/* ---------- Abtasten, Ableitungen, Distraktoren ---------- */
+const NS_=480;
+function sampler(t){
+  const [a,b]=t.win, xs=[]; for(let i=0;i<=NS_;i++) xs.push(a+(b-a)*i/NS_);
+  return xs;
+}
+const fin=v=>typeof v==="number"&&isFinite(v);
+function mkD2(t){const h=(t.win[1]-t.win[0])*1e-5;return x=>{const u=t.d1(x+h),v=t.d1(x-h);return fin(u)&&fin(v)?(u-v)/(2*h):NaN;};}
+function numF(t){ /* Stammfunktion numerisch (nur ohne Polstelle) */
+  const xs=sampler(t), ys=[0]; let s=0;
+  for(let i=1;i<xs.length;i++){const m=(xs[i-1]+xs[i])/2;const v=t.f(m);s+=fin(v)?v*(xs[i]-xs[i-1]):0;ys.push(s);}
+  const a=t.win[0],b=t.win[1];
+  return x=>{const k=Math.max(0,Math.min(NS_,Math.round((x-a)/(b-a)*NS_)));return ys[k];};
+}
+const TYPES={
+  right:{name:"f′",long:"die Ableitung f′"},
+  f:{name:"f selbst",long:"der Graph von f selbst",why:"Das ist der Graph von f. Die Ableitung beschreibt aber nicht die Funktionswerte, sondern die Steigung von f an jeder Stelle."},
+  f2:{name:"f″",long:"die zweite Ableitung f″",why:"Das ist f″, also die Ableitung der Ableitung. f″ beschreibt die Krümmung von f, nicht die Steigung: Nullstellen von f″ gehören zu Wendestellen, Nullstellen von f′ zu Stellen mit waagerechter Tangente."},
+  neg:{name:"−f′ (gespiegelt)",long:"die an der x-Achse gespiegelte Ableitung",why:"Das ist die an der x-Achse gespiegelte Ableitung. Wo f steigt, muss f′ positiv sein, wo f fällt, negativ. Hier ist es genau umgekehrt."},
+  anti:{name:"Stammfunktion",long:"eine Stammfunktion von f",why:"Das ist eine Stammfunktion F von f. Die Richtung ist vertauscht: f ist die Ableitung dieses Graphen, nicht umgekehrt."},
+  shiftX:{name:"waagerecht verschoben",long:"eine waagerecht verschobene Ableitung",why:"Das ist eine waagerecht verschobene Ableitung. Die Form passt, aber der Graph ist nach links oder rechts gerutscht. Die Werte gehören damit nicht mehr zur richtigen Stelle, zum Beispiel liegen Nullstellen nicht genau unter den Stellen, an denen f eine waagerechte Tangente hat."},
+  shiftY:{name:"senkrecht verschoben",long:"eine senkrecht verschobene Ableitung",why:"Das ist eine senkrecht verschobene Ableitung. Die Form passt, aber alle Werte sind um denselben Betrag zu groß oder zu klein. Wo f waagerecht oder fast waagerecht verläuft, muss f′ genau 0 oder fast 0 sein."},
+  stretch:{name:"gestreckt",long:"eine gestreckte Ableitung",why:""}
+};
+function similar(g1,g2,xs,lo,hi){
+  const span=hi-lo; let diff=0,n=0;
+  for(const x of xs){let u=g1(x),v=g2(x);const fu=fin(u),fv=fin(v);
+    if(!fu&&!fv)continue; n++;
+    if(fu!==fv){diff++;continue;}
+    u=Math.max(lo-span*.2,Math.min(hi+span*.2,u)); v=Math.max(lo-span*.2,Math.min(hi+span*.2,v));
+    if(Math.abs(u-v)>0.07*span)diff++;}
+  return n===0||diff/n<0.12;
+}
+function yRange(g,xs,poles,trimmed){
+  const vs=[];for(const x of xs){const v=g(x);if(fin(v))vs.push(v);}
+  if(!vs.length) return [-1,1];
+  vs.sort((a,b)=>a-b);
+  let lo,hi;
+  if(trimmed){lo=vs[Math.floor(vs.length*.07)];hi=vs[Math.ceil(vs.length*.93)-1];}
+  else{lo=vs[0];hi=vs[vs.length-1];}
+  lo=Math.min(lo,0);hi=Math.max(hi,0);
+  if(hi-lo<1e-6){lo-=1;hi+=1;}
+  const pad=(hi-lo)*(trimmed?.25:.1); lo-=pad;hi+=pad;
+  if(lo<0&&lo>-(hi-lo)*.04)lo=-(hi-lo)*.06;
+  if(hi>0&&hi<(hi-lo)*.04)hi=(hi-lo)*.06;
+  return [lo,hi];
+}
+function hasSteep(t,g,xs){ /* Funktionen mit Pol oder Randpol: getrimmte Skala */
+  if(t.poles.length) return true;
+  let mx=0,vs=[];for(const x of xs){const v=g(x);if(fin(v))vs.push(Math.abs(v));}
+  vs.sort((a,b)=>a-b); if(!vs.length) return false;
+  return vs[vs.length-1]>6*vs[Math.floor(vs.length*.9)]+1e-9;
+}
+
+function buildRound(level){
+  const classes=enabledClasses();
+  for(let attempt=0;attempt<60;attempt++){
+    const t=GEN[pick(classes)]();
+    t.d2=mkD2(t);
+    const xs=sampler(t);
+    if(!t.F) t.F=t.poles.length?null:numF(t);
+    const d1=t.d1;
+    const [lo,hi]=yRange(d1,xs,t.poles,hasSteep(t,d1,xs));
+    const span=hi-lo, W=t.win[1]-t.win[0];
+    const cand={
+      f:t.f, f2:t.d2, neg:x=>-d1(x), anti:t.F,
+      shiftX:(()=>{const s=(R()<.5?-1:1)*(t.trig?t.trig*pick([0.5,0.6]):W*pick([0.1,0.13]));return x=>d1(x-s);})(),
+      shiftY:(()=>{const c=(R()<.5?-1:1)*span*pick([0.28,0.35]);return x=>{const v=d1(x);return fin(v)?v+c:v;};})(),
+      stretch:(()=>{const k=pick([2,0.5]);t.k=k;return x=>k*d1(x);})()
+    };
+    if(!cand.anti) delete cand.anti;
+    const want={1:2,2:3,3:5}[level];
+    let pool;
+    if(level===1) pool=["f","f2","neg"];
+    else if(level===2) pool=["f","f2","neg","anti","shiftX","shiftY"];
+    else pool=["f","f2","neg","anti","shiftX","shiftY","stretch"];
+    pool=pool.filter(k=>cand[k]);
+    /* f oder f″ ist immer dabei, die übrigen zufällig */
+    pool.sort(()=>R()-.5);
+    const lead=pick(["f","f2"]); pool=[lead].concat(pool.filter(k=>k!==lead));
+    const chosen=[];
+    /* f′ darf nicht wie f aussehen (z. B. eˣ) */
+    if(similar(t.f,d1,xs,lo,hi)) continue;
+    for(const k of pool){
+      if(chosen.length>=want)break;
+      const g=cand[k];
+      if(k==="stretch"){chosen.push(k);continue;} /* gleiche Form ist hier gewollt */
+      if(similar(g,d1,xs,lo,hi))continue;
+      let dup=false;for(const c of chosen){if(c!=="stretch"&&similar(g,cand[c],xs,...yRange(cand[c],xs,t.poles,hasSteep(t,cand[c],xs)))){dup=true;break;}}
+      if(dup)continue;
+      /* keine fast konstanten Graphen (außer f″ bei Grad 2) */
+      chosen.push(k);
+    }
+    if(chosen.length<want) continue;
+    const opts=[{type:"right",g:d1}].concat(chosen.map(k=>({type:k,g:cand[k]})));
+    opts.sort(()=>R()-.5);
+    t.opts=opts; t.xs=xs;
+    return t;
+  }
+  return null;
+}
+
+/* ---------- Besondere Stellen von f ---------- */
+function bisect(g,a,b){let fa=g(a);for(let i=0;i<50;i++){const m=(a+b)/2,fm=g(m);if(!fin(fm))return m;if((fa<0)===(fm<0)){a=m;fa=fm;}else b=m;}return (a+b)/2;}
+function crossesPole(t,a,b){return t.poles.some(p=>p>a-1e-9&&p<b+1e-9);}
+function extremes(t){
+  const xs=t.xs,out=[];
+  for(let i=1;i<xs.length;i++){const a=xs[i-1],b=xs[i],u=t.d1(a),v=t.d1(b);
+    if(!fin(u)||!fin(v)||crossesPole(t,a,b))continue;
+    if(u===0&&i>1)continue;
+    if((u>0&&v<=0)||(u<0&&v>=0)){const x=bisect(t.d1,a,b);if(fin(t.f(x)))out.push({x,kind:u>0?"max":"min"});}}
+  return out.filter((e,i,arr)=>i===0||Math.abs(e.x-arr[i-1].x)>1e-6);
+}
+function fmtX(t,x){
+  if(t.trig){const q=x/PI;for(const d of [1,2,3,4,6,8,12]){const n=Math.round(q*d);if(Math.abs(q*d-n)<1e-6){if(n===0)return "0";const g=gcd(n,d),nn=n/g,dd=d/g;const s=(nn<0?"−":"")+(Math.abs(nn)===1?"":Math.abs(nn))+"π"+(dd===1?"":"/"+dd);return s;}}}
+  const r=Math.round(x); if(Math.abs(x-r)<1e-6) return String(r).replace("-","−");
+  return "≈ "+de(x,1).replace("-","−");
+}
+function monotone(t){
+  let pos=0,neg=0;for(const x of t.xs){const v=t.d1(x);if(!fin(v))continue;if(v>1e-9)pos++;else if(v<-1e-9)neg++;}
+  return pos&&!neg?"up":neg&&!pos?"down":"mixed";
+}
+function reason(t){
+  const ex=extremes(t);
+  if(ex.length){
+    const mid=(t.win[0]+t.win[1])/2; const e=ex.slice().sort((a,b)=>Math.abs(a.x-mid)-Math.abs(b.x-mid))[0];
+    const xs=fmtX(t,e.x), eq=xs.startsWith("≈")?" "+xs:" = "+xs;
+    const extra=ex.length>1?` Entsprechend an ${ex.length===2?"der anderen Stelle":"den anderen Stellen"} mit waagerechter Tangente.`:"";
+    return e.kind==="max"
+      ? `f hat bei x${eq} einen Hochpunkt. Dort hat f′ eine Nullstelle: Links davon steigt f, also ist f′ positiv, rechts davon fällt f, also ist f′ negativ.${extra}`
+      : `f hat bei x${eq} einen Tiefpunkt. Dort hat f′ eine Nullstelle: Links davon fällt f, also ist f′ negativ, rechts davon steigt f, also ist f′ positiv.${extra}`;
+  }
+  const m=monotone(t), pole=t.poles.length?" auf jedem Ast":"";
+  if(m==="up") return `f steigt${pole} im ganzen Ausschnitt. Deshalb verläuft der Graph von f′ nicht unterhalb der x-Achse. Je steiler f ist, desto größer ist f′.`;
+  if(m==="down") return `f fällt${pole} im ganzen Ausschnitt. Deshalb verläuft der Graph von f′ nicht oberhalb der x-Achse. Je steiler f fällt, desto kleiner ist f′.`;
+  return "Vergleiche, wo f steigt und wo f fällt: Dort ist f′ positiv beziehungsweise negativ.";
+}
+
+/* ---------- Zeichnen ---------- */
+const SVGNS="http://www.w3.org/2000/svg";
+function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function txt(parent,x,y,s,attrs){const t=el("text",Object.assign({x,y,"font-size":13,fill:"var(--muted)"},attrs||{}),parent);t.textContent=s;return t;}
+function niceStep(span,target){const raw=span/target,p=Math.pow(10,Math.floor(Math.log10(raw))),r=raw/p;return (r<1.5?1:r<3?2:r<7?5:10)*p;}
+let clipN=0;
+function drawGraph(svg,t,g,opts){
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  /* viewBox in echter Pixelbreite, damit die Beschriftung auf jedem Gerät gleich groß bleibt */
+  const cw=Math.round(svg.getBoundingClientRect().width)||svg.viewBox.baseVal.width;
+  const W=Math.max(240,cw), H=Math.round(Math.max(opts.hmin,Math.min(opts.hmax,W*opts.ratio)));
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const fs=opts.fs||13, L=opts.L||46,Rr=10,Tp=10,B=fs+12;
+  const [xmin,xmax]=t.win, steep=hasSteep(t,g,t.xs), [ymin,ymax]=yRange(g,t.xs,t.poles,steep);
+  const X=x=>L+(x-xmin)/(xmax-xmin)*(W-L-Rr), Y=y=>Tp+(ymax-y)/(ymax-ymin)*(H-Tp-B);
+  /* Gitter und Achsen */
+  let xs0, xlab;
+  if(t.trig){const st=t.trig*(W<500?2:1);xs0=[];for(let x=Math.ceil(xmin/st-1e-9)*st;x<=xmax+1e-9;x+=st)xs0.push(x);xlab=x=>fmtX(t,x);}
+  else{const st=niceStep(xmax-xmin,Math.max(4,Math.min(10,W/75)));xs0=[];for(let x=Math.ceil(xmin/st-1e-9)*st;x<=xmax+1e-9;x+=st)xs0.push(x);xlab=x=>de(x,2).replace("-","−");}
+  const sy=niceStep(ymax-ymin,Math.max(3,Math.min(7,H/48)));
+  for(const x of xs0){const on=Math.abs(x)<1e-9;el("line",{x1:X(x),y1:Tp,x2:X(x),y2:H-B,stroke:on?"var(--axis)":"var(--grid)","stroke-width":on?1.6:1},svg);
+    txt(svg,X(x),H-B+fs+3,xlab(x),{"text-anchor":"middle","font-size":fs});}
+  for(let y=Math.ceil(ymin/sy-1e-9)*sy;y<=ymax+1e-9;y+=sy){const on=Math.abs(y)<sy*1e-6;el("line",{x1:L,y1:Y(y),x2:W-Rr,y2:Y(y),stroke:on?"var(--axis)":"var(--grid)","stroke-width":on?1.6:1},svg);
+    txt(svg,L-6,Y(y)+fs*0.35,de(Math.abs(y)<sy*1e-6?0:y,3).replace("-","−"),{"text-anchor":"end","font-size":fs});}
+  /* Hilfslinien */
+  if(opts.marks) for(const m of opts.marks){el("line",{x1:X(m.x),y1:Tp,x2:X(m.x),y2:H-B,stroke:m.c||"var(--s)","stroke-width":2,"stroke-dasharray":"6 5"},svg);}
+  if(opts.poleLines) for(const p of t.poles){el("line",{x1:X(p),y1:Tp,x2:X(p),y2:H-B,stroke:"var(--axis)","stroke-width":1.2,"stroke-dasharray":"3 4"},svg);}
+  /* Kurve */
+  const id="clip"+(++clipN), cp=el("clipPath",{id},svg); el("rect",{x:L,y:Tp,width:W-L-Rr,height:H-Tp-B},cp);
+  const span=ymax-ymin; let d="",pen=false,prevX=null;
+  for(const x of t.xs){let y=g(x);
+    if(!fin(y)||(prevX!==null&&crossesPole(t,prevX,x))){pen=false;prevX=x;if(!fin(y))continue;}
+    y=Math.max(ymin-span*3,Math.min(ymax+span*3,y));
+    d+=(pen?"L":"M")+X(x).toFixed(1)+" "+Y(y).toFixed(1);pen=true;prevX=x;}
+  el("path",{d,fill:"none",stroke:opts.color,"stroke-width":opts.sw||3,"stroke-linejoin":"round","stroke-linecap":"round","clip-path":`url(#${id})`},svg);
+  if(opts.points) for(const m of opts.points){const y=g(m.x);if(fin(y)&&y>=ymin&&y<=ymax)el("circle",{cx:X(m.x),cy:Y(y),r:6,fill:"var(--s)",stroke:"var(--card)","stroke-width":2},svg);}
+  txt(svg,W-Rr-4,H-B-6,"x",{"text-anchor":"end","font-style":"italic","font-family":"var(--body)","font-size":fs+1});
+  if(xmin<0&&xmax>0)txt(svg,X(0)+6,Tp+fs+2,"y",{"font-style":"italic","font-family":"var(--body)","font-size":fs+1});
+}
+
+/* ---------- Spielzustand ---------- */
+const S={mode:"solo",level:2,rounds:10,round:0,team:0,teams:[],answered:false,hint:false,task:null,errs:{},over:false,
+  pending:{mode:"solo",level:2,rounds:10}};
+const LEVELINFO={1:"Drei Antworten. Falsch sind f selbst, f″ oder die gespiegelte Ableitung.",2:"Vier Antworten, dazu Stammfunktion und verschobene Ableitungen.",3:"Sechs Antworten, dazu eine gestreckte Ableitung: Lies die Werte an der y-Achse genau ab."};
+function enabledClasses(){return [...document.querySelectorAll("[data-cls]")].filter(c=>c.checked).map(c=>c.dataset.cls);}
+
+function seg(id,key){
+  const box=$(id);
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    let v=b.dataset.v; if(key!=="mode")v=+v; S.pending[key]=v;
+    if(key==="level")$("levelInfo").textContent=LEVELINFO[v];
+    const changed=S.pending.mode!==S.mode||S.pending.level!==S.level||S.pending.rounds!==S.rounds;
+    const running=S.round>1||S.answered;
+    if(!running){newGame();}
+    else $("setNote").textContent=changed?"Gilt ab dem nächsten Spiel. Klicke auf „Neues Spiel starten“.":"";
+  });
+}
+seg("segMode","mode");seg("segLevel","level");seg("segRounds","rounds");
+$("levelInfo").textContent=LEVELINFO[2];
+document.querySelectorAll("[data-cls]").forEach(c=>c.onchange=()=>{
+  if(!enabledClasses().length){c.checked=true;$("clsNote").textContent="Mindestens eine Funktionsklasse muss eingeschaltet bleiben.";return;}
+  $("clsNote").textContent=(S.round>1||S.answered)?"Gilt ab der nächsten Runde.":"";
+  if(!S.answered&&S.round<=1&&!S.over){S.round=0;nextRound();}
+  updSummary();
+});
+function updSummary(){
+  const n=enabledClasses().map(k=>CLASSNAME[k]).join(", ");
+  $("setSummary").textContent="· "+n;
+}
+$("newGame").onclick=()=>newGame();
+
+function newGame(){
+  S.mode=S.pending.mode;S.level=S.pending.level;S.rounds=S.pending.rounds;
+  S.round=0;S.team=0;S.errs={};S.over=false;
+  S.teams=(S.mode==="duell"?["Team 1","Team 2"]:["Du"]).map(n=>({name:n,pts:0,streak:0,best:0,hits:0,tries:0,last:0}));
+  $("setNote").textContent="";$("clsNote").textContent="";
+  $("summary").hidden=true;$("game").hidden=false;
+  nextRound();
+}
+
+function board(){
+  const b=$("board"); b.innerHTML="";
+  const roundTxt=S.rounds?`${Math.max(S.round,1)} / ${S.rounds}`:String(Math.max(S.round,1));
+  const add=(cls,k,v,sub)=>{const d=document.createElement("div");d.className="stat "+cls;d.innerHTML=`<div class="k">${k}</div><div class="v">${v}</div>${sub?`<div class="sub">${sub}</div>`:""}`;b.appendChild(d);return d;};
+  add("","Runde",roundTxt);
+  if(S.mode==="solo"){
+    const t=S.teams[0];
+    const p=add("","Punkte",t.pts); if(t.last){const s=document.createElement("span");s.className="pop";s.textContent="+"+t.last;p.querySelector(".v").appendChild(s);requestAnimationFrame(()=>s.classList.add("on"));}
+    add("streak","Serie",t.streak,"Bestwert "+t.best);
+    add("","Treffer",t.tries?`${t.hits} / ${t.tries}`:"0");
+  } else {
+    S.teams.forEach((t,i)=>{const d=add("team"+(i===S.team&&!S.over?" active":""),t.name,t.pts,`Serie ${t.streak} · Treffer ${t.hits}/${t.tries}`);
+      if(t.last){const s=document.createElement("span");s.className="pop";s.textContent="+"+t.last;d.querySelector(".v").appendChild(s);requestAnimationFrame(()=>s.classList.add("on"));}});
+  }
+}
+
+function nextRound(){
+  if(S.rounds&&S.round>=S.rounds){showSummary();return;}
+  const t=buildRound(S.level);
+  if(!t){$("feedback").hidden=false;$("feedback").className="feedback bad";$("feedback").innerHTML="<p>Es konnte keine passende Aufgabe erzeugt werden. Schalte bitte eine weitere Funktionsklasse ein.</p>";return;}
+  if(S.round>0&&S.mode==="duell")S.team=(S.team+1)%2;
+  S.round++;S.answered=false;S.hint=false;S.task=t;
+  S.teams.forEach(x=>x.last=0);
+  $("turn").textContent=S.mode==="duell"?S.teams[S.team].name+" ist dran":"";
+  $("fClass").textContent="· "+t.label;
+  $("roundInfo").textContent="";
+  $("hintbox").hidden=true;$("feedback").hidden=true;$("nextBtn").hidden=true;
+  $("hintBtn").hidden=false;$("hintBtn").disabled=false;
+  drawAll();
+  board();
+}
+
+function drawAll(){
+  const t=S.task; if(!t) return;
+  const ex=S.hint||S.answered?extremes(t):[];
+  const marks=ex.map(e=>({x:e.x}));
+  drawGraph($("plotF"),t,t.f,{color:"var(--f)",sw:3.5,fs:14,L:52,ratio:.4,hmin:210,hmax:330,marks,points:S.hint||S.answered?ex:[],poleLines:true});
+  const box=$("opts"); box.className="opts n"+t.opts.length; box.innerHTML="";
+  t.opts.forEach((o,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="opt"; b.dataset.i=i;
+    const L="ABCDEF"[i];
+    b.setAttribute("aria-label","Antwort "+L);
+    b.innerHTML=`<svg class="plot" viewBox="0 0 360 230" aria-hidden="true"></svg><div class="cap"><span class="letter">${L}</span><span class="what"></span></div>`;
+    box.appendChild(b);
+    let color="var(--opt)";
+    if(S.answered){
+      if(o.type==="right")b.classList.add("right");
+      else if(S.choice===i)b.classList.add("wrong");
+      else b.classList.add("dim");
+      const ty=TYPES[o.type]; let name=ty.name; if(o.type==="stretch")name="gestreckt mit Faktor "+de(t.k,1);
+      b.querySelector(".what").textContent=o.type==="right"?"f′ richtig":name;
+      color=o.type==="right"?"var(--t)":S.choice===i?"var(--wrongln)":"var(--opt)";
+      b.disabled=true;
+    }
+    drawGraph(b.querySelector("svg"),t,o.g,{color,sw:2.8,fs:13,L:48,ratio:.66,hmin:170,hmax:260,marks:S.hint||S.answered?marks:[],poleLines:false});
+    b.onclick=()=>answer(i);
+  });
+}
+
+function answer(i){
+  if(S.answered||S.over)return;
+  const t=S.task,o=t.opts[i],team=S.teams[S.team];
+  S.answered=true;S.choice=i;team.tries++;
+  const ok=o.type==="right";
+  const fb=$("feedback");
+  let html="";
+  if(ok){
+    let pts=10+Math.min(2*team.streak,10); if(S.hint)pts=Math.ceil(pts/2);
+    team.pts+=pts;team.last=pts;team.streak++;team.hits++;team.best=Math.max(team.best,team.streak);
+    const praise=team.streak>=5?"Stark, "+team.streak+" in Folge!":team.streak>=3?"Richtig, die Serie läuft!":"Richtig!";
+    html=`<p class="head">${praise} +${pts} Punkte</p><p>${reason(t)}</p>`;
+  } else {
+    team.streak=0;team.last=0;S.errs[o.type]=(S.errs[o.type]||0)+1;
+    const rightL="ABCDEF"[t.opts.findIndex(x=>x.type==="right")];
+    let why=TYPES[o.type].why;
+    if(o.type==="stretch"){why=`Die Form stimmt, aber die Werte sind ${t.k>1?"doppelt so groß":"nur halb so groß"} wie die Steigungen von f. Lies an der y-Achse ab, wie groß f′ zum Beispiel am Rand des Ausschnitts ist, und vergleiche mit der Steigung von f dort.`;}
+    html=`<p class="head">Leider nicht. Richtig ist ${rightL}.</p><p>${why}</p><p>${reason(t)}</p>`;
+  }
+  html+=`<div class="terms"><span class="tf"></span><span class="td"></span></div>`;
+  fb.innerHTML=html; fb.className="feedback "+(ok?"good":"bad"); fb.hidden=false;
+  renderTeX(fb.querySelector(".tf"),`f(x)=${t.texF}`,false);
+  renderTeX(fb.querySelector(".td"),`f'(x)=${t.texD}`,false);
+  $("hintBtn").hidden=true;$("hintbox").hidden=true;
+  const last=S.rounds&&S.round>=S.rounds;
+  $("nextBtn").textContent=last?"Zur Auswertung":"Nächste Runde";
+  $("nextBtn").hidden=false;
+  drawAll();board();
+  $("nextBtn").focus({preventScroll:true});
+  fb.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("nextBtn").onclick=()=>{nextRound();$("game").scrollIntoView({behavior:"smooth",block:"start"});};
+$("hintBtn").onclick=()=>{
+  if(S.answered)return; S.hint=true; $("hintBtn").disabled=true;
+  const ex=extremes(S.task), hb=$("hintbox");
+  hb.hidden=false;
+  hb.textContent=ex.length
+    ?`An den markierten Stellen hat f eine waagerechte Tangente. Dort muss der Graph von f′ die x-Achse schneiden oder berühren. Diese Runde gibt es nur die halben Punkte.`
+    :`f hat in diesem Ausschnitt keine Stelle mit Vorzeichenwechsel der Steigung. Prüfe, ob f überall steigt oder fällt, und wo f besonders steil ist. Diese Runde gibt es nur die halben Punkte.`;
+  drawAll();
+};
+
+function showSummary(){
+  S.over=true; S.teams.forEach(x=>x.last=0); $("game").hidden=true; const s=$("summary"); s.hidden=false;
+  const order=["f","f2","neg","anti","shiftX","shiftY","stretch"];
+  const errRows=order.filter(k=>S.errs[k]).map(k=>`<tr><td>${TYPES[k].long[0].toUpperCase()+TYPES[k].long.slice(1)}</td><td class="num">${S.errs[k]}</td></tr>`).join("");
+  let head;
+  if(S.mode==="duell"){
+    const [a,b]=S.teams; head=a.pts===b.pts?"Unentschieden!":`${a.pts>b.pts?a.name:b.name} gewinnt!`;
+  } else {
+    const t=S.teams[0], q=t.tries?t.hits/t.tries:0;
+    head=q===1?"Perfekt, alles richtig!":q>=.8?"Sehr gut gemacht!":q>=.5?"Gut, da geht noch mehr.":"Weiter üben lohnt sich.";
+  }
+  const rows=S.teams.map(t=>`<tr><td>${t.name}</td><td class="num">${t.pts}</td><td class="num">${t.hits} / ${t.tries}</td><td class="num">${t.best}</td></tr>`).join("");
+  s.innerHTML=`<h2>Auswertung</h2><p class="winner">${head}</p>
+    <table><thead><tr><th>${S.mode==="duell"?"Team":"Spieler"}</th><th>Punkte</th><th>Treffer</th><th>Längste Serie</th></tr></thead><tbody>${rows}</tbody></table>
+    ${errRows?`<h3 style="font-size:1rem;margin:14px 0 4px">Welche falschen Graphen wurden gewählt?</h3><table><thead><tr><th>Gewählt wurde …</th><th>Anzahl</th></tr></thead><tbody>${errRows}</tbody></table>
+    <p class="small">Tipp: Wer oft f″ wählt, verwechselt Wendestellen und Extremstellen. Wer oft die Stammfunktion wählt, leitet in die falsche Richtung ab.</p>`:`<p>Kein einziger Fehler. Probiere die nächste Schwierigkeitsstufe oder eine weitere Funktionsklasse.</p>`}
+    <div class="actions"><button type="button" class="btn primary big" id="again">Noch einmal spielen</button></div>`;
+  $("again").onclick=()=>newGame();
+  board();
+  s.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* Tastatur */
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input[type=text],input[type=search],select,textarea,summary"))return;
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(S.over||!S.task)return;
+  if(!S.answered){
+    let i=-1; if(/^[1-6]$/.test(e.key))i=+e.key-1; else if(/^[a-fA-F]$/.test(e.key))i="abcdef".indexOf(e.key.toLowerCase());
+    if(i>=0&&i<S.task.opts.length){e.preventDefault();answer(i);}
+  } else if(e.key==="Enter"&&document.activeElement!==$("nextBtn")){e.preventDefault();$("nextBtn").click();}
+});
+
+let rz=null;window.addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(drawAll,120);});
+updSummary();
+newGame();
+})();
+</script>
+<script src="../assets/zur-uebersicht.js" defer></script>
+</body>
+</html>
