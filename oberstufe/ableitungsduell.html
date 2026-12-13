@@ -158,8 +158,6 @@ footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:.85rem;col
       <span class="eyebrow">E.2 Einführung des Ableitungsbegriffs · Q2.1 Vertiefung der Analysis</span>
       <div class="tools" role="group" aria-label="Ansicht">
         <button type="button" class="btn" id="themeBtn" aria-pressed="false">Dunkler Modus</button>
-        <button type="button" class="btn" id="fsm" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button>
-        <button type="button" class="btn" id="fsp" title="Schrift größer" aria-label="Schrift größer">A+</button>
       </div>
     </div>
     <h1>Ableitungsduell</h1>
@@ -252,7 +250,7 @@ footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:.85rem;col
     </ul>
     <p><strong>Falsche Antworten</strong> zeigen typische Verwechslungen: den Graphen von f selbst, den Graphen von f″, eine Stammfunktion von f, die an der x-Achse gespiegelte Ableitung sowie waagerecht oder senkrecht verschobene Ableitungen. Auf der Stufe „Profi“ kommt eine gestreckte Ableitung hinzu: Die Form stimmt, nur die Werte an der y-Achse verraten den Fehler. Jeder Graph hat eine eigene y-Skalierung, die x-Achse ist bei allen gleich.</p>
     <p>Nach jeder Runde werden alle Antworten benannt und die Funktionsterme von f und f′ gezeigt. Die Auswertung am Ende zählt, welche Fehler wie oft gewählt wurden. Das eignet sich als Gesprächsanlass, etwa „Warum ist die Wahl von f″ so verlockend?“.</p>
-    <p>Der Tipp markiert die Stellen mit waagerechter Tangente und halbiert die Punkte der Runde. Punkte: 10 je richtiger Antwort, dazu 2 Bonuspunkte für jede vorherige richtige Antwort in Serie (höchstens 10). Es werden keine Ergebnisse gespeichert, nur Schriftgröße und Hell/Dunkel bleiben im Browser.</p>
+    <p>Der Tipp markiert die Stellen mit waagerechter Tangente und halbiert die Punkte der Runde. Punkte: 10 je richtiger Antwort, dazu 2 Bonuspunkte für jede vorherige richtige Antwort in Serie (höchstens 10). Es werden keine Ergebnisse gespeichert, nur die Einstellung Hell/Dunkel bleibt im Browser.</p>
   </details>
 
 </main>
@@ -273,14 +271,9 @@ function renderTeX(el,src,display){
   try{katex.render(src,el,{throwOnError:false,displayMode:!!display,output:"mathml"});}catch(e){el.textContent=src;}
 }
 
-/* ---------- Schriftgröße und Modus ---------- */
+/* ---------- Hell/Dunkel ---------- */
 (function(){
-  const scales=[0.85,0.92,1,1.1,1.22,1.36,1.5]; let si=2; const base=19;
-  try{const raw=localStorage.getItem("st-scale");const v=+raw;if(raw!==null&&v>=0&&v<scales.length)si=v;}catch(e){}
-  function apply(){document.documentElement.style.fontSize=(base*scales[si])+"px";$("fsm").disabled=si===0;$("fsp").disabled=si===scales.length-1;try{localStorage.setItem("st-scale",si);}catch(e){}}
-  $("fsm").onclick=()=>{if(si>0){si--;apply();}};
-  $("fsp").onclick=()=>{if(si<scales.length-1){si++;apply();}};
-  apply();
+  try{localStorage.removeItem("st-scale");}catch(e){} /* frühere Schriftgrößen-Einstellung löschen */
   const btn=$("themeBtn"); let dark=false; try{const saved=localStorage.getItem("st-theme");dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}
   function th(){document.documentElement.dataset.theme=dark?"dark":"light";btn.textContent=dark?"Heller Modus":"Dunkler Modus";btn.setAttribute("aria-pressed",dark?"true":"false");}
   btn.onclick=()=>{dark=!dark;th();try{localStorage.setItem("st-theme",dark?"dark":"light");}catch(e){}};

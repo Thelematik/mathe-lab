@@ -9,7 +9,7 @@
 /* Platz für die Scrollleiste immer freihalten, damit nichts springt, wenn die Seite länger wird */
 html{scrollbar-gutter:stable}
 /* Einheitliche Schriften: Text Source Sans 3, Überschriften Source Serif 4, Zahlen Source Code Pro */
-html{font-size:1rem}
+html{font-size:19px}
 body{font-family:"Source Sans 3", system-ui, sans-serif}
 h1,h2,h3{font-family:"Source Serif 4", Georgia, serif}
 button,input,select,textarea{font-family:inherit}
@@ -95,7 +95,7 @@ h2.sec{font-size:clamp(1.3rem,3vw,1.7rem);margin:34px 0 4px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="top"><button id="fsm" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button><button id="fsp" title="Schrift größer" aria-label="Schrift größer">A+</button><button id="theme" aria-label="Hell oder dunkel umschalten">Dunkel</button><button id="full">Vollbild</button></div>
+  <div class="top"><button id="theme" aria-label="Hell oder dunkel umschalten">Dunkel</button><button id="full">Vollbild</button></div>
   <h1>W1: Gleichungen und Ungleichungen Schritt für Schritt</h1>
   <p>Mathematik-Wettbewerb Hessen, 1. Runde, Aufgabengruppe A. Gib die Lösungsmenge in aufzählender Form an, Grundmenge ist <span class="m">G = ℤ</span>. Bei a), b) und c) wird eine Rechnung verlangt.</p>
   <nav class="tabs" aria-label="Wettbewerbsjahr">
@@ -310,11 +310,7 @@ function wireTry(T){
 }
 
 
-const scales=[.8,.9,1,1.12,1.25,1.4,1.6];let si=2;
-try{const raw=localStorage.getItem('w1-scale');const v=+raw;if(raw!==null&&v>=0&&v<scales.length)si=v}catch(_){}
-const applyScale=()=>{document.documentElement.style.fontSize=(19*scales[si])+'px';try{localStorage.setItem('w1-scale',si)}catch(_){}};applyScale();
-document.getElementById('fsm').onclick=()=>{if(si>0){si--;applyScale()}};
-document.getElementById('fsp').onclick=()=>{if(si<scales.length-1){si++;applyScale()}};
+try{localStorage.removeItem('w1-scale')}catch(_){} /* frühere Schriftgrößen-Einstellung löschen */
 const root=document.documentElement,tb=document.getElementById('theme');
 const sysDark=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':sysDark();

@@ -108,8 +108,6 @@ code,kbd,samp,pre{font-family:"Source Code Pro", ui-monospace, monospace}
     </div>
     <div class="tools" role="group" aria-label="Ansicht">
       <button type="button" class="btn" id="themeBtn" aria-pressed="false">Dunkler Modus</button>
-      <button type="button" class="btn" id="fsm" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button>
-      <button type="button" class="btn" id="fsp" title="Schrift größer" aria-label="Schrift größer">A+</button>
     </div>
   </div>
 </header>
@@ -1154,14 +1152,10 @@ new ResizeObserver(()=>{
   lastW=W; lastH=H; draw();
 }).observe(box);
 
-// Schriftgröße und Modus
+// Hell/Dunkel
 (function(){
-  const scales=[0.85,0.92,1,1.1,1.22,1.36,1.5]; let si=2; const base=19;
-  try{const raw=localStorage.getItem("fs-scale");const v=+raw;if(raw!==null&&v>=0&&v<scales.length)si=v;}catch(e){}
-  function apply(){document.documentElement.style.fontSize=(base*scales[si])+"px";$("fsm").disabled=si===0;$("fsp").disabled=si===scales.length-1;try{localStorage.setItem("fs-scale",si);}catch(e){}req();}
-  $("fsm").onclick=()=>{if(si>0){si--;apply();}};
-  $("fsp").onclick=()=>{if(si<scales.length-1){si++;apply();}};
-  apply();
+  try{localStorage.removeItem("fs-scale");}catch(e){} /* frühere Schriftgrößen-Einstellung löschen */
+  req();
   const btn=$("themeBtn"); let dark=false;
   try{const saved=localStorage.getItem("fs-theme");dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){} /* ohne gespeicherte Wahl: Systemeinstellung */
   function th(){document.documentElement.dataset.theme=dark?"dark":"light";btn.textContent=dark?"Heller Modus":"Dunkler Modus";btn.setAttribute("aria-pressed",dark?"true":"false");req();}

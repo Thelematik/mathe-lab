@@ -25,13 +25,13 @@ Materialsammlung „Mathematik zum Ausprobieren“ von S. Thel (Hohe Landesschul
 
 ## Technik und Datenschutz
 - Seiten auf GitHub laden **nichts von fremden Servern**: Schriften, KaTeX, MathJax, three.js, d3 und TopoJSON liegen unter `assets/`. In Artefakten dürfen stattdessen Google Fonts und cdnjs genutzt werden (Artefakte können keine lokalen Dateien laden; Bilder dort als data-URI einbetten).
-- Keine Cookies, keine Analyse, keine Besucherzähler. Im Browser werden nur Anzeigeeinstellungen gespeichert (z. B. Schriftgröße, Hell/Dunkel).
+- Keine Cookies, keine Analyse, keine Besucherzähler. Im Browser wird nur die Anzeigeeinstellung Hell/Dunkel gespeichert.
 - Jedes Tool bindet `<script src="../assets/zur-uebersicht.js" defer></script>` ein (Button „Übersicht“ vor dem Hell/Dunkel-Button). In Artefakten kein solcher Button.
 - Impressum: Steffen Thel, c/o Hohe Landesschule Hanau, Alter Rückinger Weg 53, 63452 Hanau. Fußzeile der Seiten: „Verantwortlich: S. Thel“.
 
 ## Gestaltung
 - Schriften: Fließtext **Source Sans 3**, Überschriften **Source Serif 4**, Zahlen und kleine Beschriftungen **Source Code Pro** (lokal über `assets/fonts/fonts.css`). Keine Schrift mit durchgestrichener Null (Verwechslung mit der Leeren Menge).
-- Grundschrift 19 px, Buttons A− und A+, `html{scrollbar-gutter:stable}`.
+- Grundschrift 19 px, `html{scrollbar-gutter:stable}`. **Keine Buttons A− und A+** (Schriftgröße nicht einstellbar, spart Platz; zum Vergrößern dient der Browser-Zoom). Gilt für GitHub und Artefakte.
 - Hell/Dunkel: Tools für die Präsentation am Activeboard starten hell; alle anderen folgen der Systemeinstellung. Immer ein Umschaltknopf, die Wahl wird gemerkt; Präsentationsmodus bzw. Vollbild schaltet auf Hell. Das Artefakt „Rotstift Klausurkorrektur“ nicht verändern.
 - Handy: nichts verdeckt Graphen oder Text; über Diagrammen muss senkrechtes Wischen die Seite scrollen (`touch-action: pan-y` auf Touchgeräten, kein `overscroll-behavior: contain` auf nicht scrollenden Bereichen); Formeln brechen zeilenweise um (mit `gathered`, nicht `aligned`, weil KaTeX hier als MathML ausgegeben wird); Eingabefelder mit `box-sizing: border-box`.
 - Dezimalkomma und Tausenderpunkt. Deutsche Texte ohne Gedankenstriche als Komma-Ersatz.

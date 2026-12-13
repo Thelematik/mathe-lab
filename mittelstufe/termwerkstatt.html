@@ -176,14 +176,13 @@ sup{font-size:.62em;line-height:0;vertical-align:baseline;position:relative;top:
 @media (max-width:980px){.lead,.grid2,.grid2.b{grid-template-columns:1fr}}
 @media (max-width:560px){html{font-size:16px}.sm{font-size:1.45rem}.intro h2{font-size:1.6rem}.tb .tl{font-size:.85rem}.flip{font-size:1.7rem}.chip{font-size:1.2rem}.brand span{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html{font-size:19px} /* Grundschrift 19 px, auch auf dem Handy */
 </style>
 
 <header class="top">
   <div class="bar gut">
     <div class="brand"><h1>Term<i>werkstatt</i></h1><span>Grundlagen der Algebra, Klasse 8</span></div>
     <div class="tools">
-      <button id="fsm" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button>
-      <button id="fsp" title="Schrift größer" aria-label="Schrift größer">A+</button>
       <button id="theme" aria-label="Hell oder dunkel umschalten">Dunkel</button>
       <button id="full">Vollbild</button>
     </div>
@@ -610,11 +609,7 @@ function init(){
     if(e.key==='ArrowRight'&&!e.target.closest('.tabs')){st&&st.next();e.preventDefault()}
     else if(e.key==='ArrowLeft'&&!e.target.closest('.tabs')){st&&st.prev();e.preventDefault()}
     else if(/^[1-9]$/.test(e.key))show(+e.key)});
-  const scales=[.8,.9,1,1.12,1.25,1.4,1.6];let si=2;
-  try{const raw=localStorage.getItem('tw-scale');const v=+raw;if(raw!==null&&v>=0&&v<scales.length)si=v}catch(_){}
-  const applyScale=()=>{document.documentElement.style.fontSize=(19*scales[si])+'px';try{localStorage.setItem('tw-scale',si)}catch(_){}};applyScale();
-  document.getElementById('fsm').onclick=()=>{if(si>0){si--;applyScale()}};
-  document.getElementById('fsp').onclick=()=>{if(si<scales.length-1){si++;applyScale()}};
+  try{localStorage.removeItem('tw-scale')}catch(_){} /* frühere Schriftgrößen-Einstellung löschen */
   const root=document.documentElement,tb=document.getElementById('theme');
   const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
   const setTheme=m=>{root.dataset.theme=m;tb.textContent=m==='dark'?'Hell':'Dunkel';tb.title=m==='dark'?'Zum hellen Modus wechseln':'Zum dunklen Modus wechseln'};

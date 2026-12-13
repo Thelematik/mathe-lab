@@ -1,5 +1,5 @@
 /* Button „Übersicht“: führt aus jedem Tool zurück zur Startseite der Sammlung.
-   Er wird in die vorhandene Buttonleiste des Tools eingefügt (vor den Hell/Dunkel- bzw. Schriftgrößen-Button)
+   Er wird in die vorhandene Buttonleiste des Tools eingefügt (vor den Hell/Dunkel-Button)
    und übernimmt deren Aussehen. Gibt es keine solche Leiste, erscheint er als kleiner Knopf oben rechts. */
 (function () {
   if (document.getElementById("lab-home")) return;
@@ -7,7 +7,7 @@
   var haus = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;vertical-align:-2px;margin-right:5px"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>';
 
   function anker() {
-    var sel = ["#themeBtn", "#theme", "#themeToggle", "#btnTheme", "#darkToggle", "#fsm"];
+    var sel = ["#themeBtn", "#theme", "#themeToggle", "#btnTheme", "#darkToggle"];
     for (var i = 0; i < sel.length; i++) { var e = document.querySelector(sel[i]); if (e && e.offsetParent) return e; }
     var bs = document.querySelectorAll("button");
     for (var j = 0; j < bs.length; j++) {

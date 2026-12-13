@@ -11,8 +11,8 @@
 (function(){var t=null;try{t=localStorage.getItem('memes-theme')}catch(_){}
 if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
 document.documentElement.dataset.theme=t;
-var f=null;try{f=localStorage.getItem('memes-fs')}catch(_){}
-if(f)document.documentElement.style.fontSize=f+'px';})();
+try{localStorage.removeItem('memes-fs')}catch(_){} /* frühere Schriftgrößen-Einstellung löschen */
+})();
 </script>
 <style>
 html{scrollbar-gutter:stable;font-size:19px}
@@ -79,8 +79,6 @@ footer a{color:var(--ink)}
   <div class="wrap">
     <div class="kopfzeile">
       <button type="button" class="btn" id="themeBtn" aria-pressed="false">Dunkler Modus</button>
-      <button type="button" class="btn" id="fsm" title="Schrift kleiner" aria-label="Schrift kleiner">A−</button>
-      <button type="button" class="btn" id="fsp" title="Schrift größer" aria-label="Schrift größer">A+</button>
     </div>
     <h1>Geheimes Mathe-Meme-Archiv</h1>
     <p class="sub">Glückwunsch, du hast das Easter Egg gefunden! Zu jedem Meme gibt es eine Erklärung, falls der Witz nicht sofort zündet. Psst, nicht weitersagen.</p>
@@ -278,7 +276,7 @@ function gross(img) { box.querySelector("img").src = img.src; box.querySelector(
 box.addEventListener("click", () => box.classList.remove("auf"));
 document.addEventListener("keydown", e => { if (e.key === "Escape") box.classList.remove("auf"); });
 
-/* Hell/Dunkel und Schriftgröße, gemerkt im Browser */
+/* Hell/Dunkel, gemerkt im Browser */
 const themeBtn = document.getElementById("themeBtn");
 function zeigeTheme() {
   const dunkel = document.documentElement.dataset.theme === "dark";
@@ -291,14 +289,6 @@ themeBtn.addEventListener("click", () => {
   try { localStorage.setItem("memes-theme", n); } catch (_) {}
   zeigeTheme();
 });
-function schrift(d) {
-  const akt = parseFloat(getComputedStyle(document.documentElement).fontSize);
-  const n = Math.min(28, Math.max(14, akt + d));
-  document.documentElement.style.fontSize = n + "px";
-  try { localStorage.setItem("memes-fs", n); } catch (_) {}
-}
-document.getElementById("fsm").addEventListener("click", () => schrift(-1));
-document.getElementById("fsp").addEventListener("click", () => schrift(1));
 
 zeigeTheme();
 baueFilter();
