@@ -89,12 +89,16 @@ details.settings>summary .small{font-family:var(--body);font-weight:400}
 .pop.on{opacity:1}
 
 /* Spielfeld */
-.ask{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 8px}
-.ask h2{margin:0}
+.ask{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.ask h2{margin:0;font-size:1.2rem}
+.ask2{margin-top:4px}
+.tag{display:inline-block;font-family:var(--body);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:var(--f);color:#fff;vertical-align:.15em;margin-right:6px}
+.tag2{background:var(--ink);color:var(--paper)}
 .turn{font-weight:700;color:var(--t)}
 svg.plot{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
 svg text{font-family:var(--mono)}
-.fbox{margin:0 0 14px}
+.fbox{margin:0 0 18px;border:3px solid var(--f);background:var(--fs);border-radius:14px;padding:12px 14px 10px}
+.fbox svg.plot{border-color:var(--f)}
 .fcap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin:6px 2px 0}
 .fcap .name{font-weight:700;color:var(--f)}
 .opts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -213,13 +217,16 @@ footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:.85rem;col
   <div class="board" id="board" aria-live="polite"></div>
 
   <section class="card" id="game">
-    <div class="ask">
-      <h2>Welcher Graph gehört zu f′?</h2>
-      <span class="turn" id="turn"></span>
-    </div>
     <div class="fbox">
+      <div class="ask">
+        <h2><span class="tag">Gegeben</span> der Graph der Funktion f</h2>
+        <span class="turn" id="turn"></span>
+      </div>
       <svg class="plot" id="plotF" viewBox="0 0 720 300" role="img" aria-label="Graph der Funktion f"></svg>
-      <div class="fcap"><span><span class="name">Graph von f</span> <span class="small" id="fClass"></span></span><span class="small" id="roundInfo"></span></div>
+      <div class="fcap"><span class="small" id="fClass"></span><span class="small" id="roundInfo"></span></div>
+    </div>
+    <div class="ask ask2">
+      <h2><span class="tag tag2">Gesucht</span> Welcher Graph ist der Graph der Ableitung f′?</h2>
     </div>
     <div class="opts" id="opts"></div>
     <div class="hintbox" id="hintbox" hidden></div>
@@ -700,7 +707,7 @@ function nextRound(){
   S.round++;S.answered=false;S.hint=false;S.task=t;
   S.teams.forEach(x=>x.last=0);
   $("turn").textContent=S.mode==="duell"?S.teams[S.team].name+" ist dran":"";
-  $("fClass").textContent="· "+t.label;
+  $("fClass").textContent="Funktionstyp: "+t.label;
   $("roundInfo").textContent="";
   $("hintbox").hidden=true;$("feedback").hidden=true;$("nextBtn").hidden=true;
   $("hintBtn").hidden=false;$("hintBtn").disabled=false;
