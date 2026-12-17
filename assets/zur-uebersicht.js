@@ -33,9 +33,21 @@
       b.style.display = "inline-flex";
       b.style.alignItems = "center";
       b.style.whiteSpace = "nowrap";
-      a.parentNode.insertBefore(b, a);
+      /* „Übersicht“ und Hell/Dunkel als feste Gruppe mit einheitlichem Abstand,
+         damit keine Lücke entsteht (z. B. bei justify-content: space-between oder margin-left: auto) */
+      var cs = getComputedStyle(a);
+      var g = document.createElement("span");
+      g.className = "lab-nav";
+      g.style.cssText = "display:inline-flex;align-items:center;gap:8px;flex:none;flex-wrap:nowrap";
+      if (cs.order && cs.order !== "0") g.style.order = cs.order;
+      if (parseFloat(cs.marginLeft) > 24) g.style.marginLeft = "auto";
+      a.parentNode.insertBefore(g, a);
+      g.appendChild(b);
+      g.appendChild(a);
+      b.style.order = a.style.order = "0";
+      b.style.margin = a.style.margin = "0";
       /* Wird die Leiste zu eng (Handy), nur das Haus-Symbol zeigen */
-      var row = a.parentNode, txt = b.querySelector(".lab-home-text"), svg = b.querySelector("svg");
+      var row = g.parentNode, txt = b.querySelector(".lab-home-text"), svg = b.querySelector("svg");
       var passt = function () {
         txt.style.display = ""; svg.style.marginRight = "5px";
         var eng = row.scrollWidth > row.clientWidth + 1;
