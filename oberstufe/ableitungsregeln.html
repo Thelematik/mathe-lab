@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ableitungsregeln üben</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<script src="../assets/lib/katex/katex.min.js"></script>
+<style>
+:root{
+  --paper:#fbfaf6; --card:#ffffff; --ink:#1e2a3a; --muted:#5b6676; --line:#d9dee5; --soft:#f2f4f7;
+  --f:#1f5fbf; --fs:#e3ecfa; --s:#d9601a; --ss:#fbe7da; --t:#0f766e; --ts:#dcf2ef; --warn:#9a3412;
+  --wrongbg:#fdecec; --wrongln:#c24141; --wrongtx:#8f1f1f; --primhover:#0b5f58;
+  --body:"Source Sans 3", system-ui, sans-serif; --head:"Source Serif 4", Georgia, serif; --mono:"Source Code Pro", ui-monospace, monospace;
+}
+html[data-theme="dark"]{
+  --paper:#12161c; --card:#1a2029; --ink:#e6eaf0; --muted:#9aa5b4; --line:#2e3744; --soft:#222a35;
+  --f:#6ea3ff; --fs:#1c2a42; --s:#ff9a5c; --ss:#3a2618; --t:#3cc3b3; --ts:#12302d; --warn:#ffb38a;
+  --wrongbg:#3a1d1d; --wrongln:#e06c6c; --wrongtx:#ffb4b4; --primhover:#2aa597;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scrollbar-gutter:stable;font-size:19px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5}
+h1,h2,h3{font-family:var(--head);line-height:1.2;text-wrap:balance}
+p,li{text-wrap:pretty}
+button,input,select{font-family:inherit;font-size:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+header .wrap{padding-top:20px;padding-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--t);font-weight:600}
+h1{font-size:clamp(1.8rem,4.2vw,2.6rem);margin:.25rem 0 .2rem}
+.lead{color:var(--muted);margin:0;max-width:54rem}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600;font-size:.9rem}
+.btn:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default;border-color:var(--line)}
+.btn.primary{background:var(--t);border-color:var(--t);color:#fff}
+.btn.primary:hover{background:var(--primhover)}
+.btn.big{font-size:1rem;padding:9px 18px}
+.btn.good{border-color:var(--t);color:var(--t)}
+.btn.bad{border-color:var(--wrongln);color:var(--wrongtx)}
+
+main{padding:22px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 16px}
+.card h2{font-size:1.25rem;margin:0 0 .6rem}
+.small{font-size:.88rem;color:var(--muted)}
+
+/* Einstellungen */
+details.settings>summary{cursor:pointer;font-family:var(--head);font-size:1.2rem;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+details.settings>summary::-webkit-details-marker{display:none}
+details.settings>summary::before{content:"▸";font-family:var(--mono);color:var(--t);transition:transform .15s}
+details.settings[open]>summary::before{transform:rotate(90deg)}
+details.settings>summary .small{font-family:var(--body);font-weight:400}
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 18px}
+@media (max-width:900px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.levels{grid-template-columns:minmax(0,1fr)}}
+.lvl{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.lvl:hover{border-color:var(--ink)}
+.lvl[aria-pressed="true"]{border-color:var(--t);background:var(--ts)}
+.lvl .no{font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t)}
+.lvl b{font-family:var(--head);font-size:1.05rem}
+.lvl span.d{font-size:.82rem;color:var(--muted);line-height:1.3}
+.setgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 28px}
+@media (max-width:820px){.setgrid{grid-template-columns:minmax(0,1fr)}}
+.setgrid h3,.levelsHead{font-family:var(--body);margin:0 0 8px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.78rem}
+.levelsHead{margin:14px 0 0}
+.switch{display:flex;align-items:center;gap:12px;padding:7px 0;cursor:pointer;border-bottom:1px solid var(--soft)}
+.switch:last-of-type{border-bottom:0}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .track{flex:none;width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .15s}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.switch input:checked+.track{background:var(--t)}
+.switch input:checked+.track::after{transform:translateX(20px)}
+.switch input:focus-visible+.track{outline:3px solid var(--f);outline-offset:2px}
+.switch .lbl{display:flex;flex-direction:column;line-height:1.25}
+.switch .lbl b{font-weight:600}
+.switch .lbl span{font-size:.8rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex-wrap:wrap;margin:0 0 4px}
+.seg button{border:0;background:var(--card);color:var(--muted);padding:6px 12px;font-weight:600;cursor:pointer;font-size:.9rem}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.setrow{margin:0 0 14px}
+.setrow .small{margin:2px 0 0}
+.note{font-size:.88rem;color:var(--warn);margin:8px 0 0;min-height:1.2em}
+
+/* Stand */
+.board{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.stat{flex:1 1 120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat .k{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600}
+.stat .v{font-family:var(--mono);font-size:1.45rem;font-weight:600;line-height:1.2}
+.stat.streak .v{color:var(--s)}
+
+/* Aufgabe */
+.ask{display:flex;justify-content:space-between;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin:0 0 10px}
+.ask h2{margin:0;font-size:1.2rem}
+.tag{display:inline-block;font-family:var(--body);font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:3px 10px;border-radius:999px;background:var(--f);color:#fff;vertical-align:.15em;margin-right:6px}
+.rule{font-size:.9rem;color:var(--muted)}
+.rule b{color:var(--ink)}
+.fbox{border:3px solid var(--f);background:var(--fs);border-radius:14px;padding:16px 18px;margin:0 0 18px;overflow-x:auto}
+.fbox .fx{font-size:1.45rem}
+.mathrow{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;overflow-x:auto;max-width:100%}
+math{font-size:1.08em}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--ink);min-height:64px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt .letter{flex:none;font-family:var(--mono);font-weight:700;display:inline-flex;align-items:center;justify-content:center;width:1.8em;height:1.8em;border-radius:50%;background:var(--soft)}
+.opt .term{flex:1;min-width:0;overflow-x:auto;font-size:1.1rem}
+.opt .why{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-top:4px}
+.opt .why:empty{display:none}
+.opt.right{border-color:var(--t);background:var(--ts)}
+.opt.right .letter{background:var(--t);color:#fff}
+.opt.right .why{color:var(--t)}
+.opt.wrong{border-color:var(--wrongln);background:var(--wrongbg)}
+.opt.wrong .letter{background:var(--wrongln);color:#fff}
+.opt.wrong .why{color:var(--wrongtx)}
+.opt.dim{opacity:.7}
+
+.inrow{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.inrow label{font-family:var(--mono);font-weight:600;align-self:center}
+#inp{flex:1 1 260px;min-width:0;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:1.05rem}
+#inp:focus{outline:none;border-color:var(--f)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.keys button{font-family:var(--mono);min-width:2.6em}
+.preview{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft);min-height:2.6em;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;overflow-x:auto}
+.preview .lab{font-size:.85rem;color:var(--muted)}
+.preview .err{color:var(--warn);font-size:.92rem}
+
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0 0}
+.feedback{margin:16px 0 0;border-radius:10px;padding:14px 18px;border-left:5px solid var(--t);background:var(--ts)}
+.feedback.bad{border-left-color:var(--wrongln);background:var(--wrongbg)}
+.feedback.neutral{border-left-color:var(--f);background:var(--fs)}
+.feedback[hidden]{display:none}
+.feedback .head{font-weight:700;font-size:1.05rem;margin:0 0 4px}
+.feedback.good .head{color:var(--t)}
+.feedback.bad .head{color:var(--wrongtx)}
+.feedback p{margin:4px 0}
+
+.steps{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.steps[hidden]{display:none}
+.steps h3{font-size:1.05rem;margin:0 0 8px}
+.steps ol{margin:0;padding-left:1.4em}
+.steps li{margin:0 0 12px}
+.steps li[hidden]{display:none}
+.steps li .mathrow{margin-top:4px}
+
+/* Auswertung */
+.summary table{border-collapse:collapse;width:100%;font-size:.95rem;margin:10px 0}
+.summary th,.summary td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.summary th:first-child,.summary td:first-child{text-align:left}
+.summary th{font-weight:600;color:var(--muted);font-size:.85rem}
+.summary td.num{font-family:var(--mono)}
+.winner{font-size:1.2rem;font-weight:700;color:var(--t);margin:.2rem 0 .6rem}
+
+details.teacher>summary{cursor:pointer;font-family:var(--head);font-size:1.1rem;font-weight:600}
+details.teacher p,details.teacher li{font-size:.95rem}
+kbd{font-family:var(--mono);font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--soft)}
+footer{border-top:1px solid var(--line);padding:16px 0 26px;font-size:.85rem;color:var(--muted)}
+@media (pointer:coarse){#keyhint{display:none}}
+@media (max-width:520px){.wrap{padding:0 14px}.card{padding:14px}.fbox{padding:12px}.fbox .fx{font-size:1.2rem}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <span class="eyebrow">E.2 Ableitungsregeln · E.4 Produkt- und Kettenregel · E.5 · Q2.1 Vertiefung der Analysis</span>
+      <div class="tools" role="group" aria-label="Ansicht">
+        <button type="button" class="btn" id="themeBtn" aria-pressed="false">Dunkler Modus</button>
+      </div>
+    </div>
+    <h1>Ableitungsregeln üben</h1>
+    <p class="lead">Bestimme die Ableitung f′. Wähle eine Niveaustufe von den Grundregeln bis zu verschachtelten Produkt- und Kettenregeln. Nach jeder Aufgabe kannst du den Lösungsweg Schritt für Schritt aufdecken.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <details class="card settings" id="settings" open>
+    <summary>Einstellungen <span class="small" id="setSummary"></span></summary>
+    <p class="levelsHead">Niveaustufe</p>
+    <div class="levels" id="levels" role="group" aria-label="Niveaustufe">
+      <button type="button" class="lvl" data-v="1" aria-pressed="true"><span class="no">Stufe 1</span><b>Grundregeln</b><span class="d">Potenz-, Faktor- und Summenregel, Ableitungen von eˣ, sin, cos, √x und 1/x</span></button>
+      <button type="button" class="lvl" data-v="2" aria-pressed="false"><span class="no">Stufe 2</span><b>Eine Regel</b><span class="d">Produktregel oder Kettenregel mit linearer innerer Funktion</span></button>
+      <button type="button" class="lvl" data-v="3" aria-pressed="false"><span class="no">Stufe 3</span><b>Beide Regeln</b><span class="d">Produkt- und Kettenregel zusammen, zum Beispiel (ax + b) · eᵏˣ, innere Funktion auch quadratisch</span></button>
+      <button type="button" class="lvl" data-v="4" aria-pressed="false"><span class="no">Stufe 4</span><b>Profi</b><span class="d">Regeln mehrfach verschachtelt, Ergebnis durch Ausklammern zusammenfassen</span></button>
+    </div>
+    <div class="setgrid">
+      <div>
+        <h3>Funktionsklassen</h3>
+        <label class="switch"><input type="checkbox" data-cls="poly" checked><span class="track"></span><span class="lbl"><b>Ganzrationale Funktionen</b><span>auch Potenzen wie (2x + 1)³</span></span></label>
+        <label class="switch"><input type="checkbox" data-cls="exp" checked><span class="track"></span><span class="lbl"><b>e-Funktionen</b><span>eˣ, eᵏˣ⁺ᶜ und Verknüpfungen</span></span></label>
+        <label class="switch"><input type="checkbox" data-cls="trig"><span class="track"></span><span class="lbl"><b>Trigonometrische Funktionen</b><span>sin und cos, auch a · sin(b(x − c))</span></span></label>
+        <label class="switch"><input type="checkbox" data-cls="rat"><span class="track"></span><span class="lbl"><b>Gebrochenrationale und Wurzelfunktionen</b><span>1/xⁿ und √x, verschoben und verkettet</span></span></label>
+        <label class="switch"><input type="checkbox" data-cls="ln"><span class="track"></span><span class="lbl"><b>Logarithmusfunktion ln</b><span>erhöhtes Niveau (Leistungskurs)</span></span></label>
+        <p class="note" id="clsNote" aria-live="polite"></p>
+      </div>
+      <div>
+        <div class="setrow">
+          <h3>Antwortform</h3>
+          <div class="seg" id="segMode" role="group" aria-label="Antwortform">
+            <button type="button" data-v="mc" aria-pressed="true">Auswählen</button>
+            <button type="button" data-v="input" aria-pressed="false">Eintippen</button>
+            <button type="button" data-v="paper" aria-pressed="false">Auf Papier</button>
+          </div>
+          <p class="small" id="modeInfo"></p>
+        </div>
+        <div class="setrow">
+          <h3>Anzahl der Aufgaben</h3>
+          <div class="seg" id="segRounds" role="group" aria-label="Anzahl der Aufgaben">
+            <button type="button" data-v="5" aria-pressed="false">5</button>
+            <button type="button" data-v="10" aria-pressed="true">10</button>
+            <button type="button" data-v="20" aria-pressed="false">20</button>
+            <button type="button" data-v="0" aria-pressed="false">ohne Ende</button>
+          </div>
+        </div>
+        <button type="button" class="btn primary" id="newGame">Neue Übung starten</button>
+      </div>
+    </div>
+  </details>
+
+  <div class="board" id="board" aria-live="polite"></div>
+
+  <section class="card" id="game">
+    <div class="ask">
+      <h2><span class="tag" id="lvlTag">Stufe 1</span><span id="roundInfo"></span></h2>
+      <span class="rule" id="rule"></span>
+    </div>
+    <div class="fbox"><div class="fx mathrow" id="fx"></div></div>
+    <h2 style="font-size:1.1rem;margin:0 0 10px" id="askLine">Welcher Term ist f′(x)?</h2>
+
+    <div id="areaMc" class="opts"></div>
+
+    <div id="areaIn" hidden>
+      <div class="inrow">
+        <label for="inp">f′(x) =</label>
+        <input id="inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" placeholder="z. B. 6x^2 + 2e^(2x)">
+        <button type="button" class="btn primary" id="checkBtn">Prüfen</button>
+      </div>
+      <div class="keys" id="keys" aria-label="Eingabehilfen"></div>
+      <div class="preview" id="preview" aria-live="polite"><span class="lab">Vorschau:</span></div>
+      <p class="small" style="margin:8px 0 0">Schreibweise: <code>3x^2</code>, <code>e^(2x)</code>, <code>sin(3x)</code>, <code>sqrt(x+1)</code>, <code>ln(x)</code>, Malpunkt mit <code>*</code>. Du musst nicht vereinfachen, jeder gleichwertige Term zählt.</p>
+    </div>
+
+    <div id="areaPaper" hidden>
+      <p class="small" style="margin:0">Rechne auf Papier oder im Heft. Decke dann die Lösung auf und vergleiche.</p>
+      <div class="actions" id="paperAct">
+        <button type="button" class="btn primary big" id="revealBtn">Lösung aufdecken</button>
+      </div>
+    </div>
+
+    <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+
+    <div class="steps" id="steps" hidden>
+      <h3>Lösungsweg</h3>
+      <ol id="stepList"></ol>
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="btn" id="stepBtn">Nächster Schritt</button>
+        <button type="button" class="btn" id="allBtn">Alles zeigen</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="hintBtn">Tipp: ersten Schritt zeigen</button>
+      <button type="button" class="btn primary big" id="nextBtn" hidden>Nächste Aufgabe</button>
+      <button type="button" class="btn" id="endBtn" hidden>Beenden und auswerten</button>
+      <span class="small" id="keyhint"></span>
+    </div>
+  </section>
+
+  <section class="card summary" id="summary" hidden></section>
+
+  <details class="card teacher">
+    <summary>Hinweise für Lehrkräfte</summary>
+    <p><strong>KCGO Mathematik (Ausgabe 2024):</strong> Die Aufgaben folgen den Ableitungsregeln, wie sie im Kerncurriculum eingeführt werden.</p>
+    <ul>
+      <li><strong>Stufe 1</strong> gehört zu <strong>E.2</strong> (Ableitung von xⁿ mit n ∈ ℤ, Faktor- und Summenregel, Ableiten ganzrationaler Funktionen), dazu die Ableitung von eˣ (E.4), von Sinus und Kosinus (E.5), von 1/xⁿ und √x (Q2.1) sowie von ln(x) (Q2.1, erhöhtes Niveau).</li>
+      <li><strong>Stufe 2 und 3</strong> gehören zu <strong>E.4</strong> (Produkt- und Kettenregel bei Multiplikation und Verkettung von ganzrationalen Funktionen und Exponentialfunktionen, insbesondere a · e<sup>kx+c</sup> + b und (ax + b) · e<sup>kx</sup>) und <strong>E.5</strong> (a · sin[b(x − c)] + d mit der Kettenregel).</li>
+      <li><strong>Stufe 4</strong> verknüpft und verkettet mehrfach, passend zu <strong>Q2.1</strong> (Verschiebung und Streckung, im Leistungskurs Verknüpfen und Verketten von Funktionen).</li>
+      <li>Die Quotientenregel steht nicht im KCGO. Brüche werden deshalb als Potenz mit negativem Exponenten oder als Produkt geschrieben, zum Beispiel ln(x)/x = ln(x) · x⁻¹.</li>
+      <li>Die Logarithmusfunktion ist erhöhtes Niveau. Im Grundkurs den Schalter ausgeschaltet lassen.</li>
+    </ul>
+    <p><strong>Antwortformen:</strong> Bei „Auswählen“ sind die falschen Terme typische Fehler: innere Ableitung vergessen, Produktregel als u′ · v′, nur ein Summand der Produktregel, Vorzeichenfehler bei cos′, Potenzregel auf eˣ angewendet und Ähnliches. Bei „Eintippen“ wird der eingegebene Term an mehreren Stellen mit f′ verglichen, daher zählt jede gleichwertige Form. Entspricht eine falsche Eingabe einem typischen Fehler, wird er benannt. „Auf Papier“ eignet sich für die Arbeit am Activeboard: Aufgabe zeigen, rechnen lassen, Lösungsweg schrittweise aufdecken.</p>
+    <p>Die Auswertung am Ende zählt, welche Fehler wie oft gemacht wurden. Der Tipp zeigt den ersten Schritt des Lösungswegs. Es werden keine Ergebnisse gespeichert, nur die Einstellung Hell/Dunkel bleibt im Browser.</p>
+  </details>
+
+</main>
+<footer><div class="wrap">Mathematik · E-Phase und Q-Phase · Verantwortlich: S. Thel</div></footer>
+
+<script>
+(function(){
+"use strict";
+/* CORE START */
+const R=Math.random, pick=a=>a[Math.floor(R()*a.length)], ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const sg=()=>R()<.5?-1:1;
+function nz(a,b){let v=0;while(v===0)v=ri(a,b);return v;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+/* ---------- Brüche ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function Q(n,d){d=d===undefined?1:d;if(d<0){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
+const toQ=c=>typeof c==="number"?Q(c,1):c;
+const qm=(a,b)=>{a=toQ(a);b=toQ(b);return Q(a.n*b.n,a.d*b.d);};
+const qa=(a,b)=>{a=toQ(a);b=toQ(b);return Q(a.n*b.d+b.n*a.d,a.d*b.d);};
+const qv=c=>{c=toQ(c);return c.n/c.d;};
+
+/* ---------- Terme als Text in Eingabeschreibweise ----------
+   S([[Koeffizient, Rumpf], ...]) baut eine Summe. Rumpf "" = Konstante,
+   Rumpf "/…" = Koeffizient im Zähler, Rumpf steht im Nenner. */
+function S(terms){
+  let s="";
+  for(const [c0,b] of terms){
+    const c=toQ(c0); if(c.n===0) continue;
+    const neg=c.n<0, n=Math.abs(c.n), d=c.d;
+    let piece;
+    if(b==="") piece=d===1?String(n):`(${n}/${d})`;
+    else if(b[0]==="/"){const den=b.slice(1);piece=d===1?`${n}/${den}`:`${n}/(${d}*${den})`;}
+    else if(n===1&&d===1) piece=b;
+    else piece=(d===1?String(n):`(${n}/${d})`)+"*"+b;
+    s+=neg?"-"+piece:(s?"+":"")+piece;
+  }
+  return s||"0";
+}
+const xp=k=>k===0?"":k===1?"x":`x^${k}`;
+const lin=(a,b)=>S([[a,"x"],[b,""]]);
+const P=s=>"("+s+")";
+
+/* ---------- Parser ---------- */
+const FUN=["sqrt","sin","cos","tan","ln","exp"];
+const NAMES=["sqrt","sin","cos","tan","exp","ln","pi","x","e","z"];
+let ALLOWZ=false;
+function normInput(s){
+  return s.replace(/[−–]/g,"-").replace(/[·×⋅]/g,"*").replace(/²/g,"^2").replace(/³/g,"^3").replace(/⁴/g,"^4")
+    .replace(/′/g,"'").replace(/^\s*(f''?|y''?)\s*(\(\s*x\s*\))?\s*=/i,"")
+    .replace(/,/g,".").replace(/[\[{]/g,"(").replace(/[\]}]/g,")").replace(/√/g," sqrt ").replace(/π/g," pi ");
+}
+function tokenize(s){
+  const out=[]; let i=0, sp=false;
+  while(i<s.length){
+    const ch=s[i];
+    if(/\s/.test(ch)){sp=true;i++;continue;}
+    let m;
+    if((m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i)))){out.push({k:"n",v:parseFloat(m[1]),sp});i+=m[1].length;}
+    else if(/[a-zA-Z]/.test(ch)){
+      const w=/^[a-zA-Z]+/.exec(s.slice(i))[0].toLowerCase(); let j=0;
+      while(j<w.length){
+        const nm=NAMES.find(n=>w.startsWith(n,j)&&(n!=="z"||ALLOWZ));
+        if(!nm) throw new Error(`Unbekannt: „${w.slice(j)}“. Erlaubt sind x, e, sin, cos, ln, sqrt und pi.`);
+        out.push({k:FUN.includes(nm)?"f":"id",v:nm,sp:j===0?sp:false}); j+=nm.length;
+      }
+      i+=w.length;
+    }
+    else if("+-*/^()".includes(ch)){out.push({k:ch,sp});i++;}
+    else throw new Error(`Das Zeichen „${ch}“ kann ich nicht lesen.`);
+    sp=false;
+  }
+  return out;
+}
+const N=v=>({t:"n",v}), X={t:"x"};
+function negN(a){
+  if(a.t==="n") return N(-a.v);
+  if(a.t==="neg") return a.a;
+  if(a.t==="/"&&a.a.t==="n") return {t:"/",a:N(-a.a.v),b:a.b};
+  if(a.t==="*") return {t:"*",a:[negN(a.a[0])].concat(a.a.slice(1))};
+  return {t:"neg",a};
+}
+function mulN(a,b){
+  const fl=n=>n.t==="*"&&!isNeg(n.a[0])?n.a:[n];
+  const A=a.t==="*"?a.a:[a];
+  return {t:"*",a:A.concat(fl(b))};
+}
+function parse(str){
+  const tk=tokenize(normInput(str)); let p=0;
+  const peek=()=>tk[p], is=k=>tk[p]&&tk[p].k===k;
+  const startsAtom=t=>t&&(t.k==="n"||t.k==="id"||t.k==="f"||t.k==="(");
+  function expect(k){if(!is(k))throw new Error(k===")"?"Eine Klammer wird nicht geschlossen.":"Der Term ist unvollständig.");p++;}
+  function expr(){
+    const terms=[term()];
+    while(is("+")||is("-")){const op=tk[p++].k;const t=term();terms.push(op==="-"?negN(t):t);}
+    if(terms.length===1) return terms[0];
+    return {t:"+",a:[].concat(...terms.map(t=>t.t==="+"?t.a:[t]))};
+  }
+  function term(){
+    let f=unary();
+    for(;;){
+      if(is("*")){p++;f=mulN(f,unary());}
+      else if(is("/")){p++;f={t:"/",a:f,b:unary()};}
+      else if(startsAtom(peek())) f=mulN(f,power());
+      else break;
+    }
+    return f;
+  }
+  function unary(){
+    if(is("-")){p++;return negN(unary());}
+    if(is("+")){p++;return unary();}
+    return power();
+  }
+  function power(){
+    const b=atom();
+    if(is("^")){p++;const e=powExp(b.t==="id"&&b.v==="e");return mkPow(b,e);}
+    return b;
+  }
+  function mkPow(b,e){
+    if(b.t==="id"&&b.v==="e") return {t:"f",f:"exp",a:e};
+    return {t:"^",a:fix(b),b:e};
+  }
+  function powExp(isE){
+    if(is("-")){p++;return negN(powExp(isE));}
+    if(is("+")){p++;return powExp(isE);}
+    let a=atom();
+    if(is("^")){p++;a=mkPow(a,powExp(false));}
+    /* e^2x wird als e^(2x) gelesen */
+    if(isE&&a.t==="n") while(startsAtom(peek())&&!peek().sp&&!(peek().k==="f")) a=mulN(a,power());
+    return fix(a);
+  }
+  function funcArg(){
+    if(is("(")){p++;const e=expr();expect(")");return e;}
+    if(!startsAtom(peek())) throw new Error("Nach der Funktion fehlt das Argument.");
+    let f=power();
+    while(startsAtom(peek())&&peek().k!=="f") f=mulN(f,power());
+    return fix(f);
+  }
+  function atom(){
+    const t=peek(); if(!t) throw new Error("Der Term ist unvollständig.");
+    if(t.k==="n"){p++;return N(t.v);}
+    if(t.k==="("){p++;const e=expr();expect(")");return e;}
+    if(t.k==="id"){p++;return t.v==="x"?X:t.v==="z"?{t:"z"}:{t:"id",v:t.v};}
+    if(t.k==="f"){
+      p++; let ex=null;
+      if(is("^")){p++;ex=powExp(false);}
+      const arg=funcArg(); const fn={t:"f",f:t.v,a:arg};
+      return ex?{t:"^",a:fn,b:ex}:fn;
+    }
+    throw new Error("An dieser Stelle fehlt eine Zahl oder ein x.");
+  }
+  function fix(n){return n.t==="id"&&n.v==="e"?{t:"f",f:"exp",a:N(1)}:n;}
+  function fixAll(n){
+    if(!n||typeof n!=="object") return n;
+    if(n.t==="id") return n.v==="e"?{t:"f",f:"exp",a:N(1)}:n;
+    const o=Object.assign({},n);
+    if(Array.isArray(o.a)) o.a=o.a.map(fixAll); else if(o.a) o.a=fixAll(o.a);
+    if(o.b) o.b=fixAll(o.b);
+    return o;
+  }
+  if(!tk.length) throw new Error("Noch nichts eingegeben.");
+  const r=expr();
+  if(p<tk.length) throw new Error(tk[p].k===")"?"Eine Klammer ist zu viel.":"Der Term ist nicht vollständig lesbar.");
+  return fixAll(r);
+}
+
+/* ---------- Auswerten ---------- */
+function ev(n,x){
+  switch(n.t){
+    case "n": return n.v;
+    case "x": return x;
+    case "id": return n.v==="pi"?Math.PI:Math.E;
+    case "+": return n.a.reduce((s,t)=>s+ev(t,x),0);
+    case "*": return n.a.reduce((s,t)=>s*ev(t,x),1);
+    case "/": return ev(n.a,x)/ev(n.b,x);
+    case "neg": return -ev(n.a,x);
+    case "^": {const b=ev(n.a,x),e=ev(n.b,x);
+      if(b<0&&Math.abs(e-Math.round(e))>1e-12){ /* ungerade Wurzeln aus negativen Zahlen */
+        const q=1/e; if(Math.abs(q-Math.round(q))<1e-9&&Math.round(q)%2) return -Math.pow(-b,e); return NaN;}
+      return Math.pow(b,e);}
+    case "f": {const a=ev(n.a,x);
+      switch(n.f){case "sin":return Math.sin(a);case "cos":return Math.cos(a);case "tan":return Math.tan(a);
+        case "ln":return a>0?Math.log(a):NaN;case "sqrt":return a>=0?Math.sqrt(a):NaN;case "exp":return Math.exp(a);}}
+  }
+  return NaN;
+}
+const XS=[-3.7,-2.9,-2.3,-1.7,-1.15,-0.6,-0.25,0.15,0.45,0.8,1.3,1.9,2.6,3.3,3.9];
+/* gleich: true, verschieden: false, nicht entscheidbar: null */
+function same(A,B){
+  let ok=0;
+  for(const x of XS){
+    const a=ev(A,x), b=ev(B,x);
+    if(!isFinite(b)) continue;
+    if(!isFinite(a)) return false;
+    if(Math.abs(a-b)>1e-7*Math.max(1,Math.abs(a),Math.abs(b))) return false;
+    ok++;
+  }
+  return ok>=4?true:null;
+}
+
+/* ---------- TeX-Ausgabe ---------- */
+function isNeg(n){
+  return (n.t==="n"&&n.v<0)||n.t==="neg"||(n.t==="*"&&isNeg(n.a[0]))||(n.t==="/"&&isNeg(n.a));
+}
+function negP(n){
+  if(n.t==="n") return N(-n.v);
+  if(n.t==="neg") return n.a;
+  if(n.t==="*") return {t:"*",a:[negP(n.a[0])].concat(n.a.slice(1))};
+  if(n.t==="/") return {t:"/",a:negP(n.a),b:n.b};
+  return {t:"neg",a:n};
+}
+const numTex=v=>{const s=String(Math.round(v*1e9)/1e9).replace(".","{,}");return s;};
+const isNumLike=n=>n.t==="n"||(n.t==="/"&&n.a.t==="n"&&n.b.t==="n");
+const FT={sin:"\\sin",cos:"\\cos",tan:"\\tan",ln:"\\ln"};
+function tex(n){
+  switch(n.t){
+    case "n": return numTex(n.v);
+    case "x": return "x";
+    case "z": return "z";
+    case "id": return n.v==="pi"?"\\pi":"e";
+    case "+": {
+      let s="";
+      n.a.forEach((t,i)=>{
+        if(i===0){s+=tex(t);return;}
+        if(isNeg(t)) s+="-"+texF(negP(t)); else s+="+"+tex(t);
+      });
+      return s;
+    }
+    case "neg": return "-"+texF(n.a);
+    case "*": {
+      let fs=n.a.slice(), pre="";
+      if(fs.length>1&&fs[0].t==="n"&&Math.abs(fs[0].v)===1){pre=fs[0].v<0?"-":"";fs=fs.slice(1);}
+      fs=fs.filter((f,i)=>!(f.t==="n"&&f.v===1&&fs.length>1));
+      let s=pre, prev=null;
+      fs.forEach((f,i)=>{
+        let ft=tex(f);
+        const wrap=f.t==="+"||((i>0||pre)&&isNeg(f))||(f.t==="neg");
+        if(wrap&&!(i===0&&!pre&&f.t!=="+")) ft="\\left("+ft+"\\right)";
+        else if(f.t==="+") ft="\\left("+ft+"\\right)";
+        if(prev){
+          const juxt=isNumLike(prev)&&!isNumLike(f)&&f.t!=="/"&&!wrap;
+          const juxtParen=isNumLike(prev)&&wrap&&f.t==="+";
+          s+=(juxt||juxtParen)?"":"\\cdot ";
+        }
+        s+=ft; prev=f;
+      });
+      return s;
+    }
+    case "/": {
+      if(isNeg(n.a)) return "-\\frac{"+tex(negP(n.a))+"}{"+tex(n.b)+"}";
+      return "\\frac{"+tex(n.a)+"}{"+tex(n.b)+"}";
+    }
+    case "^": {
+      const b=n.a, e="{"+tex(n.b)+"}";
+      if(b.t==="f"&&FT[b.f]) return FT[b.f]+"^"+e+"\\left("+tex(b.a)+"\\right)";
+      if((b.t==="x"||b.t==="z"||b.t==="id"||(b.t==="n"&&b.v>=0))) return tex(b)+"^"+e;
+      return "\\left("+tex(b)+"\\right)^"+e;
+    }
+    case "f": {
+      if(n.f==="exp") return "e^{"+tex(n.a)+"}";
+      if(n.f==="sqrt") return "\\sqrt{"+tex(n.a)+"}";
+      return FT[n.f]+"\\left("+tex(n.a)+"\\right)";
+    }
+  }
+  return "?";
+}
+/* Faktor nach einem Minuszeichen: Summen einklammern */
+function texF(n){const t=tex(n);return n.t==="+"?"\\left("+t+"\\right)":t;}
+const im=s=>"$"+tx(s)+"$", imP=s=>{const n=parse(s);return "$"+(n.t==="+"?"\\left("+tex(n)+"\\right)":tex(n))+"$";};
+const tx=s=>{ALLOWZ=true;try{return tex(parse(s));}finally{ALLOWZ=false;}};
+
+/* ---------- Fehlerarten ---------- */
+const ERR={
+  pot:{kurz:"Potenzregel falsch",lang:"Der Exponent wurde nicht um 1 verringert."},
+  fak:{kurz:"Exponent nicht als Faktor",lang:"Der Exponent wurde nicht als Faktor nach vorne gezogen."},
+  konst:{kurz:"Konstante nicht weggefallen",lang:"Ein konstanter Summand fällt beim Ableiten weg."},
+  linear:{kurz:"Linearen Summanden vergessen",lang:"Die Ableitung von c · x ist c und nicht 0."},
+  trig:{kurz:"sin und cos falsch abgeleitet",lang:"Es gilt sin′(x) = cos(x) und cos′(x) = −sin(x)."},
+  efkt:{kurz:"e-Funktion wie eine Potenz abgeleitet",lang:"Die Potenzregel gilt nur für xⁿ. Für die e-Funktion gilt (eˣ)′ = eˣ."},
+  bruch:{kurz:"Bruch falsch abgeleitet",lang:"Schreibe 1/xⁿ als x⁻ⁿ. Die Ableitung ist −n · x⁻ⁿ⁻¹, der Exponent wird also kleiner."},
+  wurzel:{kurz:"Wurzel falsch abgeleitet",lang:"Es gilt (√x)′ = 1/(2√x), denn √x = x^(1/2) und der neue Exponent ist −1/2."},
+  ln:{kurz:"ln falsch abgeleitet",lang:"Es gilt ln′(x) = 1/x."},
+  innen:{kurz:"Innere Ableitung vergessen",lang:"Bei der Kettenregel wird die äußere Ableitung noch mit der inneren Ableitung multipliziert."},
+  aussen:{kurz:"Äußere Funktion falsch abgeleitet",lang:"Die äußere Funktion wird abgeleitet, die innere Funktion bleibt dabei unverändert eingesetzt."},
+  uv:{kurz:"Produktregel als u′ · v′",lang:"Die Ableitung eines Produkts ist nicht das Produkt der Ableitungen. Es gilt (u · v)′ = u′ · v + u · v′."},
+  halb:{kurz:"Nur ein Summand der Produktregel",lang:"Die Produktregel hat zwei Summanden: u′ · v und u · v′."},
+  minus:{kurz:"Minus statt Plus in der Produktregel",lang:"In der Produktregel steht ein Plus: (u · v)′ = u′ · v + u · v′."},
+  vz:{kurz:"Vorzeichenfehler",lang:"Achte auf das Vorzeichen, zum Beispiel bei cos′(x) = −sin(x) oder bei negativen Exponenten."}
+};
+
+/* ---------- Bausteine für Lösungswege ---------- */
+/* Schritt: {t: Text, m: [TeX, TeX, ...]} (jede Formel eine Zeile, bricht auf dem Handy um) */
+const st=(t,...m)=>({t,m});
+const dd=(a,b)=>`\\left(${tx(a)}\\right)'=${tx(b)}`;
+function plusTerm(str){const n=parse(str);return isNeg(n)?"-"+texF(negP(n)):"+"+tex(n);}
+function prodSteps(u,up,v,vp,res,extra){
+  const s=[
+    st("Produktregel: f(x) = u(x) · v(x), also f′(x) = u′(x) · v(x) + u(x) · v′(x)."),
+    st("Faktoren festlegen und einzeln ableiten:",`u(x)=${tx(u)}`,`u'(x)=${tx(up)}`,`v(x)=${tx(v)}`,`v'(x)=${tx(vp)}`),
+    st("Einsetzen:",`f'(x)=${tx(`(${up})*(${v})`)}`,plusTerm(`(${u})*(${vp})`))
+  ];
+  if(extra) s.push(...extra);
+  const fin=`f'(x)=${tx(res)}`, last=s[s.length-1].m;
+  if(last[last.length-1]!==fin) s.push(st("Zusammenfassen:",fin));
+  return s;
+}
+function chainSteps(outerTex,outerD,inner,innerD,unsimpl,res,pre){
+  const s=[];
+  if(pre) s.push(...pre);
+  s.push(st("Kettenregel: f(x) = v(u(x)), also f′(x) = v′(u(x)) · u′(x). Äußere Ableitung mal innere Ableitung.",
+     `u(x)=${tx(inner)}`,`u'(x)=${tx(innerD)}`,`v(z)=${outerTex}`,`v'(z)=${outerD}`));
+  s.push(st("Einsetzen:",`f'(x)=${tx(unsimpl)}`));
+  if(res!==unsimpl) s.push(st("Vereinfachen:",`f'(x)=${tx(res)}`));
+  return s;
+}
+
+/* ---------- Aufgabenvorlagen ----------
+   lvl: Niveaustufe 1 bis 4, cls: benötigte Funktionsklassen, regel: Name für die Anzeige,
+   gen() liefert {f, d, steps, wrong:[[Term, Fehlerart], ...]} */
+const T=[];
+const add=(lvl,cls,regel,gen)=>T.push({lvl,cls,regel,gen});
+
+/* Stufe 1: Grundableitungen, Potenz-, Faktor- und Summenregel */
+add(1,["poly"],"Potenz-, Faktor- und Summenregel",()=>{
+  const n=pick([3,4,4,5]), m=ri(2,n-1);
+  const a=R()<.35?Q(sg()*ri(1,3),n):Q(nz(-5,5)), b=nz(-6,6), c=nz(-9,9), d=ri(-9,9);
+  const da=qm(a,n), db=b*m;
+  const f=S([[a,xp(n)],[b,xp(m)],[c,"x"],[d,""]]);
+  const res=S([[da,xp(n-1)],[db,xp(m-1)],[c,""]]);
+  const w=[[S([[da,xp(n)],[db,xp(m)],[c,""]]),"pot"],[S([[a,xp(n-1)],[b,xp(m-1)],[c,""]]),"fak"],[S([[da,xp(n-1)],[db,xp(m-1)]]),"linear"]];
+  if(d) w.push([S([[da,xp(n-1)],[db,xp(m-1)],[c,""],[d,""]]),"konst"]);
+  const parts=[dd(S([[a,xp(n)]]),S([[da,xp(n-1)]])),dd(S([[b,xp(m)]]),S([[db,xp(m-1)]])),dd(S([[c,"x"]]),S([[c,""]]))];
+  if(d) parts.push(dd(String(d),"0"));
+  return {f,d:res,wrong:w,steps:[
+    st("Summenregel: Jeden Summanden einzeln ableiten. Potenzregel (xⁿ)′ = n · xⁿ⁻¹, ein konstanter Faktor bleibt stehen, ein konstanter Summand fällt weg.",...parts),
+    st("Zusammensetzen:",`f'(x)=${tx(res)}`)]};
+});
+add(1,["rat"],"Potenzregel mit negativen und gebrochenen Exponenten",()=>{
+  const n=ri(1,3), a=nz(-4,4), b=nz(-3,3)*2+(R()<.4?sg():0)||2, c=ri(-5,5);
+  const f=S([[a,`/${xp(n)}`],[b,"sqrt(x)"],[c,"x"]]);
+  const res=S([[-a*n,`/x^${n+1}`],[Q(b,2),"/sqrt(x)"],[c,""]]);
+  const w=[[S([[-a*n,n===1?"":`/${xp(n-1)}`],[Q(b,2),"/sqrt(x)"],[c,""]]),"bruch"],
+           [S([[a*n,`/x^${n+1}`],[Q(b,2),"/sqrt(x)"],[c,""]]),"vz"],
+           [S([[-a*n,`/x^${n+1}`],[Q(b,2),"sqrt(x)"],[c,""]]),"wurzel"],
+           [S([[-a*n,`/x^${n+1}`],[b,"/sqrt(x)"],[c,""]]),"wurzel"]];
+  return {f,d:res,wrong:w,steps:[
+    st("Erst als Potenzen schreiben:",`${tx(S([[a,`/${xp(n)}`]]))}=${tx(S([[a,`x^(-${n})`]]))}`,`${tx(S([[b,"sqrt(x)"]]))}=${tx(S([[b,"x^(1/2)"]]))}`),
+    st("Mit der Potenzregel ableiten, der Exponent wird um 1 kleiner:",
+      `\\left(${tx(S([[a,`x^(-${n})`]]))}\\right)'=${tx(S([[-a*n,`x^(-${n+1})`]]))}=${tx(S([[-a*n,`/x^${n+1}`]]))}`,
+      `\\left(${tx(S([[b,"x^(1/2)"]]))}\\right)'=${tx(S([[Q(b,2),"x^(-1/2)"]]))}=${tx(S([[Q(b,2),"/sqrt(x)"]]))}`),
+    st("Zusammensetzen:",`f'(x)=${tx(res)}`)]};
+});
+add(1,["exp"],"Ableitung der e-Funktion, Summenregel",()=>{
+  const a=nz(-5,5), n=ri(2,4), b=nz(-4,4), c=nz(-9,9);
+  const f=S([[a,"e^x"],[b,xp(n)],[c,""]]);
+  const res=S([[a,"e^x"],[b*n,xp(n-1)]]);
+  return {f,d:res,wrong:[[S([[a,"x*e^(x-1)"],[b*n,xp(n-1)]]),"efkt"],[S([[a,"e^x"],[b*n,xp(n-1)],[c,""]]),"konst"],[S([[a,"e^x"],[b,xp(n-1)]]),"fak"],[S([[b*n,xp(n-1)]]),"efkt"]],
+    steps:[st("Summenregel: Jeden Summanden einzeln ableiten. Die e-Funktion ist ihre eigene Ableitung: (eˣ)′ = eˣ.",
+      dd(S([[a,"e^x"]]),S([[a,"e^x"]])),dd(S([[b,xp(n)]]),S([[b*n,xp(n-1)]])),dd(String(c),"0")),
+      st("Zusammensetzen:",`f'(x)=${tx(res)}`)]};
+});
+add(1,["trig"],"Ableitung von Sinus und Kosinus",()=>{
+  const a=nz(-5,5), b=nz(-5,5), n=ri(2,3), c=nz(-4,4);
+  const f=S([[a,"sin(x)"],[b,"cos(x)"],[c,xp(n)]]);
+  const res=S([[a,"cos(x)"],[-b,"sin(x)"],[c*n,xp(n-1)]]);
+  return {f,d:res,wrong:[[S([[a,"cos(x)"],[b,"sin(x)"],[c*n,xp(n-1)]]),"trig"],[S([[-a,"cos(x)"],[b,"sin(x)"],[c*n,xp(n-1)]]),"trig"],[S([[a,"cos(x)"],[-b,"sin(x)"],[c,xp(n-1)]]),"fak"]],
+    steps:[st("Summenregel: Jeden Summanden einzeln ableiten. Es gilt sin′(x) = cos(x) und cos′(x) = −sin(x).",
+      dd(S([[a,"sin(x)"]]),S([[a,"cos(x)"]])),dd(S([[b,"cos(x)"]]),S([[-b,"sin(x)"]])),dd(S([[c,xp(n)]]),S([[c*n,xp(n-1)]]))),
+      st("Zusammensetzen:",`f'(x)=${tx(res)}`)]};
+});
+add(1,["ln"],"Ableitung von ln(x)",()=>{
+  const a=nz(-5,5), b=nz(-4,4), c=nz(-9,9);
+  const f=S([[a,"ln(x)"],[b,"x^2"],[c,""]]);
+  const res=S([[a,"/x"],[2*b,"x"]]);
+  return {f,d:res,wrong:[[S([[a,""],[2*b,"x"]]),"ln"],[S([[a,"/x"],[2*b,"x"],[c,""]]),"konst"],[S([[a,"/x"],[b,"x"]]),"fak"],[S([[-a,"/x^2"],[2*b,"x"]]),"ln"]],
+    steps:[st("Summenregel: Jeden Summanden einzeln ableiten. Es gilt ln′(x) = 1/x.",
+      dd(S([[a,"ln(x)"]]),S([[a,"/x"]])),dd(S([[b,"x^2"]]),S([[2*b,"x"]])),dd(String(c),"0")),
+      st("Zusammensetzen:",`f'(x)=${tx(res)}`)]};
+});
+
+/* Stufe 2: eine Regel, Kettenregel mit linearer innerer Funktion oder Produktregel */
+add(2,["poly"],"Kettenregel",()=>{
+  const n=ri(2,5), a=pick([2,3,4,-2,-3]), b=nz(-5,5), c=pick([1,1,2,3,-1,-2]);
+  const u=lin(a,b), f=S([[c,`${P(u)}^${n}`]]);
+  const res=S([[c*n*a,n-1===1?P(u):`${P(u)}^${n-1}`]]);
+  const vn=n-1===1?P(u):`${P(u)}^${n-1}`;
+  return {f,d:res,wrong:[[S([[c*n,vn]]),"innen"],[S([[c*n*a,`${P(u)}^${n}`]]),"pot"],[S([[c*a,vn]]),"fak"]],
+    steps:chainSteps(tx(S([[c,`z^${n}`]])),tx(S([[c*n,xp(n-1).replace("x","z")]])),u,String(a),`${S([[c*n,vn]])}*(${a})`,res)};
+});
+add(2,["poly"],"Produktregel",()=>{
+  const a=nz(-3,3), b=nz(-5,5), c=nz(-3,3), d=nz(-6,6);
+  const u=lin(a,b), v=S([[c,"x^2"],[d,""]]);
+  const f=`${P(u)}*${P(v)}`;
+  const res=S([[3*a*c,"x^2"],[2*b*c,"x"],[a*d,""]]);
+  return {f,d:res,wrong:[[S([[2*a*c,"x"]]),"uv"],[S([[a*c,"x^2"],[a*d,""]]),"halb"],[S([[a*c-2*a*c,"x^2"],[-2*b*c,"x"],[a*d,""]]),"minus"],[S([[2*a*c,"x^2"],[2*b*c,"x"],[a*d,""]]),"pot"]],
+    steps:prodSteps(u,String(a),v,S([[2*c,"x"]]),res,[st("Ausmultiplizieren:",`f'(x)=${tx(S([[a*c,"x^2"],[a*d,""]]))}+${texF(parse(S([[2*a*c,"x^2"],[2*b*c,"x"]])))}`)])};
+});
+add(2,["exp"],"Kettenregel",()=>{
+  const k=pick([2,3,-1,-2,-3,Q(1,2),Q(-1,2)]), m=pick([0,0,ri(-3,3)]), c=pick([1,2,3,-1,-2,5]), d=pick([0,0,nz(-4,4)]);
+  const u=S([[k,"x"],[m,""]]), f=S([[c,`e^${P(u)}`],[d,""]]);
+  const ck=qm(c,k), res=S([[ck,`e^${P(u)}`]]);
+  const w=[[S([[c,`e^${P(u)}`]]),"innen"],[S([[c,`${P(u)}*e^${P(S([[k,"x"],[qa(m,-1),""]]))}`]]),"efkt"],[S([[ck,`x*e^${P(u)}`]]),"aussen"]];
+  if(d) w.push([S([[ck,`e^${P(u)}`],[d,""]]),"konst"]);
+  return {f,d:res,wrong:w,
+    steps:chainSteps(tx(S([[c,"e^z"]])),tx(S([[c,"e^z"]])),u,S([[k,""]]),`${S([[c,`e^${P(u)}`]])}*${P(S([[k,""]]))}`,res,
+      d?[st("Der konstante Summand fällt weg: "+`(${d})′ = 0.`)]:null)};
+});
+add(2,["poly","exp"],"Produktregel",()=>{
+  if(R()<.5){
+    const a=nz(-3,3), b=nz(-5,5), u=lin(a,b);
+    const res=`${P(S([[a,"x"],[a+b,""]]))}*e^x`;
+    return {f:`${P(u)}*e^x`,d:res,wrong:[[S([[a,"e^x"]]),"uv"],[`${P(u)}*e^x`,"halb"],[`${P(S([[a,"x"],[b-a,""]]))}*e^x`,"minus"],[`${P(S([[a,"x"],[a*b,""]]))}*e^x`,"fak"]].filter(z=>z[0]!==res),
+      steps:prodSteps(u,String(a),"e^x","e^x",res,[st("$e^{x}$ ausklammern:",`f'(x)=${tx(`(${a}+${P(u)})*e^x`)}`)])};
+  }
+  const n=ri(2,4), a=pick([1,1,2,-1,3]);
+  const u=S([[a,xp(n)]]), up=S([[a*n,xp(n-1)]]), res=`${P(S([[a,xp(n)],[a*n,xp(n-1)]]))}*e^x`;
+  return {f:`${u}*e^x`,d:res,wrong:[[S([[a*n,`${xp(n-1)}*e^x`]]),"uv"],[S([[a*n,`${xp(n-1)}*e^x`]]),"halb"],[`${P(S([[a,xp(n)],[-a*n,xp(n-1)]]))}*e^x`,"minus"],[`${P(S([[a,xp(n)],[a*n,xp(n)]]))}*e^x`,"pot"]],
+    steps:prodSteps(u,up,"e^x","e^x",res,[st("$e^{x}$ ausklammern:",`f'(x)=${tx(res)}`)])};
+});
+add(2,["trig"],"Kettenregel",()=>{
+  const isSin=R()<.5, a=pick([1,2,3,-1,-2,Q(1,2)]), b=pick([2,3,Q(1,2),"pi"]), c=pick([0,0,1,-1,2]), d=pick([0,0,nz(-3,3)]);
+  const bs=b==="pi"?"pi":S([[b,""]]);
+  const arg=c===0?(b==="pi"?"pi*x":S([[b,"x"]])):`${P(bs)}*${P(lin(1,-c))}`;
+  const fn=isSin?"sin":"cos", gn=isSin?"cos":"sin";
+  const f=S([[a,`${fn}(${arg})`],[d,""]]);
+  const ab=b==="pi"?null:qm(a,b);
+  const pre=x=>b==="pi"?S([[x,`pi*${gn}(${arg})`]]):S([[qm(x,b),`${gn}(${arg})`]]);
+  const s1=isSin?1:-1;
+  const res=pre(qm(a,s1));
+  const w=[[S([[qm(a,s1),`${gn}(${arg})`]]),"innen"],[pre(qm(a,-s1)),"vz"],[b==="pi"?S([[a,`pi*${fn}(${arg})`]]):S([[qm(a,b),`${fn}(${arg})`]]),"trig"]];
+  if(d) w.push([`${res}+${P(String(d))}`,"konst"]);
+  const outerTex=tx(S([[a,`${fn}(z)`]])), outerD=tx(S([[qm(a,s1),`${gn}(z)`]]));
+  return {f,d:res,wrong:w,steps:chainSteps(outerTex,outerD,arg,bs,`${S([[qm(a,s1),`${gn}(${arg})`]])}*${P(bs)}`,res,
+    d?[st(`Der konstante Summand fällt weg: (${d})′ = 0.`)]:null)};
+});
+add(2,["poly","trig"],"Produktregel",()=>{
+  if(R()<.5){
+    const n=ri(1,3), fn=pick(["sin","cos"]);
+    const u=xp(n), up=S([[n,xp(n-1)]]), v=`${fn}(x)`, vp=fn==="sin"?"cos(x)":"-sin(x)";
+    const res=fn==="sin"?S([[n,`${xp(n-1)}*sin(x)`.replace(/^\*/,"")],[1,`${xp(n)}*cos(x)`]]):S([[n,`${xp(n-1)}*cos(x)`.replace(/^\*/,"")],[-1,`${xp(n)}*sin(x)`]]);
+    const gfn=fn==="sin"?"cos":"sin";
+    const w=[[S([[fn==="sin"?n:-n,`${xp(n-1)}*${gfn}(x)`.replace(/^\*/,"")]]),"uv"],
+      [S([[n,`${xp(n-1)}*${fn}(x)`.replace(/^\*/,"")]]),"halb"],
+      [fn==="sin"?S([[n,`${xp(n-1)}*sin(x)`.replace(/^\*/,"")],[-1,`${xp(n)}*cos(x)`]]):S([[n,`${xp(n-1)}*cos(x)`.replace(/^\*/,"")],[1,`${xp(n)}*sin(x)`]]),fn==="sin"?"minus":"trig"]];
+    return {f:`${u}*${v}`,d:res,wrong:w,steps:prodSteps(u,up,v,vp,res)};
+  }
+  const a=nz(-3,3), b=nz(-4,4), u=lin(a,b);
+  const res=`${S([[a,"cos(x)"]])}-${P(u)}*sin(x)`;
+  return {f:`${P(u)}*cos(x)`,d:res,wrong:[[S([[-a,"sin(x)"]]),"uv"],[`${S([[a,"cos(x)"]])}+${P(u)}*sin(x)`,"trig"],[`-${P(u)}*sin(x)`,"halb"]],
+    steps:prodSteps(u,String(a),"cos(x)","-sin(x)",res)};
+});
+add(2,["trig"],"Produktregel",()=>{
+  const a=pick([1,2,3,-1]);
+  const f=S([[a,"sin(x)*cos(x)"]]), res=S([[a,"cos(x)^2"],[-a,"sin(x)^2"]]);
+  return {f,d:res,wrong:[[S([[-a,"cos(x)*sin(x)"]]),"uv"],[S([[a,"cos(x)^2"],[a,"sin(x)^2"]]),"trig"],[S([[a,"cos(x)^2"]]),"halb"]],
+    steps:prodSteps(S([[a,"sin(x)"]]),S([[a,"cos(x)"]]),"cos(x)","-sin(x)",res)};
+});
+add(2,["rat"],"Kettenregel",()=>{
+  if(R()<.5){
+    const a=pick([1,2,3,4]), b=ri(1,6), c=pick([1,2,3,-1,4]), u=lin(a,b);
+    const res=S([[Q(c*a,2),`/sqrt(${u})`]]);
+    return {f:S([[c,`sqrt(${u})`]]),d:res,wrong:[[S([[Q(c,2),`/sqrt(${u})`]]),"innen"],[S([[c*a,`/sqrt(${u})`]]),"wurzel"],[S([[Q(c*a,2),`sqrt(${u})`]]),"wurzel"]],
+      steps:chainSteps(tx(S([[c,"sqrt(z)"]])),tx(S([[Q(c,2),"/sqrt(z)"]])),u,String(a),`${S([[Q(c,2),`/sqrt(${u})`]])}*${P(String(a))}`,res)};
+  }
+  const a=pick([2,3,-2,-1,4]), b=nz(-5,5), c=pick([1,2,3,-1,-4]), u=lin(a,b);
+  const res=S([[-c*a,`/${P(u)}^2`]]);
+  return {f:S([[c,`/${P(u)}`]]),d:res,wrong:[[S([[-c,`/${P(u)}^2`]]),"innen"],[S([[c*a,`/${P(u)}^2`]]),"vz"],[S([[-c*a,`/${P(u)}`]]),"bruch"]],
+    steps:chainSteps(tx(S([[c,"/z"]])),tx(S([[-c,"/z^2"]])),u,String(a),`${S([[-c,`/${P(u)}^2`]])}*${P(String(a))}`,res,
+      [st("Schreibe den Bruch als Potenz: "+`1/z = z⁻¹, also (1/z)′ = −1/z².`)])};
+});
+add(2,["ln"],"Kettenregel",()=>{
+  const a=pick([2,3,4,5]), b=ri(1,6), c=pick([1,2,3,-1]), u=lin(a,b);
+  const res=S([[c*a,`/${P(u)}`]]);
+  return {f:S([[c,`ln(${u})`]]),d:res,wrong:[[S([[c,`/${P(u)}`]]),"innen"],[S([[c*a,"/x"]]),"aussen"],[S([[c,`/${a}`]]),"ln"]],
+    steps:chainSteps(tx(S([[c,"ln(z)"]])),tx(S([[c,"/z"]])),u,String(a),`${S([[c,`/${P(u)}`]])}*${a}`,res)};
+});
+add(2,["ln"],"Produktregel",()=>{
+  const n=ri(1,3);
+  const u=xp(n), up=S([[n,xp(n-1)]]);
+  const res=n===1?"ln(x)+1":S([[n,`${xp(n-1)}*ln(x)`],[1,xp(n-1)]]);
+  return {f:`${u}*ln(x)`,d:res,wrong:[[n===1?"1/x":S([[n,xp(n-2)||"/1"]]).replace("/1",""),"uv"],[n===1?"ln(x)":S([[n,`${xp(n-1)}*ln(x)`]]),"halb"],[n===1?"ln(x)+x":S([[n,`${xp(n-1)}*ln(x)`],[1,xp(n)]]),"ln"]],
+    steps:prodSteps(u,up,"ln(x)","1/x",res)};
+});
+
+/* Stufe 3: Produkt- und Kettenregel zusammen, innere Funktion auch nicht linear */
+add(3,["poly","exp"],"Produkt- und Kettenregel",()=>{
+  const a=nz(-3,3), b=nz(-4,4), k=pick([2,3,-1,-2,-3]), u=lin(a,b);
+  const res=`${P(S([[a*k,"x"],[a+b*k,""]]))}*e^${P(S([[k,"x"]]))}`, E=`e^${P(S([[k,"x"]]))}`;
+  return {f:`${P(u)}*${E}`,d:res,wrong:[[S([[a*k,E]]),"uv"],[`${P(S([[a,"x"],[a+b,""]]))}*${E}`,"innen"],[`${P(S([[a*k,"x"],[b*k-a,""]]))}*${E}`,"minus"],[`${P(S([[a*k,"x"],[b*k,""]]))}*${E}`,"halb"]],
+    steps:prodSteps(u,String(a),E,S([[k,E]]),res,[st(`${imP(E)} ausklammern:`,`f'(x)=${tx(`(${a}+${P(u)}*${P(String(k))})*${E}`)}`)])};
+});
+add(3,["poly","exp"],"Produkt- und Kettenregel",()=>{
+  const a=nz(-2,2), b=ri(-3,3), c=nz(-4,4), k=pick([-1,2,-2]);
+  const u=S([[a,"x^2"],[b,"x"],[c,""]]), up=S([[2*a,"x"],[b,""]]), E=`e^${P(S([[k,"x"]]))}`;
+  const res=`${P(S([[a*k,"x^2"],[2*a+b*k,"x"],[b+c*k,""]]))}*${E}`;
+  return {f:`${P(u)}*${E}`,d:res,wrong:[[`${P(S([[2*a*k,"x"],[b*k,""]]))}*${E}`,"uv"],[`${P(S([[a,"x^2"],[2*a+b,"x"],[b+c,""]]))}*${E}`,"innen"],[`${P(up)}*${E}`,"halb"]],
+    steps:prodSteps(u,up,E,S([[k,E]]),res,[st(`${imP(E)} ausklammern:`,`f'(x)=${tx(`(${up}+${P(u)}*${P(String(k))})*${E}`)}`)])};
+});
+add(3,["exp"],"Kettenregel",()=>{
+  const a=nz(-2,2), b=ri(-3,3), c=pick([1,1,2,-1,3]);
+  const u=S([[a,"x^2"],[b,"x"]]), up=S([[2*a,"x"],[b,""]]), E=`e^${P(u)}`;
+  const res=`${S([[c,P(up)]])}*${E}`;
+  return {f:S([[c,E]]),d:res,wrong:[[S([[c,E]]),"innen"],[`${S([[c,P(up)]])}*e^${P(up)}`,"aussen"],[`${S([[c,P(u)]])}*e^${P(S([[a,"x^2"],[b,"x"],[-1,""]]))}`,"efkt"]],
+    steps:chainSteps(tx(S([[c,"e^z"]])),tx(S([[c,"e^z"]])),u,up,`${S([[c,E]])}*${P(up)}`,res)};
+});
+add(3,["poly"],"Kettenregel",()=>{
+  const n=ri(2,5), c=nz(-5,5), u=S([[1,"x^2"],[c,""]]), k=pick([1,1,2,-1]);
+  const vn=n-1===1?P(u):`${P(u)}^${n-1}`;
+  const res=S([[2*n*k,`x*${vn}`]]);
+  return {f:S([[k,`${P(u)}^${n}`]]),d:res,wrong:[[S([[n*k,vn]]),"innen"],[S([[2*n*k,`x*${P(u)}^${n}`]]),"pot"],[S([[2*k,`x*${vn}`]]),"fak"]],
+    steps:chainSteps(tx(S([[k,`z^${n}`]])),tx(S([[k*n,xp(n-1).replace("x","z")]])),u,"2x",`${S([[k*n,vn]])}*2x`,res)};
+});
+add(3,["poly"],"Produkt- und Kettenregel",()=>{
+  const n=ri(2,4), a=pick([2,3,-2,-1]), b=nz(-4,4), u=lin(a,b);
+  const vn=n-1===1?P(u):`${P(u)}^${n-1}`;
+  const res=`${vn}*${P(S([[a*(n+1),"x"],[b,""]]))}`;
+  return {f:`x*${P(u)}^${n}`,d:res,wrong:[[`${P(u)}^${n}+${S([[n,`x*${vn}`]])}`,"innen"],[S([[n*a,vn]]),"uv"],[S([[n*a,`x*${vn}`]]),"halb"]],
+    steps:prodSteps("x","1",`${P(u)}^${n}`,S([[n*a,vn]]),res,[st(`${imP(vn)} ausklammern:`,`f'(x)=${tx(`${vn}*(${P(u)}+${n*a}x)`)}`)])};
+});
+add(3,["poly","trig"],"Produkt- und Kettenregel",()=>{
+  const n=ri(1,3), b=pick([2,3,-2,4]), fn=pick(["sin","cos"]), gn=fn==="sin"?"cos":"sin", sgn=fn==="sin"?1:-1;
+  const v=`${fn}(${b}x)`, vp=S([[sgn*b,`${gn}(${b}x)`]]), up=S([[n,xp(n-1)]]);
+  const t1=n===1?v:S([[n,`${xp(n-1)}*${v}`]]);
+  const res=`${t1}+${P(S([[sgn*b,`${xp(n)}*${gn}(${b}x)`]]))}`;
+  return {f:`${xp(n)}*${v}`,d:res,wrong:[[`${t1}+${P(S([[sgn,`${xp(n)}*${gn}(${b}x)`]]))}`,"innen"],[S([[n*sgn*b,(n===1?"":xp(n-1)+"*")+`${gn}(${b}x)`]]),"uv"],[`${t1}-${P(S([[sgn*b,`${xp(n)}*${gn}(${b}x)`]]))}`,"vz"]],
+    steps:prodSteps(xp(n),up,v,vp,res)};
+});
+add(3,["exp","trig"],"Produkt- und Kettenregel",()=>{
+  const k=pick([2,-1,-2,3]), fn=pick(["sin","cos"]), gn=fn==="sin"?"cos":"sin", sgn=fn==="sin"?1:-1;
+  const E=`e^${P(S([[k,"x"]]))}`;
+  const res=`${E}*${P(S([[k,`${fn}(x)`],[sgn,`${gn}(x)`]]))}`;
+  return {f:`${E}*${fn}(x)`,d:res,wrong:[[`${E}*${P(S([[1,`${fn}(x)`],[sgn,`${gn}(x)`]]))}`,"innen"],[S([[k*sgn,`${E}*${gn}(x)`]]),"uv"],[`${E}*${P(S([[k,`${fn}(x)`],[-sgn,`${gn}(x)`]]))}`,"trig"]],
+    steps:prodSteps(E,S([[k,E]]),`${fn}(x)`,S([[sgn,`${gn}(x)`]]),res,[st(`${imP(E)} ausklammern:`,`f'(x)=${tx(res)}`)])};
+});
+add(3,["poly","trig"],"Kettenregel",()=>{
+  const b=pick([1,2,3,-1]), fn=pick(["sin","cos"]), gn=fn==="sin"?"cos":"sin", sgn=fn==="sin"?1:-1;
+  const u=S([[b,"x^2"]]), arg=u;
+  const res=S([[2*b*sgn,`x*${gn}(${arg})`]]);
+  return {f:`${fn}(${arg})`,d:res,wrong:[[S([[sgn,`${gn}(${arg})`]]),"innen"],[S([[2*b*sgn,`x*${gn}(${2*b}x)`]]),"aussen"],[S([[-2*b*sgn,`x*${gn}(${arg})`]]),"vz"]],
+    steps:chainSteps(`\\${fn}(z)`,tx(S([[sgn,`${gn}(z)`]])),u,S([[2*b,"x"]]),`${S([[sgn,`${gn}(${arg})`]])}*${P(S([[2*b,"x"]]))}`,res)};
+});
+add(3,["rat"],"Kettenregel",()=>{
+  const c=ri(1,9);
+  const u=S([[1,"x^2"],[c,""]]);
+  return {f:`sqrt(${u})`,d:`x/sqrt(${u})`,wrong:[[`1/(2*sqrt(${u}))`,"innen"],[`2x/sqrt(${u})`,"wurzel"],[`x/sqrt(2x)`,"aussen"]],
+    steps:chainSteps("\\sqrt{z}","\\frac{1}{2\\sqrt{z}}",u,"2x",`1/(2*sqrt(${u}))*2x`,`x/sqrt(${u})`)};
+});
+add(3,["rat"],"Kettenregel",()=>{
+  const n=ri(2,3), a=pick([2,3,-2,-1]), b=nz(-5,5), c=pick([1,2,-1,3]), u=lin(a,b);
+  const res=S([[-c*n*a,`/${P(u)}^${n+1}`]]);
+  return {f:S([[c,`/${P(u)}^${n}`]]),d:res,wrong:[[S([[-c*n,`/${P(u)}^${n+1}`]]),"innen"],[S([[-c*n*a,n-1===1?`/${P(u)}`:`/${P(u)}^${n-1}`]]),"bruch"],[S([[c*n*a,`/${P(u)}^${n+1}`]]),"vz"]],
+    steps:chainSteps(tx(S([[c,`/z^${n}`]])),tx(S([[-c*n,`/z^${n+1}`]])),u,String(a),`${S([[-c*n,`/${P(u)}^${n+1}`]])}*${P(String(a))}`,res,
+      [st(`Schreibe als Potenz: 1/zⁿ = z⁻ⁿ, also (1/zⁿ)′ = −n · z⁻ⁿ⁻¹ = −n/zⁿ⁺¹.`)])};
+});
+add(3,["poly","rat"],"Produkt- und Kettenregel",()=>{
+  const a=pick([1,2,3,4]), b=ri(1,6), u=lin(a,b), W=`sqrt(${u})`;
+  const res2=`${W}+${a}x/(2*${W})`;
+  return {f:`x*${W}`,d:res2,wrong:[[`${W}+x/(2*${W})`,"innen"],[`${a}/(2*${W})`,"uv"],[W,"halb"],[`${W}+${a}x*${W}/2`,"wurzel"]],
+    steps:prodSteps("x","1",W,`${a}/(2*${W})`,res2)};
+});
+add(3,["ln"],"Kettenregel",()=>{
+  const c=ri(1,9), u=S([[1,"x^2"],[c,""]]);
+  return {f:`ln(${u})`,d:`2x/${P(u)}`,wrong:[[`1/${P(u)}`,"innen"],[`1/(2x)`,"aussen"],[`2x*ln(${u})`,"ln"]],
+    steps:chainSteps("\\ln(z)","\\frac{1}{z}",u,"2x",`1/${P(u)}*2x`,`2x/${P(u)}`)};
+});
+add(3,["ln"],"Kettenregel",()=>{
+  const c=pick([1,2,3,-1]);
+  return {f:S([[c,"ln(x)^2"]]),d:S([[2*c,"ln(x)/x"]]),wrong:[[S([[2*c,"ln(x)"]]),"innen"],[S([[2*c,"/x"]]),"aussen"],[S([[c,"/x^2"]]),"ln"]],
+    steps:chainSteps(tx(S([[c,"z^2"]])),tx(S([[2*c,"z"]])),"ln(x)","1/x",`${S([[2*c,"ln(x)"]])}*1/x`,S([[2*c,"ln(x)/x"]]))};
+});
+
+/* Stufe 4: mehrere Regeln verschachtelt, Ergebnis geschickt zusammenfassen */
+add(4,["poly","exp"],"Produkt- und Kettenregel, zweimal",()=>{
+  const n=ri(2,3), a=pick([1,2,-1]), b=nz(-3,3), k=pick([-1,2,-2]), u=lin(a,b), E=`e^${P(S([[k,"x"]]))}`;
+  const vn=n-1===1?P(u):`${P(u)}^${n-1}`;
+  const res=`${vn}*${P(S([[k*a,"x"],[n*a+k*b,""]]))}*${E}`;
+  return {f:`${P(u)}^${n}*${E}`,d:res,wrong:[[`${vn}*${P(S([[k*a,"x"],[n+k*b,""]]))}*${E}`,"innen"],[`${vn}*${P(S([[a,"x"],[n*a+b,""]]))}*${E}`,"innen"],[S([[n*a*k,`${vn}*${E}`]]),"uv"]].filter(z=>a!==1||z[1]!=="innen"||z[0].indexOf(`${n+k*b}`)<0),
+    steps:prodSteps(`${P(u)}^${n}`,S([[n*a,vn]]),E,S([[k,E]]),res,[st(`${imP(vn)} und ${imP(E)} ausklammern:`,`f'(x)=${tx(`${vn}*(${n*a}+${P(String(k))}*${P(u)})*${E}`)}`)])};
+});
+add(4,["poly","exp"],"Produkt- und Kettenregel",()=>{
+  const n=ri(1,3), a=pick([-1,-1,Q(-1,2),1]), E=`e^${P(S([[a,"x^2"]]))}`;
+  const res=`${P(S([[n,xp(n-1)],[qm(a,2),xp(n+1)]]))}*${E}`;
+  return {f:`${xp(n)}*${E}`,d:res,wrong:[[`${P(S([[n,xp(n-1)],[1,xp(n)]]))}*${E}`,"innen"],[S([[qm(a,2*n),`${xp(n)}*${E}`]]),"uv"],[S([[n,(n===1?"":xp(n-1)+"*")+E]]),"halb"]],
+    steps:prodSteps(xp(n),S([[n,xp(n-1)]]),E,S([[qm(a,2),`x*${E}`]]),res,[st(`${imP(E)} ausklammern:`,`f'(x)=${tx(res)}`)])};
+});
+add(4,["poly"],"Produkt- und Kettenregel",()=>{
+  const n=ri(2,4), c=nz(-4,4), u=S([[1,"x^2"],[c,""]]);
+  const vn=n-1===1?P(u):`${P(u)}^${n-1}`;
+  const res=`${vn}*${P(S([[2*n+1,"x^2"],[c,""]]))}`;
+  return {f:`x*${P(u)}^${n}`,d:res,wrong:[[`${P(u)}^${n}+${S([[n,`x*${vn}`]])}`,"innen"],[S([[2*n,`x*${vn}`]]),"uv"],[`${P(u)}^${n}`,"halb"]],
+    steps:prodSteps("x","1",`${P(u)}^${n}`,S([[2*n,`x*${vn}`]]),res,[st(`${imP(vn)} ausklammern:`,`f'(x)=${tx(`${vn}*(${P(u)}+${2*n}x^2)`)}`)])};
+});
+add(4,["poly"],"Produkt- und Kettenregel",()=>{
+  const n=ri(2,3), a=pick([1,2,-1,3]), b=nz(-3,3), u=lin(a,b);
+  const vn=n-1===1?P(u):`${P(u)}^${n-1}`;
+  const res=`x*${vn}*${P(S([[(n+2)*a,"x"],[2*b,""]]))}`;
+  return {f:`x^2*${P(u)}^${n}`,d:res,wrong:[[`${P(S([[2,"x"]]))}*${P(u)}^${n}+${S([[n,`x^2*${vn}`]])}`,"innen"],[S([[2*n*a,`x*${vn}`]]),"uv"],[S([[n*a,`x^2*${vn}`]]),"halb"]].filter(z=>!(a===1&&z[1]==="innen")),
+    steps:prodSteps("x^2","2x",`${P(u)}^${n}`,S([[n*a,vn]]),res,[st(`$x$ und ${imP(vn)} ausklammern:`,`f'(x)=${tx(`x*${vn}*(2*${P(u)}+${n*a}x)`)}`)])};
+});
+add(4,["trig"],"Kettenregel, zweimal",()=>{
+  const b=pick([1,2,3,-2]), fn=pick(["sin","cos"]), gn=fn==="sin"?"cos":"sin", sgn=fn==="sin"?1:-1, B=b===1?"x":`${b}x`;
+  const res=S([[2*b*sgn,`${fn}(${B})*${gn}(${B})`]]);
+  return {f:`${fn}(${B})^2`,d:res,wrong:[[S([[2*sgn,`${fn}(${B})*${gn}(${B})`]]),"innen"],[S([[2*b,`${fn}(${B})`]]),"aussen"],[S([[-2*b*sgn,`${fn}(${B})*${gn}(${B})`]]),"vz"]].filter(z=>!(b===1&&z[1]==="innen")),
+    steps:chainSteps("z^{2}","2z",`${fn}(${B})`,S([[b*sgn,`${gn}(${B})`]]),`2*${fn}(${B})*${P(S([[b*sgn,`${gn}(${B})`]]))}`,res,
+      [st(`Schreibweise: $${tex({t:"^",a:{t:"f",f:fn,a:parse(B)},b:N(2)})}$ bedeutet $\\left(${tx(`${fn}(${B})`)}\\right)^{2}$. Äußere Funktion ist das Quadrieren, innere Funktion ist $${tx(`${fn}(${B})`)}$.`+(b!==1?" Für deren Ableitung brauchst du noch einmal die Kettenregel.":""))])};
+});
+add(4,["exp","trig"],"Kettenregel",()=>{
+  const fn=pick(["sin","cos"]), gn=fn==="sin"?"cos":"sin", sgn=fn==="sin"?1:-1, E=`e^(${fn}(x))`;
+  return {f:E,d:S([[sgn,`${gn}(x)*${E}`]]),wrong:[[E,"innen"],[`e^(${gn}(x))`,"aussen"],[`${fn}(x)*e^(${fn}(x)-1)`,"efkt"],[S([[-sgn,`${gn}(x)*${E}`]]),"trig"]],
+    steps:chainSteps("e^{z}","e^{z}",`${fn}(x)`,S([[sgn,`${gn}(x)`]]),`${E}*${P(S([[sgn,`${gn}(x)`]]))}`,S([[sgn,`${gn}(x)*${E}`]]))};
+});
+add(4,["exp","trig"],"Produkt- und Kettenregel, zweimal",()=>{
+  const k=pick([-1,-2,2]), b=pick([2,3]), E=`e^${P(S([[k,"x"]]))}`;
+  const res=`${E}*${P(S([[k,`cos(${b}x)`],[-b,`sin(${b}x)`]]))}`;
+  return {f:`${E}*cos(${b}x)`,d:res,wrong:[[`${E}*${P(S([[k,`cos(${b}x)`],[-1,`sin(${b}x)`]]))}`,"innen"],[`${E}*${P(S([[1,`cos(${b}x)`],[-b,`sin(${b}x)`]]))}`,"innen"],[S([[-k*b,`${E}*sin(${b}x)`]]),"uv"],[`${E}*${P(S([[k,`cos(${b}x)`],[b,`sin(${b}x)`]]))}`,"vz"]],
+    steps:prodSteps(E,S([[k,E]]),`cos(${b}x)`,S([[-b,`sin(${b}x)`]]),res,[st(`${imP(E)} ausklammern:`,`f'(x)=${tx(res)}`)])};
+});
+add(4,["rat"],"Kettenregel",()=>{
+  const n=ri(1,2), c=ri(1,6), u=S([[1,"x^2"],[c,""]]), k=pick([1,2,3,-1]);
+  const res=S([[-2*n*k,`x/${P(u)}^${n+1}`]]);
+  return {f:S([[k,`/${P(u)}${n>1?"^"+n:""}`]]),d:res,wrong:[[S([[-n*k,`/${P(u)}^${n+1}`]]),"innen"],[S([[2*n*k,`x/${P(u)}^${n+1}`]]),"vz"],[S([[-2*n*k,n===1?`x/${P(u)}`:`x/${P(u)}^${n-1}`]]),"bruch"]],
+    steps:chainSteps(tx(S([[k,`/z^${n}`]])),tx(S([[-n*k,`/z^${n+1}`]])),u,"2x",`${S([[-n*k,`/${P(u)}^${n+1}`]])}*2x`,res,
+      [st("Schreibe als Potenz: "+(n===1?"1/z = z⁻¹":"1/z² = z⁻²")+". Die Quotientenregel brauchst du nicht.")])};
+});
+add(4,["exp","ln"],"Kettenregel",()=>{
+  const c=ri(1,5), u=`e^x+${c}`;
+  return {f:`ln(${u})`,d:`e^x/(${u})`,wrong:[[`1/(${u})`,"innen"],[`1/e^x`,"aussen"],[`e^x*ln(${u})`,"ln"]],
+    steps:chainSteps("\\ln(z)","\\frac{1}{z}",u,"e^x",`1/(${u})*e^x`,`e^x/(${u})`)};
+});
+add(4,["ln"],"Produkt- und Kettenregel",()=>{
+  return {f:"ln(x)*1/x",d:"(1-ln(x))/x^2",wrong:[[`1/x*(-1/x^2)`,"uv"],[`ln(x)*(-1/x^2)`,"halb"],[`(1+ln(x))/x^2`,"vz"]],
+    steps:[st("Ohne Quotientenregel: Schreibe f als Produkt ln(x) · x⁻¹."),...prodSteps("ln(x)","1/x","x^(-1)","-x^(-2)","(1-ln(x))/x^2",[st("Vereinfachen:",`f'(x)=${tx("1/x^2-ln(x)/x^2")}`)])]};
+});
+add(4,["poly","ln"],"Produkt- und Kettenregel",()=>{
+  const a=pick([2,3,5]), n=2;
+  return {f:`x^2*ln(${a}x)`,d:`2x*ln(${a}x)+x`,wrong:[[`2x*ln(${a}x)+${a}x`,"aussen"],[`2/${a}`,"uv"],[`2x*ln(${a}x)`,"halb"]],
+    steps:prodSteps("x^2","2x",`ln(${a}x)`,"1/x",`2x*ln(${a}x)+x`,[st(`Hinweis zu v′: Mit der Kettenregel ist (ln(${a}x))′ = 1/(${a}x) · ${a} = 1/x.`)])};
+});
+
+/* ---------- Aufgabe erzeugen ---------- */
+const CLS_ALL=["poly","exp","trig","rat","ln"];
+function pool(lvl,cls){return T.filter(t=>t.lvl===lvl&&t.cls.every(c=>cls.includes(c)));}
+function makeTask(lvl,cls,avoid){
+  const P0=pool(lvl,cls); if(!P0.length) return null;
+  for(let tries=0;tries<80;tries++){
+    const tpl=pick(P0);
+    if(avoid&&P0.length>1&&tpl===avoid&&tries<20) continue;
+    let g; try{g=tpl.gen();}catch(e){continue;}
+    let F,D; try{F=parse(g.f);D=parse(g.d);}catch(e){continue;}
+    if(same(D,N(0))===true) continue;
+    const ws=[];
+    for(const [s,k] of shuffle(g.wrong.slice())){
+      let W; try{W=parse(s);}catch(e){continue;}
+      if(same(W,D)!==false) continue;
+      if(ws.some(o=>same(o.ast,W)!==false)) continue;
+      ws.push({s,k,ast:W,tex:tex(W)});
+    }
+    if(ws.length<3) continue;
+    return {tpl,regel:tpl.regel,lvl,f:g.f,F,D,texF:tex(F),texD:tex(D),steps:g.steps,wrong:ws};
+  }
+  return null;
+}
+/* Eingabe prüfen: {ok, err, k (erkannte Fehlerart)} */
+function check(task,input){
+  let A; try{A=parse(input);}catch(e){return {err:e.message};}
+  if(!/x/.test(normInput(input))&&same(task.D,A)!==true) {/* Konstante eingegeben */}
+  const r=same(A,task.D);
+  if(r===true) return {ok:true,ast:A};
+  if(r===null) return {err:"An den Prüfstellen ist dein Term nicht definiert. Prüfe Wurzeln, ln und Nenner."};
+  const hit=task.wrong.find(w=>same(A,w.ast)===true);
+  return {ok:false,ast:A,k:hit?hit.k:null};
+}
+/* CORE END */
+
+/* ---------- Oberfläche ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function M(el,src,display){
+  if(!window.katex){el.textContent=src;return;}
+  try{katex.render(src,el,{throwOnError:false,displayMode:!!display,output:"mathml"});}catch(e){el.textContent=src;}
+}
+function mathSpan(src){const s=document.createElement("span");M(s,src);return s;}
+/* Text mit $…$ für Formeln */
+function richText(el,txt){
+  el.textContent="";
+  txt.split("$").forEach((part,i)=>{
+    if(i%2) el.appendChild(mathSpan(part)); else if(part) el.appendChild(document.createTextNode(part));
+  });
+}
+
+/* Hell/Dunkel */
+(function(){
+  try{localStorage.removeItem("st-scale");}catch(e){}
+  const btn=$("themeBtn"); let dark=false; try{const saved=localStorage.getItem("st-theme");dark=saved?saved==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;}catch(e){}
+  function th(){document.documentElement.dataset.theme=dark?"dark":"light";btn.textContent=dark?"Heller Modus":"Dunkler Modus";btn.setAttribute("aria-pressed",dark?"true":"false");}
+  btn.onclick=()=>{dark=!dark;th();try{localStorage.setItem("st-theme",dark?"dark":"light");}catch(e){}};
+  th();
+})();
+
+const LVLNAME={1:"Grundregeln",2:"Eine Regel",3:"Beide Regeln",4:"Profi"};
+const CLSNAME={poly:"ganzrational",exp:"e-Funktion",trig:"sin/cos",rat:"Bruch/Wurzel",ln:"ln"};
+const MODEINFO={mc:"Vier Terme, einer davon ist richtig. Die falschen enthalten typische Fehler.",input:"Du tippst f′(x) selbst ein. Jede gleichwertige Form zählt als richtig.",paper:"Du rechnest im Heft und vergleichst selbst. Gut für das Activeboard."};
+const CFG={lvl:1,mode:"mc",rounds:10,cls:["poly","exp"]};
+let G=null;
+
+function seg(id,key,conv){
+  $(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    $(id).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+    CFG[key]=conv(b.dataset.v); updSettings(); newGame(true);
+  });
+}
+seg("segMode","mode",v=>v);
+seg("segRounds","rounds",v=>+v);
+$("levels").querySelectorAll(".lvl").forEach(b=>b.onclick=()=>{
+  $("levels").querySelectorAll(".lvl").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  CFG.lvl=+b.dataset.v; updSettings(); newGame(true);
+});
+document.querySelectorAll("[data-cls]").forEach(c=>c.onchange=()=>{
+  const on=[...document.querySelectorAll("[data-cls]")].filter(x=>x.checked).map(x=>x.dataset.cls);
+  if(!on.length){c.checked=true;$("clsNote").textContent="Mindestens eine Funktionsklasse muss eingeschaltet sein.";return;}
+  CFG.cls=on; updSettings(); newGame(true);
+});
+$("newGame").onclick=()=>{newGame();$("game").scrollIntoView({behavior:"smooth",block:"start"});};
+
+function updSettings(){
+  $("modeInfo").textContent=MODEINFO[CFG.mode];
+  const n=pool(CFG.lvl,CFG.cls).length;
+  $("clsNote").textContent=n?"":"Für diese Stufe gibt es mit dieser Auswahl keine Aufgaben. Schalte eine weitere Funktionsklasse ein.";
+  if(n&&n<2) $("clsNote").textContent="Mit dieser Auswahl gibt es auf dieser Stufe nur einen Aufgabentyp. Weitere Funktionsklassen bringen mehr Abwechslung.";
+  $("setSummary").textContent=`Stufe ${CFG.lvl} · ${CFG.cls.map(c=>CLSNAME[c]).join(", ")} · ${{mc:"Auswählen",input:"Eintippen",paper:"Auf Papier"}[CFG.mode]}`;
+}
+
+function newGame(quiet){
+  G={n:0,right:0,wrong:0,hinted:0,streak:0,best:0,errs:{},over:false,task:null,lastTpl:null};
+  $("summary").hidden=true; $("game").hidden=false;
+  nextTask();
+}
+function board(){
+  if(!G) return;
+  const tot=CFG.rounds?`${G.n} / ${CFG.rounds}`:String(G.n);
+  $("board").innerHTML=`<div class="stat"><div class="k">Aufgabe</div><div class="v">${tot}</div></div>
+    <div class="stat"><div class="k">Richtig</div><div class="v">${G.right}</div></div>
+    <div class="stat"><div class="k">Falsch</div><div class="v">${G.wrong}</div></div>
+    <div class="stat streak"><div class="k">Serie</div><div class="v">${G.streak}</div></div>`;
+}
+
+function nextTask(){
+  const t=makeTask(CFG.lvl,CFG.cls,G.lastTpl);
+  if(!t){ $("game").hidden=true; board(); $("settings").open=true; return; }
+  G.task=t; G.lastTpl=t.tpl; G.n++; G.answered=false; G.hint=false; G.shown=0;
+  $("lvlTag").textContent=`Stufe ${CFG.lvl}`;
+  $("roundInfo").textContent=` Aufgabe ${G.n}${CFG.rounds?" von "+CFG.rounds:""}`;
+  setRule(CFG.lvl<=2);
+  const fx=$("fx"); fx.innerHTML=""; fx.appendChild(mathSpan(`f(x)=${t.texF}`));
+  $("feedback").hidden=true; $("steps").hidden=true; $("nextBtn").hidden=true;
+  $("hintBtn").hidden=CFG.mode==="paper"; $("hintBtn").disabled=false;
+  $("endBtn").hidden=!!CFG.rounds||G.n<2;
+  $("areaMc").hidden=CFG.mode!=="mc"; $("areaIn").hidden=CFG.mode!=="input"; $("areaPaper").hidden=CFG.mode!=="paper";
+  $("askLine").textContent=CFG.mode==="mc"?"Welcher Term ist f′(x)?":"Bestimme f′(x).";
+  buildSteps();
+  if(CFG.mode==="mc") buildOpts();
+  if(CFG.mode==="input"){ $("inp").value=""; $("inp").disabled=false; $("checkBtn").disabled=false; buildKeys(); preview(); }
+  if(CFG.mode==="paper"){ $("paperAct").innerHTML=`<button type="button" class="btn primary big" id="revealBtn">Lösung aufdecken</button>`; $("revealBtn").onclick=reveal; }
+  $("keyhint").innerHTML=CFG.mode==="mc"?"Tasten <kbd>1</kbd> bis <kbd>4</kbd> wählen, <kbd>Enter</kbd> geht weiter.":CFG.mode==="input"?"<kbd>Enter</kbd> prüft die Eingabe.":"";
+  board();
+}
+function setRule(show){
+  const r=$("rule");
+  r.innerHTML=show?`Regel: <b>${esc(G.task.regel)}</b>`:"";
+}
+
+/* Auswahl */
+function buildOpts(){
+  const t=G.task, ws=t.wrong.slice(0,3);
+  const opts=shuffle([{tex:t.texD,ok:true}].concat(ws.map(w=>({tex:w.tex,ok:false,k:w.k}))));
+  G.opts=opts;
+  const box=$("areaMc"); box.innerHTML="";
+  opts.forEach((o,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="opt";
+    b.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span class="term"><span class="m"></span><span class="why"></span></span>`;
+    M(b.querySelector(".m"),o.tex);
+    b.setAttribute("aria-label",`Antwort ${"ABCD"[i]}`);
+    b.onclick=()=>answerMc(i);
+    box.appendChild(b);
+  });
+}
+function answerMc(i){
+  if(G.answered) return;
+  const o=G.opts[i];
+  const btns=$("areaMc").querySelectorAll(".opt");
+  G.opts.forEach((x,j)=>{
+    const b=btns[j]; b.disabled=true;
+    if(x.ok){b.classList.add("right");b.querySelector(".why").textContent="richtig";}
+    else{ if(j===i) b.classList.add("wrong"); else b.classList.add("dim"); b.querySelector(".why").textContent=ERR[x.k].kurz; }
+  });
+  finish(o.ok,o.ok?null:o.k);
+}
+
+/* Eingabe */
+const KEYS=[["x","x"],["x²","^2"],["^","^"],["(","("],[")",")"],["·","*"],["/","/"],["eˣ","e^("],["sin","sin("],["cos","cos("],["√","sqrt("],["ln","ln("],["⌫","BACK"]];
+function buildKeys(){
+  const k=$("keys"); k.innerHTML="";
+  KEYS.forEach(([l,v])=>{
+    if((v==="sin("||v==="cos(")&&!CFG.cls.includes("trig"))return;
+    if(v==="ln("&&!CFG.cls.includes("ln"))return;
+    if(v==="sqrt("&&!CFG.cls.includes("rat"))return;
+    if(v==="e^("&&!CFG.cls.includes("exp"))return;
+    const b=document.createElement("button"); b.type="button"; b.className="btn"; b.textContent=l;
+    b.setAttribute("aria-label",v==="BACK"?"Zeichen löschen":"Einfügen: "+l);
+    b.onclick=()=>{
+      const inp=$("inp"); if(inp.disabled)return;
+      const s=inp.selectionStart??inp.value.length, e=inp.selectionEnd??inp.value.length;
+      if(v==="BACK"){ if(s===e&&s>0){inp.value=inp.value.slice(0,s-1)+inp.value.slice(e);inp.setSelectionRange(s-1,s-1);} else {inp.value=inp.value.slice(0,s)+inp.value.slice(e);inp.setSelectionRange(s,s);} }
+      else { inp.value=inp.value.slice(0,s)+v+inp.value.slice(e); inp.setSelectionRange(s+v.length,s+v.length); }
+      if(!matchMedia("(pointer:coarse)").matches) inp.focus();
+      preview();
+    };
+    k.appendChild(b);
+  });
+}
+function preview(){
+  const p=$("preview"), v=$("inp").value.trim();
+  p.innerHTML=`<span class="lab">Vorschau:</span>`;
+  if(!v){p.insertAdjacentHTML("beforeend",`<span class="small">Hier siehst du, wie dein Term gelesen wird.</span>`);return;}
+  try{p.appendChild(mathSpan(`f'(x)=${tex(parse(v))}`));}
+  catch(e){p.insertAdjacentHTML("beforeend",`<span class="err">${esc(e.message)}</span>`);}
+}
+$("inp").addEventListener("input",preview);
+$("inp").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();e.stopPropagation();checkInput();}});
+$("checkBtn").onclick=checkInput;
+function checkInput(){
+  if(G.answered) return;
+  const r=check(G.task,$("inp").value);
+  if(r.err){ const p=$("preview"); p.innerHTML=`<span class="lab">Vorschau:</span><span class="err">${esc(r.err)}</span>`; return; }
+  $("inp").disabled=true; $("checkBtn").disabled=true;
+  finish(r.ok,r.ok?null:(r.k||"unbekannt"),true);
+}
+
+/* Papier */
+function reveal(){
+  $("paperAct").innerHTML=`<span style="font-weight:600">Hattest du es richtig?</span>
+    <button type="button" class="btn good big" id="selfOk">Ja, richtig</button>
+    <button type="button" class="btn bad big" id="selfNo">Nein, falsch</button>`;
+  const fb=$("feedback"); fb.hidden=false; fb.className="feedback neutral";
+  fb.innerHTML=`<p class="head">Lösung</p><div class="mathrow" id="fbD"></div>`;
+  M($("fbD"),`f'(x)=${G.task.texD}`);
+  setRule(true);
+  $("steps").hidden=false; showSteps(1);
+  $("selfOk").onclick=()=>finish(true,null,false,true);
+  $("selfNo").onclick=()=>finish(false,"unbekannt",false,true);
+}
+
+/* Lösungsweg */
+function buildSteps(){
+  const ol=$("stepList"); ol.innerHTML="";
+  G.task.steps.forEach(s=>{
+    const li=document.createElement("li"); li.hidden=true;
+    if(s.t){const p=document.createElement("div");richText(p,s.t);li.appendChild(p);}
+    if(s.m&&s.m.length){const r=document.createElement("div");r.className="mathrow";s.m.forEach(m=>r.appendChild(mathSpan(m)));li.appendChild(r);}
+    ol.appendChild(li);
+  });
+}
+function showSteps(n){
+  const lis=$("stepList").children; G.shown=Math.min(Math.max(n,G.shown),lis.length);
+  [...lis].forEach((li,i)=>li.hidden=i>=G.shown);
+  const done=G.shown>=lis.length;
+  $("stepBtn").hidden=done; $("allBtn").hidden=done;
+}
+$("stepBtn").onclick=()=>showSteps(G.shown+1);
+$("allBtn").onclick=()=>showSteps(999);
+$("hintBtn").onclick=()=>{
+  if(G.answered) return;
+  G.hint=true; $("hintBtn").disabled=true; setRule(true);
+  $("steps").hidden=false; showSteps(1);
+};
+
+function finish(ok,k,typed,self){
+  if(G.answered) return; G.answered=true;
+  if(ok){G.right++;G.streak++;G.best=Math.max(G.best,G.streak);if(G.hint)G.hinted++;}
+  else{G.wrong++;G.streak=0;G.errs[k]=(G.errs[k]||0)+1;}
+  setRule(true);
+  $("hintBtn").hidden=true;
+  if(!self){
+    const fb=$("feedback"); fb.hidden=false; fb.className="feedback "+(ok?"good":"bad");
+    let html=`<p class="head">${ok?(G.hint?"Richtig, mit Tipp.":pick(["Richtig!","Genau!","Stimmt!","Sehr gut!"])):"Leider nicht richtig."}</p>`;
+    if(!ok&&ERR[k]) html+=`<p><strong>${esc(ERR[k].kurz)}.</strong> ${esc(ERR[k].lang)}</p>`;
+    if(!ok&&k==="unbekannt"&&typed) html+=`<p>Dein Term stimmt nicht mit f′(x) überein. Vergleiche mit dem Lösungsweg.</p>`;
+    if(ok&&typed) html+=`<p>Dein Term ist gleichwertig zu</p>`;
+    else if(!ok) html+=`<p>Richtig ist</p>`;
+    html+=`<div class="mathrow" id="fbD"></div>`;
+    fb.innerHTML=html;
+    if(!ok||typed) M($("fbD"),`f'(x)=${G.task.texD}`);
+  } else {
+    $("paperAct").innerHTML=`<span class="small">${ok?"Als richtig gezählt.":"Als falsch gezählt. Schau dir den Lösungsweg genau an."}</span>`;
+  }
+  $("steps").hidden=false; showSteps(ok?G.shown:Math.max(G.shown,1));
+  if(!ok) showSteps(999);
+  const last=CFG.rounds&&G.n>=CFG.rounds;
+  $("nextBtn").textContent=last?"Zur Auswertung":"Nächste Aufgabe";
+  $("nextBtn").hidden=false;
+  $("endBtn").hidden=!!CFG.rounds;
+  board();
+  $("nextBtn").focus({preventScroll:true});
+  $("feedback").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("nextBtn").onclick=()=>{
+  if(CFG.rounds&&G.n>=CFG.rounds){showSummary();return;}
+  nextTask(); $("game").scrollIntoView({behavior:"smooth",block:"start"});
+  if(CFG.mode==="input"&&!matchMedia("(pointer:coarse)").matches) $("inp").focus({preventScroll:true});
+};
+$("endBtn").onclick=()=>showSummary();
+
+function showSummary(){
+  G.over=true; $("game").hidden=true; const s=$("summary"); s.hidden=false;
+  const done=G.right+G.wrong, q=done?G.right/done:0;
+  const head=!done?"Noch keine Aufgabe bearbeitet.":q===1?"Perfekt, alles richtig!":q>=.8?"Sehr gut gemacht!":q>=.5?"Gut, da geht noch mehr.":"Weiter üben lohnt sich.";
+  const keys=Object.keys(G.errs).filter(k=>ERR[k]);
+  const errRows=keys.sort((a,b)=>G.errs[b]-G.errs[a]).map(k=>`<tr><td>${esc(ERR[k].kurz)}</td><td class="num">${G.errs[k]}</td></tr>`).join("");
+  const other=G.errs.unbekannt||0;
+  const up=CFG.lvl<4&&q>=.8&&done>=5;
+  s.innerHTML=`<h2>Auswertung</h2><p class="winner">${head}</p>
+    <table><thead><tr><th>Stufe ${CFG.lvl}: ${LVLNAME[CFG.lvl]}</th><th>Anzahl</th></tr></thead><tbody>
+      <tr><td>Richtig</td><td class="num">${G.right}${G.hinted?` (davon ${G.hinted} mit Tipp)`:""}</td></tr>
+      <tr><td>Falsch</td><td class="num">${G.wrong}</td></tr>
+      <tr><td>Längste Serie</td><td class="num">${G.best}</td></tr></tbody></table>
+    ${errRows?`<h3 style="font-size:1rem;margin:14px 0 4px">Welche Fehler kamen vor?</h3><table><thead><tr><th>Fehler</th><th>Anzahl</th></tr></thead><tbody>${errRows}${other?`<tr><td>Anderer Fehler</td><td class="num">${other}</td></tr>`:""}</tbody></table>`:""}
+    ${up?`<p>Das klappt schon gut. Probiere die nächste Stufe.</p>`:""}
+    <div class="actions"><button type="button" class="btn primary big" id="again">Noch einmal üben</button>${up?`<button type="button" class="btn big" id="levelUp">Weiter mit Stufe ${CFG.lvl+1}</button>`:""}</div>`;
+  $("again").onclick=()=>{newGame();$("game").scrollIntoView({behavior:"smooth",block:"start"});};
+  if(up) $("levelUp").onclick=()=>{ $("levels").querySelector(`[data-v="${CFG.lvl+1}"]`).click(); $("game").scrollIntoView({behavior:"smooth",block:"start"}); };
+  board();
+  s.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* Tastatur */
+document.addEventListener("keydown",e=>{
+  if(e.target.closest&&e.target.closest("input,select,textarea,summary"))return;
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(!G||G.over||!G.task)return;
+  if(!G.answered&&CFG.mode==="mc"){
+    let i=-1; if(/^[1-4]$/.test(e.key))i=+e.key-1; else if(/^[a-dA-D]$/.test(e.key))i="abcd".indexOf(e.key.toLowerCase());
+    if(i>=0){e.preventDefault();answerMc(i);}
+  } else if(G.answered&&e.key==="Enter"&&document.activeElement!==$("nextBtn")){e.preventDefault();$("nextBtn").click();}
+});
+
+updSettings();
+newGame();
+})();
+</script>
+<script src="../assets/zur-uebersicht.js" defer></script>
+</body>
+</html>
