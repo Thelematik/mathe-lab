@@ -187,7 +187,7 @@ html{font-size:19px} /* Grundschrift 19 px, auch auf dem Handy */
     <div class="brand"><h1>Term<i>werkstatt</i></h1><span>Grundlagen der Algebra, Klasse 8</span></div>
     <div class="tools">
       <button id="theme" aria-label="Hell oder dunkel umschalten">Dunkel</button>
-      <button id="full">Vollbild</button>
+      <button id="full">Präsentation</button>
     </div>
   </div>
   <nav class="tabs gut" role="tablist" aria-label="Themen"></nav>
@@ -621,7 +621,7 @@ function init(){
   const fb=document.getElementById('full');
   if(!document.documentElement.requestFullscreen)fb.hidden=true;
   fb.onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}};
-  document.addEventListener('fullscreenchange',()=>{fb.textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild';
+  document.addEventListener('fullscreenchange',()=>{fb.textContent=document.fullscreenElement?'Präsentation beenden':'Präsentation';
     /* Im Vollbild (Beamer) immer hell, danach wieder gemerkte Wahl oder Systemeinstellung */
     if(document.fullscreenElement)setTheme('light');else{let s=null;try{s=localStorage.getItem('tw-theme')}catch(_){}setTheme(s==='dark'||s==='light'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}});
 }

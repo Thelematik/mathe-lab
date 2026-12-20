@@ -116,7 +116,7 @@ tr.hit td:last-child{color:var(--good);font-weight:600}
       <h1>Gauß-Labor <em>Normalverteilung</em></h1>
     </div>
     <div class="tools">
-      <button class="btn" id="btnPresent" aria-pressed="false">Präsentationsmodus</button>
+      <button class="btn" id="btnPresent" aria-pressed="false" title="Vollbild mit großer Schrift für Beamer und Activeboard, schaltet auf Hell">Präsentation</button>
       <button class="btn" id="btnTheme">Dunkel</button>
       <button class="btn" id="btnReset">Zurücksetzen</button>
     </div>
@@ -569,7 +569,11 @@ const TKEY='nv-theme';
 const savedTheme=()=>{try{const s=localStorage.getItem(TKEY);return s==='light'||s==='dark'?s:null;}catch(e){return null;}};
 /* Im Präsentationsmodus immer hell, sonst Systemeinstellung oder gemerkte Wahl */
 const applyTheme=()=>{const s=root.classList.contains('present')?'light':savedTheme();if(s)root.setAttribute('data-theme',s);else root.removeAttribute('data-theme');};
-$('#btnPresent').addEventListener('click',e=>{const on=root.classList.toggle('present');e.currentTarget.setAttribute('aria-pressed',String(on));applyTheme();themeLabel();update();});
+const pb=$('#btnPresent');
+const setPresent=on=>{root.classList.toggle('present',on);pb.setAttribute('aria-pressed',String(on));pb.textContent=on?'Präsentation beenden':'Präsentation';applyTheme();themeLabel();update();};
+/* Präsentation: Vollbild, Hell und große Schrift (assets/praesentation.js); Esc beendet alles */
+pb.addEventListener('click',()=>{const on=!root.classList.contains('present');setPresent(on);try{if(on&&document.fullscreenEnabled&&!document.fullscreenElement)root.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&root.classList.contains('present'))setPresent(false);});
 const mq=matchMedia('(prefers-color-scheme: dark)');
 function isDark(){const t=root.getAttribute('data-theme');return t?t==='dark':mq.matches;}
 function themeLabel(){$('#btnTheme').textContent=isDark()?'Hell':'Dunkel';}

@@ -150,7 +150,7 @@ td.ok{color:var(--good);font-weight:600} td.no{color:var(--muted)}
       <h1>Lineare Funktionen <em>erkunden</em></h1>
     </div>
     <div class="tools">
-      <button class="btn" id="btnPresent" aria-pressed="false">Präsentationsmodus</button>
+      <button class="btn" id="btnPresent" aria-pressed="false" title="Vollbild mit großer Schrift für Beamer und Activeboard, schaltet auf Hell">Präsentation</button>
       <button class="btn" id="btnTheme">Dunkel</button>
       <button class="btn" id="btnReset">Zurücksetzen</button>
     </div>
@@ -595,7 +595,11 @@ const savedTheme=()=>{try{const s=localStorage.getItem(TKEY);return s==='light'|
 const applyTheme=()=>{const s=root.classList.contains('present')?'light':savedTheme();if(s)root.setAttribute('data-theme',s);else root.removeAttribute('data-theme');};
 const isDark=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':mq.matches;};
 const themeLabel=()=>{$('#btnTheme').textContent=isDark()?'Hell':'Dunkel';};
-$('#btnPresent').addEventListener('click',e=>{const on=root.classList.toggle('present');e.currentTarget.setAttribute('aria-pressed',String(on));applyTheme();themeLabel();update();});
+const pb=$('#btnPresent');
+const setPresent=on=>{root.classList.toggle('present',on);pb.setAttribute('aria-pressed',String(on));pb.textContent=on?'Präsentation beenden':'Präsentation';applyTheme();themeLabel();update();};
+/* Präsentation: Vollbild, Hell und große Schrift (assets/praesentation.js); Esc beendet alles */
+pb.addEventListener('click',()=>{const on=!root.classList.contains('present');setPresent(on);try{if(on&&document.fullscreenEnabled&&!document.fullscreenElement)root.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(_){}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&root.classList.contains('present'))setPresent(false);});
 $('#btnTheme').addEventListener('click',()=>{const n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem(TKEY,n);}catch(e){}themeLabel();update();});
 mq.addEventListener('change',()=>{themeLabel();update();});
 

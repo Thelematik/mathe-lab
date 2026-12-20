@@ -98,7 +98,7 @@ h2.sec{font-size:clamp(1.3rem,3vw,1.7rem);margin:34px 0 4px}
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="top"><button id="theme" aria-label="Hell oder dunkel umschalten">Dunkel</button><button id="full">Vollbild</button></div>
+  <div class="top"><button id="theme" aria-label="Hell oder dunkel umschalten">Dunkel</button><button id="full">Präsentation</button></div>
   <h1>W1: Gleichungen und Ungleichungen Schritt für Schritt</h1>
   <p>Mathematik-Wettbewerb Hessen, 1. Runde, Aufgabengruppe A. Gib die Lösungsmenge in aufzählender Form an, Grundmenge ist <span class="m">G = ℤ</span>. Bei a), b) und c) wird eine Rechnung verlangt.</p>
   <nav class="tabs" aria-label="Wettbewerbsjahr">
@@ -325,7 +325,7 @@ const fb=document.getElementById('full');
 if(!document.documentElement.requestFullscreen)fb.hidden=true;
 fb.onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(_){}};
 /* Im Vollbild (Activeboard) immer hell, danach wieder gemerkte Wahl oder Systemeinstellung */
-document.addEventListener('fullscreenchange',()=>{fb.textContent=document.fullscreenElement?'Vollbild beenden':'Vollbild';setTheme(document.fullscreenElement?'light':saved())});
+document.addEventListener('fullscreenchange',()=>{fb.textContent=document.fullscreenElement?'Präsentation beenden':'Präsentation';setTheme(document.fullscreenElement?'light':saved())});
 const route=()=>{const h=location.hash.slice(1);render(DATA[h]?h:'w2526')};
 addEventListener('hashchange',route); route();
 }

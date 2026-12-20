@@ -200,6 +200,14 @@
   }
 
   function knopfText() {
+    /* Eigene Knöpfe der Tools heißen einheitlich „Präsentation“ bzw. „Präsentation beenden“ */
+    for (var i = 0; i < EIGENE.length; i++) {
+      var e = document.querySelector(EIGENE[i]);
+      if (e && /^Präsentation( beenden)?$/.test((e.textContent || "").trim())) {
+        e.textContent = istPraes() ? "Präsentation beenden" : "Präsentation";
+        e.setAttribute("aria-pressed", String(istPraes()));
+      }
+    }
     if (!knopf) return;
     var on = istPraes();
     knopf.querySelector(".lab-praes-text").textContent = on ? "Präsentation beenden" : "Präsentation";
