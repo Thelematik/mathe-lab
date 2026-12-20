@@ -232,7 +232,12 @@
       setzen();
       window.addEventListener("resize", setzen);
     } else {
-      return;
+      /* ohne „Übersicht“ (z. B. im Claude-Artefakt): vor den Hell/Dunkel-Knopf setzen */
+      var t = themaKnopf();
+      if (!t || !t.parentNode) return;
+      b.className = t.className;
+      b.style.cssText = "display:inline-flex;align-items:center;white-space:nowrap";
+      t.parentNode.insertBefore(b, t);
     }
     /* Auf schmalen Bildschirmen (Handy) braucht es keinen Präsentationsknopf */
     var st = document.createElement("style");
