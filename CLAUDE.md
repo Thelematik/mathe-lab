@@ -27,6 +27,7 @@ Materialsammlung „Mathematik zum Ausprobieren“ von S. Thel (Hohe Landesschul
 - Seiten auf GitHub laden **nichts von fremden Servern**: Schriften, KaTeX, MathJax, three.js, d3 und TopoJSON liegen unter `assets/`. In Artefakten dürfen stattdessen Google Fonts und cdnjs genutzt werden (Artefakte können keine lokalen Dateien laden; Bilder dort als data-URI einbetten).
 - Keine Cookies, keine Analyse, keine Besucherzähler. Im Browser wird nur die Anzeigeeinstellung Hell/Dunkel gespeichert.
 - Jedes Tool bindet `<script src="../assets/zur-uebersicht.js" defer></script>` ein (Button „Übersicht“ vor dem Hell/Dunkel-Button). In Artefakten kein solcher Button.
+- Jedes Tool bindet direkt danach `<script src="../assets/praesentation.js" defer></script>` ein: Im Präsentationsmodus (Vollbild oder Klasse `present` am `<html>`) wächst die Schrift mit der Bildschirmbreite (Faktor 1,15 bis 1,6, Grundschrift höchstens 31 px); feste px-Schriften und px-Spaltenbreiten wachsen mit. Tools ohne eigenen Präsentationsknopf bekommen dadurch den Knopf „Präsentation“ neben „Übersicht“. In Artefakten den Inhalt der Datei inline einfügen.
 - Impressum: Steffen Thel, c/o Hohe Landesschule Hanau, Alter Rückinger Weg 53, 63452 Hanau. Fußzeile der Seiten: „Verantwortlich: S. Thel“.
 
 ## Gestaltung
